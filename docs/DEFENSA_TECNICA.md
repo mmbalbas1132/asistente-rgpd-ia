@@ -780,8 +780,9 @@ lista curada y evaluación medida). Después se añadió la carga de actas y con
 
 ### 16.6 Carga de documentos en PDF
 
-- **Qué hace:** las pestañas de actas y de contratos aceptan, además de `.md` y `.txt`, un PDF con texto
-  seleccionable (`asistente_rgpd_ia/documentos.py`, con `pypdf`: Python puro y sin dependencias).
+- **Qué hace:** las pestañas de actas y de contratos, y la línea de comandos, aceptan, además de `.md` y
+  `.txt`, un PDF con texto seleccionable (`asistente_rgpd_ia/documentos.py`, con `pypdf`: Python puro y
+  sin dependencias).
 - **El problema real no era leer el PDF, sino que un PDF no guarda párrafos:** guarda líneas cortadas
   al ancho de la página. La segmentación trabaja por líneas (un acuerdo numerado ocupa una línea), y en
   la primera prueba un acta en PDF perdía la mitad de sus acuerdos.
@@ -847,7 +848,7 @@ lista curada y evaluación medida). Después se añadió la carga de actas y con
 - **«¿Por qué cinco estados en contratos y cuatro en actas?»** Porque en un acta el caso apenas aparece y
   añadirlo habría roto la comparabilidad de sus métricas; en un contrato es el caso central.
 
-Cifras de esta ampliación: 248 tests sin llamadas a APIs (los de PDF, en `tests/test_documentos.py`),
+Cifras de esta ampliación: 250 tests sin llamadas a APIs (los de PDF, en `tests/test_documentos.py`),
 93 % de cobertura; resultados en
 `eval/results/resumen_contratos.md` (v2), `resumen_contratos_v1.md`; para el experimento del índice,
 `resumen_contratos_nuevos_v2.md`, `resumen_contratos_nuevos_v3.md` y `resumen_contratos_v3.md`; y para

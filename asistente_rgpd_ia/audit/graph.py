@@ -18,7 +18,7 @@ nombres de las actas ("acta", "acuerdos").
 
 Uso (desde la raíz del proyecto):
     python -m asistente_rgpd_ia.audit.graph eval/actas/acta_01_proveedores.md [--salida informe.md]
-    python -m asistente_rgpd_ia.audit.graph contrato.md --perfil contrato
+    python -m asistente_rgpd_ia.audit.graph contrato.pdf --perfil contrato   (.md, .txt o PDF con texto)
 """
 import argparse
 import json
@@ -42,6 +42,7 @@ from asistente_rgpd_ia.audit.report import construir_informe, informe_markdown
 from asistente_rgpd_ia.chain import formatear_docs
 from asistente_rgpd_ia.citations import TIPOS_BASE_LEGAL, validar_citas
 from asistente_rgpd_ia.config import CHECKLIST_PATH, GENERATION_MODEL, QUERY_MODEL
+from asistente_rgpd_ia.documentos import DocumentoNoLegible, leer_documento
 from asistente_rgpd_ia.schemas import Acuerdo, Veredicto
 
 load_dotenv()
@@ -257,12 +258,16 @@ if __name__ == "__main__":
     perfiles = {"acta": PERFIL_ACTA, "contrato": PERFIL_CONTRATO}
     parser = argparse.ArgumentParser(description="Audita un acta (RGPD, LOPDGDD y Reglamento de IA) o un contrato "
                                                  "de encargo del tratamiento (art. 28 RGPD).")
-    parser.add_argument("acta", help="Fichero de texto o Markdown con el acta o el contrato")
+    parser.add_argument("acta", help="Fichero con el acta o el contrato: texto, Markdown o PDF con texto")
     parser.add_argument("--perfil", choices=perfiles, default="acta", help="Tipo de documento (por defecto, acta)")
     parser.add_argument("--salida", help="Guarda el informe en Markdown (y el JSON junto a él)")
     args = parser.parse_args()
 
-    resultado = auditar(Path(args.acta).read_text(encoding="utf-8"), crear_grafo(perfil=perfiles[args.perfil]))
+    try:
+        documento = leer_documento(args.acta)
+    except DocumentoNoLegible as e:
+        parser.error(str(e))
+    resultado = auditar(documento, crear_grafo(perfil=perfiles[args.perfil]))
     if args.salida:
         salida = Path(args.salida)
         salida.write_text(resultado["informe_md"], encoding="utf-8")

@@ -25,7 +25,7 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
   las cláusulas correctas.
 - **Actas y contratos se pueden subir en PDF** (con texto seleccionable): los 17 documentos de evaluación
   impresos a PDF se dividen en los mismos acuerdos y cláusulas que su Markdown.
-- 248 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
+- 250 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
 
 ## Capturas
 
@@ -532,6 +532,7 @@ streamlit run app.py                                     # interfaz: preguntas, 
 
 python -m asistente_rgpd_ia.audit.graph eval/actas/acta_01_proveedores.md --salida informe.md
 python -m asistente_rgpd_ia.audit.graph eval/contratos/contrato_02_crm.md --perfil contrato
+python -m asistente_rgpd_ia.audit.graph contrato.pdf --perfil contrato   # también PDF con texto
 python -m asistente_rgpd_ia.audit.procesador_reuniones reunion.mp4   # transcribe y extrae acuerdos
 
 python eval/run_eval.py          # evaluación de preguntas (≈25 min, ≈4-5 $); --solo-metricas sin API
@@ -545,7 +546,7 @@ python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, r
 ## Calidad
 
 ```bash
-pytest                                        # 248 tests, sin llamadas a APIs ni al modelo de re-ranking
+pytest                                        # 250 tests, sin llamadas a APIs ni al modelo de re-ranking
 pytest --cov=asistente_rgpd_ia --cov=app      # 93 % de cobertura
 ruff check .
 ```
@@ -596,7 +597,7 @@ asistente-rgpd-ia/
 │   ├── run_auditoria.py           # Evaluación de la auditoría (--perfil, --sufijo)
 │   └── results/                   # Resúmenes versionados (resumen*.md / .json)
 ├── scripts/descargar_corpus.py    # Descarga del corpus (API Cellar y BOE)
-├── tests/                         # 248 tests
+├── tests/                         # 250 tests
 ├── docs/                          # Defensa técnica (DEFENSA_TECNICA.md) y capturas
 ├── pyproject.toml                 # Configuración de ruff y pytest
 └── .github/workflows/ci.yml       # Lint + tests
@@ -623,11 +624,11 @@ asistente-rgpd-ia/
   ejemplo, usar casillas premarcadas para el consentimiento): `incompleto` supone ir en la dirección
   correcta. El estado `contrario` existe solo en la revisión de contratos, a propósito, para que las
   métricas de las actas sigan siendo comparables.
-- **Documentos subidos:** la interfaz lee texto, Markdown y PDF con texto seleccionable; no lee DOCX ni
-  PDF escaneados (no hay OCR: la app lo avisa y no deja revisar). La línea de comandos solo lee texto o
-  Markdown. La recomposición de párrafos se ha probado con maquetaciones sencillas: dos columnas, tablas o
-  números de página pueden colar texto en un acuerdo o una cláusula (el informe muestra el texto de cada
-  uno, así que se ve).
+- **Documentos subidos:** la interfaz y la línea de comandos leen texto, Markdown y PDF con texto
+  seleccionable; no leen DOCX ni PDF escaneados (no hay OCR: lo avisan y no revisan nada). La
+  recomposición de párrafos se ha probado con maquetaciones sencillas: dos columnas, tablas o números de
+  página pueden colar texto en un acuerdo o una cláusula (el informe muestra el texto de cada uno, así
+  que se ve).
 - **Revisión de contratos:**
   - Da por hecho que el contrato consta por escrito (art. 28.9 RGPD).
   - Revisa el contenido del art. 28 RGPD y del art. 33 LOPDGDD; no revisa responsabilidad,

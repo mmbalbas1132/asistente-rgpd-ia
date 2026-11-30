@@ -7,6 +7,7 @@ líneas de cada párrafo. Sin Streamlit, para poder probarlo.
 
 import io
 import re
+from pathlib import Path
 
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
@@ -64,7 +65,7 @@ def texto_de_pdf(contenido):
         raise DocumentoNoLegible(f"No se ha podido leer el PDF: {e}") from e
     if not texto.strip():
         raise DocumentoNoLegible("El PDF no contiene texto seleccionable (¿es un documento escaneado?). "
-                                 "Súbelo como texto o pega su contenido.")
+                                 "Usa una versión en texto o Markdown.")
     return unir_lineas(texto)
 
 
@@ -73,3 +74,9 @@ def texto_de_documento(nombre, contenido):
     if nombre.lower().endswith(".pdf"):
         return texto_de_pdf(contenido)
     return contenido.decode("utf-8", errors="ignore")
+
+
+def leer_documento(ruta):
+    """Texto de un fichero en disco (.md, .txt o .pdf), para la línea de comandos."""
+    ruta = Path(ruta)
+    return texto_de_documento(ruta.name, ruta.read_bytes())

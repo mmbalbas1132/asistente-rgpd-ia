@@ -5,13 +5,21 @@ eval/ (empresas ficticias). Se comprueba que se segmentan igual que su .md.
 """
 import io
 import re
+import subprocess
+import sys
 
 import pytest
 from pypdf import PdfWriter
 
 from asistente_rgpd_ia.audit.perfiles import acuerdos_numerados, clausulas_numeradas
 from asistente_rgpd_ia.config import RAIZ
-from asistente_rgpd_ia.documentos import DocumentoNoLegible, texto_de_documento, texto_de_pdf, unir_lineas
+from asistente_rgpd_ia.documentos import (
+    DocumentoNoLegible,
+    leer_documento,
+    texto_de_documento,
+    texto_de_pdf,
+    unir_lineas,
+)
 
 FIXTURES = RAIZ / "tests" / "fixtures"
 
@@ -78,3 +86,21 @@ def test_texto_de_documento_segun_la_extension():
     assert texto_de_documento("ACTA.TXT", "año".encode()) == "año"
     contrato = texto_de_documento("Contrato.PDF", (FIXTURES / "contrato_09_reservas_hotel.pdf").read_bytes())
     assert "PRIMERA.- Objeto." in contrato.splitlines()
+
+
+def test_leer_documento_de_disco(tmp_path):
+    acta = tmp_path / "acta.md"
+    acta.write_text("Acuerdos:\n1. Uno.\n2. Dos.", encoding="utf-8")
+    assert leer_documento(acta) == "Acuerdos:\n1. Uno.\n2. Dos."
+    pdf = leer_documento(FIXTURES / "acta_01_proveedores.pdf")
+    assert len(acuerdos_numerados(pdf)) == 7
+
+
+def test_la_linea_de_comandos_rechaza_un_pdf_sin_texto(tmp_path):
+    """El error sale antes de crear el grafo: no hace falta ninguna clave ni llamada a la API."""
+    escaneado = tmp_path / "escaneado.pdf"
+    escaneado.write_bytes(pdf_en_blanco())
+    proceso = subprocess.run([sys.executable, "-m", "asistente_rgpd_ia.audit.graph", str(escaneado)],
+                             cwd=RAIZ, capture_output=True, text=True, timeout=120)
+    assert proceso.returncode == 2
+    assert "no contiene texto seleccionable" in proceso.stderr
