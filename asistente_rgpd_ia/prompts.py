@@ -56,11 +56,11 @@ Genera exactamente 3 versiones alternativas de esta consulta, una por línea, si
 
 # --- Modo auditoría (Fase 7) -----------------------------------------------------------------------
 
-# Extracción de acuerdos (salida estructurada: schemas.ListaAcuerdos). Variable: {acta}.
+# Extracción de acuerdos (salida estructurada: schemas.ListaAcuerdos). Variable: {documento}.
 EXTRACCION_TEMPLATE = """Extrae los acuerdos y próximos pasos de esta acta de reunión.
 
 ACTA:
-{acta}
+{documento}
 
 INSTRUCCIONES:
 - Un elemento por cada acuerdo, acción o próximo paso decidido, en el orden del acta.
@@ -71,11 +71,11 @@ INSTRUCCIONES:
 - No incluyas temas debatidos que no terminaron en un acuerdo (los que se aplazaron o se descartaron)."""
 
 # Veredicto de un acuerdo (salida estructurada: schemas.VeredictoPropuesto).
-# Variables: {acuerdo} y {context} (fragmentos recuperados).
+# Variables: {punto} y {context} (fragmentos recuperados).
 VEREDICTO_TEMPLATE = """Eres un auditor de cumplimiento normativo (RGPD, LOPDGDD y Reglamento Europeo de IA,
 "RIA"). Revisa UN acuerdo de una reunión contra los fragmentos normativos de abajo, y solo contra ellos.
 
-ACUERDO: {acuerdo}
+ACUERDO: {punto}
 
 FRAGMENTOS NORMATIVOS:
 {context}
@@ -99,11 +99,11 @@ INSTRUCCIONES:
 - explicacion: breve y concreta. que_falta: solo en incompleto, y solo lo que exige la norma."""
 
 # Cobertura de la lista curada de obligaciones (salida estructurada: schemas.ComprobacionChecklist).
-# Variables: {acuerdos} y {obligaciones}.
+# Variables: {puntos} y {obligaciones}.
 CHECKLIST_TEMPLATE = """Comprueba qué obligaciones de esta lista curada trata un conjunto de acuerdos de una reunión.
 
 ACUERDOS:
-{acuerdos}
+{puntos}
 
 OBLIGACIONES (id | descripción | referencias | ámbito):
 {obligaciones}

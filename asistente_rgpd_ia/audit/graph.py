@@ -1,16 +1,20 @@
-"""Grafo LangGraph de auditoría de actas (reglas de diseño 3 y 4).
+"""Grafo LangGraph de auditoría (reglas de diseño 3 y 4), común a todos los perfiles (audit/perfiles.py).
 
                      ┌─► revisar_acuerdo (1) ─┐
     extraer_acuerdos ├─► revisar_acuerdo (N) ─┼─► generar_informe
                      └─► comprobar_checklist ─┘
 
-- extraer_acuerdos: si el acta ya trae la lista numerada de acuerdos, se usa tal cual; si no, se
-  extraen con salida estructurada (schemas.ListaAcuerdos).
+- extraer_acuerdos: si el documento ya trae los puntos escritos (perfil.segmentar; en un acta, la
+  lista numerada de acuerdos), se usan tal cual; si no, se extraen con salida estructurada.
 - revisar_acuerdo: uno por acuerdo, en paralelo (Send). Recupera fragmentos con el mismo retriever
   que el modo preguntas, el modelo propone un VeredictoPropuesto y aplicar_regla() decide en código.
 - comprobar_checklist: en paralelo con las revisiones; el modelo marca cada obligación de la lista
   curada y normalizar_checklist() corrige lo que no respete la lista.
 - generar_informe: informe en Markdown y JSON (audit/report.py).
+
+El perfil (por defecto, PERFIL_ACTA) decide la segmentación, los prompts, los esquemas, la consulta al
+retriever, la lista curada y qué estados exigen cita. El estado del grafo y el informe conservan los
+nombres de las actas ("acta", "acuerdos").
 
 Uso (desde la raíz del proyecto):
     python -m asistente_rgpd_ia.audit.graph eval/actas/acta_01_proveedores.md [--salida informe.md]
@@ -19,7 +23,6 @@ import argparse
 import json
 import logging
 import operator
-import re
 from pathlib import Path
 from typing import Annotated, TypedDict
 
@@ -29,24 +32,20 @@ from langchain_core.prompts import PromptTemplate
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
+from asistente_rgpd_ia.audit.perfiles import (
+    PERFIL_ACTA,
+    acuerdos_numerados,  # noqa: F401  (se reexporta: lo importan tests y eval)
+)
 from asistente_rgpd_ia.audit.report import construir_informe, informe_markdown
 from asistente_rgpd_ia.chain import formatear_docs
 from asistente_rgpd_ia.citations import TIPOS_BASE_LEGAL, validar_citas
 from asistente_rgpd_ia.config import CHECKLIST_PATH, GENERATION_MODEL, QUERY_MODEL
-from asistente_rgpd_ia.prompts import CHECKLIST_TEMPLATE, EXTRACCION_TEMPLATE, VEREDICTO_TEMPLATE
-from asistente_rgpd_ia.schemas import (
-    Acuerdo,
-    ComprobacionChecklist,
-    ListaAcuerdos,
-    Veredicto,
-    VeredictoPropuesto,
-)
+from asistente_rgpd_ia.schemas import Acuerdo, Veredicto
 
 load_dotenv()
 logger = logging.getLogger(__name__)
 
-ESTADOS_CON_CITA = ("conforme", "incompleto")
-PATRON_ACUERDO = re.compile(r"^\s*(\d+)[.)]\s+(.+?)\s*$")
+ESTADOS_CON_CITA = PERFIL_ACTA.estados_con_cita
 
 
 class EstadoAuditoria(TypedDict, total=False):
@@ -64,29 +63,11 @@ def cargar_checklist(ruta=CHECKLIST_PATH):
     return yaml.safe_load(Path(ruta).read_text(encoding="utf-8"))["obligaciones"]
 
 
-def acuerdos_numerados(acta):
-    """Si el acta trae una lista numerada después de una línea que menciona los acuerdos, la devuelve.
-
-    Así no se reformulan acuerdos que ya están escritos. Devuelve None si no la encuentra.
-    """
-    lineas = acta.splitlines()
-    inicio = next((i for i, linea in enumerate(lineas) if "acuerdo" in linea.lower()), None)
-    if inicio is None:
-        return None
-    acuerdos = []
-    for linea in lineas[inicio + 1:]:
-        coincidencia = PATRON_ACUERDO.match(linea)
-        if coincidencia:
-            acuerdos.append(Acuerdo(id=len(acuerdos) + 1, texto=coincidencia.group(2), responsable=None, plazo=None))
-        elif acuerdos and linea.strip():  # la lista ha terminado
-            break
-    return acuerdos if len(acuerdos) >= 2 else None
-
-
-def aplicar_regla(acuerdo, propuesto, docs):
+def aplicar_regla(acuerdo, propuesto, docs, estados_con_cita=ESTADOS_CON_CITA):
     """Regla de diseño 3: sin cita válida no hay veredicto conforme/incompleto.
 
-    - conforme e incompleto exigen al menos una cita válida de articulado o anexo;
+    - los estados de estados_con_cita (en actas, conforme e incompleto) exigen al menos una cita válida
+      de articulado o anexo;
     - incompleto exige decir qué falta;
     - no_accionable y fuera_de_alcance exigen una justificación (pueden ir sin cita).
     Si no se cumple, el acuerdo va a revisión humana (estado=None) en lugar de inventar un estado.
@@ -95,7 +76,7 @@ def aplicar_regla(acuerdo, propuesto, docs):
     que_falta = [q.strip() for q in propuesto.que_falta if q.strip()]
 
     motivo = ""
-    if propuesto.estado in ESTADOS_CON_CITA and not any(c.tipo in TIPOS_BASE_LEGAL for c in validas):
+    if propuesto.estado in estados_con_cita and not any(c.tipo in TIPOS_BASE_LEGAL for c in validas):
         motivo = (f"El modelo propuso «{propuesto.estado}», pero ninguna cita del articulado o de los anexos "
                   f"superó la validación.")
     elif propuesto.estado == "incompleto" and not que_falta:
@@ -171,13 +152,14 @@ def coherencia_ia(obligaciones):
     return resultado
 
 
-def extraer_acuerdos_de_texto(acta, extractor=None):
-    """Acuerdos de un acta: la lista numerada si la trae; si no, extracción con salida estructurada."""
-    acuerdos = acuerdos_numerados(acta)
+def extraer_acuerdos_de_texto(acta, extractor=None, perfil=PERFIL_ACTA):
+    """Puntos de un documento: los ya escritos si los trae (perfil.segmentar); si no, extracción con el modelo."""
+    acuerdos = perfil.segmentar(acta)
     if acuerdos is not None:
         return acuerdos
-    cadena = PromptTemplate.from_template(EXTRACCION_TEMPLATE) | (extractor or _llm(QUERY_MODEL, ListaAcuerdos))
-    acuerdos = cadena.invoke({"acta": acta}).acuerdos
+    cadena = (PromptTemplate.from_template(perfil.plantilla_extraccion)
+              | (extractor or _llm(QUERY_MODEL, perfil.esquema_extraccion)))
+    acuerdos = cadena.invoke({"documento": acta}).acuerdos
     return [a.model_copy(update={"id": i}) for i, a in enumerate(acuerdos, 1)]  # ids 1..N seguros
 
 
@@ -198,19 +180,20 @@ def _llm(modelo, esquema):
     return ChatOpenAI(model=modelo, temperature=0).with_structured_output(esquema)
 
 
-def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, checklist=None):
-    """Compila el grafo. Los modelos y el retriever se pueden inyectar (dobles en los tests)."""
+def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, checklist=None, perfil=PERFIL_ACTA):
+    """Compila el grafo para un perfil. Los modelos y el retriever se pueden inyectar (dobles en los tests)."""
     if retriever is None:
         from asistente_rgpd_ia.retrieval import crear_retriever
 
         retriever = crear_retriever()
-    revisar = PromptTemplate.from_template(VEREDICTO_TEMPLATE) | (revisor or _llm(GENERATION_MODEL, VeredictoPropuesto))
-    comprobar = (PromptTemplate.from_template(CHECKLIST_TEMPLATE)
-                 | (comprobador or _llm(GENERATION_MODEL, ComprobacionChecklist)))
-    checklist = checklist if checklist is not None else cargar_checklist()
+    revisar = (PromptTemplate.from_template(perfil.plantilla_veredicto)
+               | (revisor or _llm(GENERATION_MODEL, perfil.esquema_veredicto)))
+    comprobar = (PromptTemplate.from_template(perfil.plantilla_checklist)
+                 | (comprobador or _llm(GENERATION_MODEL, perfil.esquema_checklist)))
+    checklist = checklist if checklist is not None else cargar_checklist(perfil.ruta_checklist)
 
     def extraer_acuerdos(estado):
-        return {"acuerdos": extraer_acuerdos_de_texto(estado["acta"], extractor)}
+        return {"acuerdos": extraer_acuerdos_de_texto(estado["acta"], extractor, perfil)}
 
     def repartir(estado):
         envios = [Send("revisar_acuerdo", {"acuerdo": a}) for a in estado["acuerdos"]]
@@ -218,11 +201,11 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
 
     def revisar_acuerdo(entrada):
         acuerdo = entrada["acuerdo"]
-        consulta = f"Obligaciones del RGPD, la LOPDGDD o el Reglamento de IA relacionadas con: {acuerdo.texto}"
+        consulta = perfil.consulta.format(texto=acuerdo.texto)
         try:
             docs = retriever.invoke(consulta)
-            propuesto = revisar.invoke({"acuerdo": acuerdo.texto, "context": formatear_docs(docs)})
-            return {"veredictos": [aplicar_regla(acuerdo, propuesto, docs)]}
+            propuesto = revisar.invoke({"punto": acuerdo.texto, "context": formatear_docs(docs)})
+            return {"veredictos": [aplicar_regla(acuerdo, propuesto, docs, perfil.estados_con_cita)]}
         except Exception as e:  # un acuerdo que falla no tumba la auditoría: va a revisión humana
             logger.exception("Error al revisar el acuerdo %s", acuerdo.id)
             return {"veredictos": [Veredicto(acuerdo=acuerdo, estado=None, estado_propuesto=None, explicacion="",
@@ -230,7 +213,7 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
 
     def comprobar_checklist(entrada):
         acuerdos = entrada["acuerdos"]
-        comprobacion = comprobar.invoke({"acuerdos": describir_acuerdos(acuerdos),
+        comprobacion = comprobar.invoke({"puntos": describir_acuerdos(acuerdos),
                                          "obligaciones": describir_obligaciones(checklist)})
         return {"obligaciones": normalizar_checklist(comprobacion, checklist, acuerdos)}
 
