@@ -29,6 +29,8 @@ eval/results/*
 !eval/results/resumen.md
 !eval/results/resumen_auditoria.json
 !eval/results/resumen_auditoria.md
+!eval/results/resumen_contratos.json
+!eval/results/resumen_contratos.md
 
 # Audio/vídeo de reuniones (pesados y potencialmente con datos personales)
 *.mp4

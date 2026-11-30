@@ -296,3 +296,39 @@ def test_esperado_coherente_con_el_contrato(ruta, articulos):
     ids = [*obligaciones["cubiertas"], *obligaciones["no_cubiertas"], *obligaciones["dudosas"]]
     assert sorted(ids) == sorted(o["id"] for o in cargar_checklist(PERFIL_CONTRATO.ruta_checklist))
     assert set(obligaciones["cubiertas"].values()) <= {c.id for c in clausulas}
+
+
+# --- Métricas de evaluación con el perfil contrato -------------------------------------------------
+
+def test_metricas_con_el_perfil_contrato():
+    from asistente_rgpd_ia.evaluacion import estabilidad, resumir_auditoria
+
+    cita_28_3 = {"norma": "RGPD", "articulo": "28", "apartado": "3", "tipo": "articulado"}
+    clave_28_2 = [{"norma": "RGPD", "articulo": "28", "apartado": "2"}]
+    esperado = {
+        "clausulas": [
+            {"id": 1, "texto": "Subcontratará libremente.", "estado": "contrario", "articulos_clave": clave_28_2},
+            {"id": 2, "texto": "Precio.", "estado": "fuera_de_alcance", "articulos_clave": []},
+            {"id": 3, "texto": "Autorización general.", "estado": "incompleto", "articulos_clave": clave_28_2},
+        ],
+        "obligaciones": {"cubiertas": {"subencargados": 1}, "no_cubiertas": ["auditorias"], "dudosas": []},
+    }
+    informe = {
+        "clausulas": [
+            {"texto": "Subcontratará libremente.", "estado": "contrario", "revision_humana": False,
+             "citas": [cita_28_3]},                                  # artículo bien, apartado mal
+            {"texto": "Precio.", "estado": "fuera_de_alcance", "revision_humana": False, "citas": []},
+            {"texto": "Autorización general.", "estado": "contrario", "revision_humana": False, "citas": []},
+        ],
+        "obligaciones": [{"id": "subencargados", "estado": "cubierta"}, {"id": "auditorias", "estado": "no_cubierta"}],
+    }
+    r = resumir_auditoria([(esperado, informe)], PERFIL_CONTRATO, apartado=True)
+    assert r["clausulas"] == 3 and "acuerdos" not in r
+    assert r["exactitud"] == 2 / 3
+    assert r["matriz"]["incompleto"]["contrario"] == 1                   # la frontera incompleto/contrario
+    assert r["por_estado"]["contrario"]["precision"] == 1 / 2
+    assert r["veredictos_con_cita_valida"] == 1 / 2                     # contrario también exige cita
+    assert r["acierto_articulo"] == 1 / 2 and r["acierto_apartado"] == 0
+    assert r["omisiones_precision"] == 1 and r["no_aplica_exactitud"] is None
+    assert "acierto_apartado" not in resumir_auditoria([(esperado, informe)], PERFIL_CONTRATO)
+    assert estabilidad(informe, informe, PERFIL_CONTRATO) == {"clausulas": 1, "obligaciones": 1}
