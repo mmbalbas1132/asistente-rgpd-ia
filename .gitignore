@@ -33,6 +33,8 @@ eval/results/*
 !eval/results/resumen_contratos.md
 !eval/results/resumen_contratos_v1.json
 !eval/results/resumen_contratos_v1.md
+!eval/results/resumen_contratos_v3.json
+!eval/results/resumen_contratos_v3.md
 !eval/results/resumen_contratos_nuevos_*.json
 !eval/results/resumen_contratos_nuevos_*.md
 
