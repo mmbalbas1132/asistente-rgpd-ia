@@ -114,7 +114,8 @@ ENCABEZADOS = {  # tipo de encabezado -> patrón sobre la línea sin marcas de M
     "subapartado": re.compile(r"^\d+\.\d+\.?\s+\S"),
     "anexo": re.compile(r"^anexo\b", re.IGNORECASE),
 }
-PATRON_FIRMAS = re.compile(r"^(?:y\s+)?en prueba de conformidad|^(?:firmado|fdo\.)", re.IGNORECASE)
+PATRON_FIRMAS = re.compile(r"^(?:y\s+)?(?:en prueba de conformidad|para que así conste)|^(?:firmado|fdo\.)",
+                           re.IGNORECASE)
 
 
 def _sin_marcas(linea):
@@ -138,8 +139,8 @@ def clausulas_numeradas(contrato):
     Reconoce ordinales ("PRIMERA.", "Segunda.-"), "Cláusula 3", numeración "3." o "3)" (también como
     títulos de Markdown) y anexos. El estilo lo fija el primer encabezado. Cada subapartado "3.1" es
     una cláusula aparte con el encabezado de su cláusula madre delante; la madre solo se evalúa si
-    tiene texto propio además del encabezado. Lo anterior al primer encabezado (reunidos, exponen) y
-    las firmas no son cláusulas. Devuelve None si no encuentra al menos dos.
+    tiene texto propio además del encabezado. Lo anterior al primer encabezado (título, reunidos,
+    exponen) y las firmas no son cláusulas. Devuelve None si no encuentra al menos dos.
     """
     estilo, madre, bloques = None, None, []  # bloque: [tipo, encabezado, madre, líneas]
     for linea in contrato.splitlines():
@@ -147,8 +148,8 @@ def clausulas_numeradas(contrato):
         if bloques and PATRON_FIRMAS.match(limpia):
             break
         tipo = _tipo_encabezado(limpia, estilo)
-        if tipo == "subapartado" and madre is None:
-            tipo = None
+        if (tipo == "subapartado" and madre is None) or (tipo == "anexo" and not bloques):
+            tipo = None  # un anexo va después de las cláusulas (el título puede ser "Anexo de tratamiento...")
         if tipo is None:
             if bloques:
                 bloques[-1][3].append(linea.rstrip())

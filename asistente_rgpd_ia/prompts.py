@@ -137,7 +137,7 @@ INSTRUCCIONES:
 
 # Veredicto de una cláusula (salida estructurada: schemas.VeredictoClausulaPropuesto).
 # Variables: {punto} (texto de la cláusula) y {context} (fragmentos recuperados).
-# Definición de "contrario" y ejemplos decididos por el autor (30-11-2026).
+# Definición de "contrario", ejemplos y alcance (fuera_de_alcance) decididos por el autor (30-11-2026).
 VEREDICTO_CLAUSULA_TEMPLATE = """Eres un auditor de protección de datos. Revisa UNA cláusula de un contrato de
 encargo del tratamiento (art. 28 RGPD) contra los fragmentos normativos de abajo, y solo contra ellos.
 
@@ -164,8 +164,11 @@ ESTADOS (elige exactamente uno):
   interna"; "El proveedor podrá utilizar los datos para mejorar sus propios servicios".
 - no_accionable: demasiado genérica para verificar qué obligación asume. Ej.: "Las partes cumplirán
   la normativa aplicable en materia de protección de datos".
-- fuera_de_alcance: no tiene relación con la protección de datos. Ej.: precio, forma de pago o
-  jurisdicción.
+- fuera_de_alcance: no regula el tratamiento que hace el encargado por cuenta del responsable. Ej.:
+  precio, forma de pago o jurisdicción; responsabilidad, indemnizaciones o penalizaciones entre las
+  partes; obligaciones propias del Reglamento de IA (instrucciones de uso o supervisión humana del
+  sistema). En cambio, una cláusula sobre qué puede hacer el encargado con los datos sí está en el
+  alcance, aunque hable de IA (p. ej., usarlos para entrenar sus modelos).
 
 INSTRUCCIONES:
 - incompleto frente a contrario: si la cláusula simplemente no dice algo que la norma exige, es

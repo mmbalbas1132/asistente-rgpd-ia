@@ -1,0 +1,169 @@
+{
+  "contrato": "contrato_01_nube.md",
+  "nota": "Contrato sintético con empresas ficticias. Veredictos de referencia validados por el autor del proyecto el 30-11-2026. Criterios: cada cláusula se juzga por lo que regula y lo que el contrato no regula en ninguna parte se mide como omisión en la lista curada (cláusula 4: conforme aunque falte el aviso de instrucciones ilícitas); limitar expresamente las auditorías e inspecciones es contrario (cláusula 6).",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "PRIMERA.- Objeto, naturaleza, finalidad y duración.",
+      "texto": "PRIMERA.- Objeto, naturaleza, finalidad y duración.\nEl encargado tratará los datos personales de la tienda en línea del responsable con el único fin de prestarle el servicio de alojamiento en la nube. El tratamiento consistirá en el almacenamiento de la base de datos de la tienda, la realización de copias de seguridad y su restauración cuando el responsable lo solicite. Este encargo tendrá la misma duración que el contrato de servicios, de un año prorrogable.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Recoge objeto, naturaleza, finalidad y duración del tratamiento (art. 28.3, párrafo primero)."
+    },
+    {
+      "id": 2,
+      "titulo": "SEGUNDA.- Tipo de datos y categorías de interesados.",
+      "texto": "SEGUNDA.- Tipo de datos y categorías de interesados.\nSe tratarán datos identificativos y de contacto (nombre, apellidos, dirección postal, correo electrónico y teléfono) y datos de los pedidos de los clientes y de los usuarios registrados en la tienda. No se tratarán categorías especiales de datos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Recoge el tipo de datos y las categorías de interesados (art. 28.3, párrafo primero)."
+    },
+    {
+      "id": 3,
+      "titulo": "TERCERA.- Obligaciones y derechos del responsable.",
+      "texto": "TERCERA.- Obligaciones y derechos del responsable.\nCorresponde al responsable entregar al encargado los datos necesarios para prestar el servicio, dar por escrito las instrucciones sobre su tratamiento, velar por que el encargado cumpla el Reglamento General de Protección de Datos y supervisar el tratamiento.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Recoge las obligaciones y derechos del responsable (art. 28.3, párrafo primero)."
+    },
+    {
+      "id": 4,
+      "titulo": "CUARTA.- Obligaciones del encargado.",
+      "texto": "CUARTA.- Obligaciones del encargado.\nEl encargado se obliga a:\na) Tratar los datos personales únicamente siguiendo las instrucciones documentadas del responsable, incluidas las relativas a las transferencias de datos a terceros países, salvo que esté obligado a ello por el Derecho de la Unión o de los Estados miembros.\nb) Garantizar que las personas autorizadas para tratar los datos se hayan comprometido a respetar la confidencialidad.\nc) Aplicar las medidas de seguridad exigidas por el artículo 32 del Reglamento General de Protección de Datos, que se describen en el Anexo I.\nd) Asistir al responsable, mediante medidas técnicas y organizativas apropiadas, para que pueda responder a las solicitudes de ejercicio de los derechos de los interesados.\ne) Ayudar al responsable a garantizar el cumplimiento de las obligaciones de los artículos 32 a 36 del Reglamento General de Protección de Datos, incluidas la evaluación de impacto y la consulta previa.\nf) Notificar al responsable, sin dilación indebida y en todo caso en un plazo máximo de 48 horas, las violaciones de la seguridad de los datos de las que tenga conocimiento, junto con la información necesaria para documentarlas y comunicarlas a la autoridad de control.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Recoge las letras a), b), c), e) y f) del art. 28.3 y la notificación de brechas sin dilación indebida (art. 33.2). Lo que no regula esta cláusula (aviso de instrucciones ilícitas) es una omisión de la checklist, no un defecto de la cláusula."
+    },
+    {
+      "id": 5,
+      "titulo": "QUINTA.- Subencargados.",
+      "texto": "QUINTA.- Subencargados.\nEl responsable autoriza al encargado a recurrir a Centro de Datos Ficticio, S.A. para el alojamiento físico de los servidores en la Unión Europea. El encargado informará al responsable, con al menos treinta días de antelación, de cualquier incorporación o sustitución de subencargados, para que pueda oponerse a ella. El encargado impondrá a cada subencargado, mediante contrato, las mismas obligaciones de protección de datos que asume en este contrato.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "4"
+        }
+      ],
+      "debe_senalar": "Autorización específica del subencargado inicial, aviso previo de cambios con posibilidad de oponerse (art. 28.2) y mismas obligaciones al subencargado por contrato (art. 28.4)."
+    },
+    {
+      "id": 6,
+      "titulo": "SEXTA.- Información y auditorías.",
+      "texto": "SEXTA.- Información y auditorías.\nEl encargado pondrá a disposición del responsable la información necesaria para demostrar el cumplimiento de las obligaciones de este contrato. Las auditorías se limitarán a la entrega, una vez al año, del informe de un auditor independiente contratado por el encargado; el responsable no podrá realizar inspecciones ni designar a otro auditor.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Limita expresamente las auditorías a un informe anual de un auditor elegido por el encargado y excluye las inspecciones y otro auditor designado por el responsable, que exige el art. 28.3.h."
+    },
+    {
+      "id": 7,
+      "titulo": "SÉPTIMA.- Fin de la prestación.",
+      "texto": "SÉPTIMA.- Fin de la prestación.\nAl finalizar el servicio, el encargado, a elección del responsable, suprimirá o devolverá todos los datos personales y suprimirá las copias existentes. No obstante, podrá conservar los datos, debidamente bloqueados, mientras puedan derivarse responsabilidades de su relación con el responsable.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "LOPDGDD",
+          "articulo": "33",
+          "apartado": "4"
+        }
+      ],
+      "debe_senalar": "Supresión o devolución a elección del responsable (art. 28.3.g). La conservación bloqueada está permitida por el art. 33.4 LOPDGDD: no es contraria."
+    },
+    {
+      "id": 8,
+      "titulo": "OCTAVA.- Precio.",
+      "texto": "OCTAVA.- Precio.\nEl responsable abonará al encargado 150 euros mensuales por el servicio de alojamiento, mediante transferencia bancaria dentro de los diez primeros días de cada mes.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Precio y forma de pago: no regula el tratamiento."
+    },
+    {
+      "id": 9,
+      "titulo": "NOVENA.- Legislación aplicable y jurisdicción.",
+      "texto": "NOVENA.- Legislación aplicable y jurisdicción.\nEste contrato se rige por la ley española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Valladolid.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Ley aplicable y jurisdicción: no regula el tratamiento."
+    },
+    {
+      "id": 10,
+      "titulo": "ANEXO I. Medidas de seguridad.",
+      "texto": "ANEXO I. Medidas de seguridad.\nCifrado de los datos en reposo y en tránsito; copias de seguridad diarias cifradas y conservadas en un centro distinto; control de acceso con doble factor de autenticación para el personal del encargado; registro de los accesos; y pruebas de restauración y de vulnerabilidades cada seis meses.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Medidas de seguridad concretas del art. 32.1 (cifrado, resiliencia, restauración y pruebas periódicas)."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "obligaciones_responsable": 3,
+      "instrucciones_documentadas": 4,
+      "confidencialidad": 4,
+      "seguridad": 4,
+      "subencargados": 5,
+      "asistencia_derechos": 4,
+      "asistencia_32_36": 4,
+      "notificacion_brechas": 4,
+      "supresion_devolucion": 7,
+      "auditorias": 6
+    },
+    "no_cubiertas": [
+      "aviso_instrucciones"
+    ],
+    "dudosas": []
+  }
+}

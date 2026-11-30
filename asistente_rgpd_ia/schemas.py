@@ -184,7 +184,9 @@ class VeredictoClausulaPropuesto(BaseModel):
                     "correcta pero le falta algo que exige la norma (el silencio nunca es contrario); contrario: "
                     "permite algo que la norma prohíbe, o excluye, limita o condiciona expresamente algo que la norma "
                     "exige (si una parte es contraria, la cláusula es contraria); no_accionable: demasiado genérica "
-                    "para verificarla; fuera_de_alcance: no tiene que ver con la protección de datos.")
+                    "para verificarla; fuera_de_alcance: no regula el tratamiento que hace el encargado por cuenta del "
+                    "responsable (precio, jurisdicción, responsabilidad e indemnizaciones, obligaciones propias del "
+                    "Reglamento de IA).")
     explicacion: str = Field(description="Justificación breve del estado, basada en los fragmentos.")
     que_falta: list[str] = Field(description="Si es incompleto: cada cosa que exige la norma y la cláusula no recoge. "
                                              "Lista vacía en los demás estados.")

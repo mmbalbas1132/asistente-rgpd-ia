@@ -1,4 +1,5 @@
 """Perfil contrato (revisión de contratos de encargo, art. 28 RGPD), sin APIs ni modelos."""
+import json
 import typing
 
 import pytest
@@ -8,6 +9,7 @@ from langchain_core.runnables import RunnableLambda
 
 from asistente_rgpd_ia.audit.graph import aplicar_regla, cargar_checklist, crear_grafo, normalizar_checklist
 from asistente_rgpd_ia.audit.perfiles import PERFIL_ACTA, PERFIL_CONTRATO, clausulas_numeradas
+from asistente_rgpd_ia.config import RAIZ
 from asistente_rgpd_ia.schemas import (
     Cita,
     Clausula,
@@ -115,6 +117,14 @@ def test_madre_con_texto_propio_si_se_evalua():
 ])
 def test_estilos_de_encabezado(contrato, titulos):
     assert [c.titulo for c in clausulas_numeradas(contrato)] == titulos
+
+
+def test_titulo_anexo_y_otra_formula_de_firmas():
+    contrato = ("# Anexo de tratamiento de datos\nPreámbulo.\nCláusula 1. Objeto.\nTexto.\nCláusula 2. Precio.\n"
+                "Texto.\nANEXO I. Medidas.\nCifrado.\nY para que así conste, firman.")
+    assert [c.titulo for c in clausulas_numeradas(contrato)] == ["Cláusula 1. Objeto.", "Cláusula 2. Precio.",
+                                                                  "ANEXO I. Medidas."]
+    assert clausulas_numeradas(contrato)[-1].texto == "ANEXO I. Medidas.\nCifrado."
 
 
 def test_sin_clausulas_devuelve_none():
@@ -248,3 +258,41 @@ def test_grafo_completo_con_el_perfil_contrato():
     assert "⛔ Contrario | art. 28.2 RGPD |" in md and "**Contradice:** Exige autorización previa." in md
     assert "→ cláusula 1" in md and "no aplican" not in md
     assert "### Cláusula 1: PRIMERA.- Subencargados" in md
+
+
+# --- Contratos de evaluación (eval/contratos) ------------------------------------------------------
+
+CONTRATOS = sorted((RAIZ / "eval" / "contratos").glob("*.esperado.json"))
+
+
+@pytest.fixture(scope="module")
+def articulos():
+    from asistente_rgpd_ia.ingest import cargar_articulos
+    return {(a.norma, a.articulo): a for a in cargar_articulos() if a.tipo in ("articulado", "anexo")}
+
+
+def test_hay_cinco_contratos():
+    assert len(CONTRATOS) == 5
+
+
+@pytest.mark.parametrize("ruta", CONTRATOS, ids=lambda r: r.name.removesuffix(".esperado.json"))
+def test_esperado_coherente_con_el_contrato(ruta, articulos):
+    esperado = json.loads(ruta.read_text(encoding="utf-8"))
+    contrato = (ruta.parent / esperado["contrato"]).read_text(encoding="utf-8")
+    assert "empresas ficticias" in contrato
+
+    clausulas = clausulas_numeradas(contrato)                 # la segmentación reproduce el esperado
+    assert [(c.id, c.titulo, c.texto) for c in clausulas] == \
+           [(e["id"], e["titulo"], e["texto"]) for e in esperado["clausulas"]]
+
+    for e in esperado["clausulas"]:
+        assert e["estado"] in PERFIL_CONTRATO.estados and e["debe_senalar"]
+        assert bool(e["articulos_clave"]) == (e["estado"] in PERFIL_CONTRATO.estados_con_cita)
+        for ref in e["articulos_clave"]:
+            articulo = articulos[(ref["norma"], ref["articulo"])]
+            assert not ref["apartado"] or any(a.numero == ref["apartado"] for a in articulo.apartados), ref
+
+    obligaciones = esperado["obligaciones"]
+    ids = [*obligaciones["cubiertas"], *obligaciones["no_cubiertas"], *obligaciones["dudosas"]]
+    assert sorted(ids) == sorted(o["id"] for o in cargar_checklist(PERFIL_CONTRATO.ruta_checklist))
+    assert set(obligaciones["cubiertas"].values()) <= {c.id for c in clausulas}

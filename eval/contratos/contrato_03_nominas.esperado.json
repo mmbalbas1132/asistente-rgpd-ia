@@ -1,0 +1,178 @@
+{
+  "contrato": "contrato_03_nominas.md",
+  "nota": "Contrato sintético con empresas ficticias. Veredictos de referencia validados por el autor del proyecto el 30-11-2026. Criterio: fijar en el contrato una de las opciones del art. 28.3.g (aquí, la devolución) es conforme, porque el responsable elige al firmarlo (cláusula 9).",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "1. Objeto",
+      "texto": "1. Objeto\nEl encargado elaborará las nóminas, los seguros sociales y las retenciones del impuesto sobre la renta del responsable, para lo cual tratará los datos personales de su plantilla con la única finalidad de cumplir esas obligaciones laborales y fiscales.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Falta la duración del tratamiento (art. 28.3, párrafo primero)."
+    },
+    {
+      "id": 2,
+      "titulo": "2. Datos tratados",
+      "texto": "2. Datos tratados\nSe tratarán datos identificativos, número de afiliación a la Seguridad Social, datos bancarios, datos retributivos y datos familiares necesarios para calcular las retenciones, de los trabajadores del responsable y, en su caso, de sus familiares a cargo.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Tipo de datos y categorías de interesados (trabajadores y familiares a cargo)."
+    },
+    {
+      "id": 3,
+      "titulo": "3. Obligaciones del encargado (3.1)",
+      "texto": "3. Obligaciones del encargado\n3.1 El encargado tratará los datos solo siguiendo las instrucciones documentadas del responsable y le informará inmediatamente si considera que alguna instrucción infringe la normativa de protección de datos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Instrucciones documentadas (art. 28.3.a) y aviso de instrucciones ilícitas (párrafo final del 28.3)."
+    },
+    {
+      "id": 4,
+      "titulo": "3. Obligaciones del encargado (3.2)",
+      "texto": "3. Obligaciones del encargado\n3.2 El encargado garantizará que su personal autorizado se ha comprometido por escrito a respetar la confidencialidad de los datos, también después de terminar su relación con el encargado.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Compromiso de confidencialidad del personal autorizado (art. 28.3.b)."
+    },
+    {
+      "id": 5,
+      "titulo": "3. Obligaciones del encargado (3.3)",
+      "texto": "3. Obligaciones del encargado\n3.3 El encargado aplicará las medidas técnicas y organizativas apropiadas al riesgo que exige el artículo 32 del Reglamento General de Protección de Datos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Medidas apropiadas al riesgo del art. 32 (art. 28.3.c)."
+    },
+    {
+      "id": 6,
+      "titulo": "3. Obligaciones del encargado (3.4)",
+      "texto": "3. Obligaciones del encargado\n3.4 Si un trabajador ejerce sus derechos ante el encargado, este trasladará la solicitud al responsable en un plazo de cinco días hábiles y le asistirá para responderla.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Asistencia para atender los derechos de los interesados (art. 28.3.e)."
+    },
+    {
+      "id": 7,
+      "titulo": "3. Obligaciones del encargado (3.5)",
+      "texto": "3. Obligaciones del encargado\n3.5 El encargado notificará al responsable, sin dilación indebida, las violaciones de la seguridad de los datos de las que tenga conocimiento.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Notificación de brechas al responsable sin dilación indebida (art. 33.2)."
+    },
+    {
+      "id": 8,
+      "titulo": "4. Subencargados",
+      "texto": "4. Subencargados\nEl encargado no recurrirá a otros encargados sin la autorización previa y por escrito del responsable.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "4"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Exige autorización previa (art. 28.2), pero falta imponer al subencargado las mismas obligaciones de protección de datos (art. 28.4)."
+    },
+    {
+      "id": 9,
+      "titulo": "5. Fin del encargo",
+      "texto": "5. Fin del encargo\nAl terminar el encargo, el encargado devolverá al responsable todos los datos personales y suprimirá las copias existentes, salvo que el Derecho de la Unión o de los Estados miembros exija conservarlas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Devolución y supresión de las copias salvo obligación legal de conservarlas (art. 28.3.g)."
+    },
+    {
+      "id": 10,
+      "titulo": "6. Honorarios",
+      "texto": "6. Honorarios\nEl responsable abonará al encargado 12 euros por cada nómina elaborada, mediante domiciliación bancaria mensual.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Honorarios: no regula el tratamiento."
+    },
+    {
+      "id": 11,
+      "titulo": "7. Mejora continua",
+      "texto": "7. Mejora continua\nLas partes colaborarán para mejorar la protección de los datos de los trabajadores.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "Compromiso genérico de colaborar, sin obligaciones concretas."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "instrucciones_documentadas": 3,
+      "aviso_instrucciones": 3,
+      "confidencialidad": 4,
+      "seguridad": 5,
+      "asistencia_derechos": 6,
+      "notificacion_brechas": 7,
+      "subencargados": 8,
+      "supresion_devolucion": 9
+    },
+    "no_cubiertas": [
+      "obligaciones_responsable",
+      "asistencia_32_36",
+      "auditorias"
+    ],
+    "dudosas": []
+  }
+}
