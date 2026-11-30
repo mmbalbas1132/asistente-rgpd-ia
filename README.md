@@ -35,7 +35,7 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
 |---|---|
 | ![Auditoría](docs/capturas/auditoria_informe.png) | ![Respaldo web](docs/capturas/preguntas_respaldo_web.png) |
 
-| Revisión de un contrato de encargo: veredicto por cláusula y contenido obligatorio del art. 28.3 |
+| Revisión de un contrato de encargo subido en PDF: veredicto por cláusula y contenido obligatorio del art. 28.3 |
 |---|
 | ![Revisión de contrato](docs/capturas/contratos_informe.png) |
 
