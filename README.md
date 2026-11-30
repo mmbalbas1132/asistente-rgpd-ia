@@ -23,7 +23,7 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
   cláusulas, con un quinto estado `contrario` que también exige cita; acierta las 7 cláusulas fuera de
   alcance y 7 de las 9 contrarias. Su error principal está medido y explicado: es demasiado estricto con
   las cláusulas correctas.
-- 237 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
+- 242 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
 
 ## Capturas
 
@@ -439,6 +439,58 @@ Resúmenes: [`resumen_contratos_nuevos_v2.md`](eval/results/resumen_contratos_nu
 [`resumen_contratos_nuevos_v3.md`](eval/results/resumen_contratos_nuevos_v3.md) y
 [`resumen_contratos_v3.md`](eval/results/resumen_contratos_v3.md).
 
+### Experimento: los criterios de referencia en el prompt (no se adoptó)
+
+**Hipótesis:** varios errores no son de contexto, sino criterios de referencia del autor que el modelo
+no conoce. Si el prompt los recoge como reglas (sin ejemplos) junto con el índice del contrato, que
+hace falta para no reclamar a una cláusula lo que regula otra, el revisor acertará más sin volverse
+indulgente. Las reglas son siete: nombrar el colectivo basta como categorías de interesados; al
+encargado le basta notificar las brechas sin dilación indebida; remitir al art. 32 según el riesgo
+basta; una declaración sin obligación verificable es no accionable; fijar una de las opciones del
+28.3.g es conforme; condicionar lo exigido es contrario; y un canal distinto del escrito es incompleto.
+A la lista curada se le añadió que una remisión genérica a la normativa no cubre ninguna obligación.
+
+**Método:** un **conjunto de control** de 3 contratos y 35 cláusulas
+([`eval/contratos_control/`](eval/contratos_control/)), con veredictos fijados antes de ejecutar y,
+para cada criterio, **casos** (donde la regla debía cambiar el veredicto) y **contracasos** (donde no
+debía volverlo indulgente). La línea base (v2) se ejecutó antes de tocar el código y el criterio de
+adopción se fijó también antes: exactitud al menos 10 puntos mayor, ningún falso conforme más y que el
+recall de `contrario` y de `incompleto` no baje más de una cláusula.
+
+| Media de 2 ejecuciones | v2 (sistema actual) | v4 (índice + reglas) |
+|---|---|---|
+| **Control:** exactitud del estado | 63 % | 77 % ✅ |
+| **Control:** falsos conformes por ejecución | 0 | 0 ✅ |
+| **Control:** recall de `contrario` / `incompleto` | 3 de 4 / 4 de 5 | 4 de 4 / 4 de 5 ✅ |
+| Apartado: exactitud · falsos conformes por ejecución | 72 % · 1 | 73 % · **2** |
+| Original (dato optimista): exactitud · falsos conformes por ejecución | 78 % · 0 | 85 % · **0,5** |
+
+Por criterio, en el control, funcionan la de no accionable (de 0 a 4 de 4 casos), la de contrario por
+condición (de 0 a 2 de 2) y la del art. 32 (de 3 a 4 de 4), y a medias la del complemento en otra
+cláusula (de 0 a 2 de 6) y la del fin del encargo (de 1 a 2 de 4). No funcionan la de las categorías de
+interesados (0 de 4: el modelo sigue diciendo que falta el colectivo cuando está nombrado), la del canal
+(0 de 2: sale contrario) ni la de la remisión genérica en la lista curada (0 de 2).
+
+**Resultado: no se adoptó, aunque cumplía el criterio fijado**, y el cambio se revirtió (queda en el
+historial). Es la única vez que la decisión se aparta del criterio pre-registrado, y el motivo es una
+prueba que el control no podía dar: en el conjunto apartado aparece un falso conforme nuevo, en las dos
+ejecuciones, y es del peor tipo. Una cláusula que solo dice que el encargado «comunicará al responsable
+las violaciones de la seguridad de los datos», sin plazo, sale conforme con la explicación de que
+cumple la exigencia de notificar «sin dilación indebida». **El modelo atribuye a la cláusula algo que no
+dice**, con toda probabilidad inducido por la regla de las brechas. El control no tenía ese contracaso
+(una notificación sin plazo), solo el de una notificación condicionada, así que el criterio de adopción
+no podía detectarlo; fue un fallo de diseño del conjunto. Además aparece, en una de las dos ejecuciones
+del conjunto original, un falso conforme en una cláusula de subencargo que no traslada las obligaciones.
+
+Siguiente paso: precisar la regla de las brechas (si la cláusula no exige notificar sin dilación
+indebida, o algo equivalente, es incompleta) y medirla con un control nuevo que incluya la notificación
+sin plazo como contracaso.
+
+Resúmenes: [`resumen_contratos_control_v2.md`](eval/results/resumen_contratos_control_v2.md),
+[`resumen_contratos_control_v4.md`](eval/results/resumen_contratos_control_v4.md),
+[`resumen_contratos_nuevos_v4.md`](eval/results/resumen_contratos_nuevos_v4.md) y
+[`resumen_contratos_v4.md`](eval/results/resumen_contratos_v4.md).
+
 ---
 
 ## Instalación
@@ -483,7 +535,7 @@ python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, r
 ## Calidad
 
 ```bash
-pytest                                        # 237 tests, sin llamadas a APIs ni al modelo de re-ranking
+pytest                                        # 242 tests, sin llamadas a APIs ni al modelo de re-ranking
 pytest --cov=asistente_rgpd_ia --cov=app      # 93 % de cobertura
 ruff check .
 ```
@@ -527,11 +579,12 @@ asistente-rgpd-ia/
 │   ├── actas/                     # 6 actas sintéticas + veredictos esperados
 │   ├── contratos/                 # 5 contratos sintéticos + veredictos esperados
 │   ├── contratos_nuevos/          # 3 contratos apartados para medir cambios (no se usan para ajustar)
+│   ├── contratos_control/         # 3 contratos de control con casos y contracasos de cada criterio
 │   ├── run_eval.py                # Evaluación de preguntas (Ragas + métricas propias)
 │   ├── run_auditoria.py           # Evaluación de la auditoría (--perfil, --sufijo)
 │   └── results/                   # Resúmenes versionados (resumen*.md / .json)
 ├── scripts/descargar_corpus.py    # Descarga del corpus (API Cellar y BOE)
-├── tests/                         # 237 tests
+├── tests/                         # 242 tests
 ├── docs/                          # Defensa técnica (DEFENSA_TECNICA.md) y capturas
 ├── pyproject.toml                 # Configuración de ruff y pytest
 └── .github/workflows/ci.yml       # Lint + tests

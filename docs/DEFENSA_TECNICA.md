@@ -756,16 +756,37 @@ lista curada y evaluación medida).
   trampa que la v3 da por conforme salía incompleta por un motivo equivocado; por motivo correcto, la v3
   no empeora. Se aplicó el criterio tal como se fijó, sin reinterpretarlo.
 
-### 16.5 Qué haría a continuación
+### 16.5 Experimento: los criterios de referencia en el prompt (no se adoptó)
 
-1. Llevar al prompt los criterios de referencia que aún no están en él (qué cuenta como «categorías de
-   interesados»; fijar una de las opciones de la supresión es conforme), y medirlo con el conjunto
-   apartado y un criterio fijado antes.
+- **Hipótesis:** parte de los errores son criterios del autor que el modelo no conoce. Siete reglas en
+  el prompt (sin ejemplos), más el índice del contrato, deberían subir la exactitud sin volverlo
+  indulgente.
+- **Método:** un **conjunto de control** de 3 contratos y 35 cláusulas con **casos** y **contracasos**
+  de cada criterio; línea base y criterio de adopción fijados antes (+10 puntos de exactitud, ningún
+  falso conforme más, recall de `contrario` e `incompleto` sin bajar más de una cláusula).
+- **Resultado en el control:** exactitud del 63 % al 77 %, 0 falsos conformes, contrario 4 de 4 e
+  incompleto 4 de 5: **cumple el criterio**. Funcionan las reglas de no accionable, contrario por
+  condición y art. 32; no funcionan las de categorías de interesados, canal y remisión genérica.
+- **Pero no se adoptó.** En el conjunto apartado los falsos conformes pasan de 1 a 2 por ejecución, y el
+  nuevo es el peor error posible: una notificación de brechas **sin plazo** sale conforme porque el
+  modelo dice que la cláusula exige notificar «sin dilación indebida», cosa que no dice. Lo induce, con
+  toda probabilidad, la regla que dice que eso basta. El control solo tenía el contracaso de la
+  notificación condicionada, no el de la notificación sin plazo: fallo de diseño del conjunto, no del
+  criterio.
+- **Por qué apartarse del criterio fijado:** el criterio existía para impedir justo los falsos
+  conformes; ignorar una prueba directa de ese error porque llegó por otro conjunto sería cumplir la
+  letra contra el propósito. Se documenta como excepción, con los números de las dos versiones.
+
+### 16.6 Qué haría a continuación
+
+1. Precisar la regla de las brechas (sin la exigencia de notificar sin dilación indebida, o algo
+   equivalente, es incompleta) y medirla con un control nuevo que incluya la notificación sin plazo.
+   Las reglas que no funcionaron (categorías de interesados, canal) necesitan otro enfoque, no más texto.
 2. Usar el mapa «obligación → cláusula» que ya produce la lista curada en lugar del índice textual
    (obliga a ejecutar la lista antes que los veredictos).
 3. Lectura de PDF y DOCX (hoy solo texto o Markdown).
 
-### 16.6 Preguntas probables
+### 16.7 Preguntas probables
 
 - **«¿Por qué no un grafo nuevo para contratos?»** Porque el 90 % es igual y las garantías (validación
   de citas, revisión humana, lista curada) tienen que ser las mismas; duplicarlo habría hecho que
@@ -783,9 +804,15 @@ lista curada y evaluación medida).
   midió en un conjunto que no se había usado para ajustar nada, con la línea base y el criterio fijados
   antes, y no se adoptó. Además destapó errores que no son de contexto. Sin ese método habría parecido
   una mejora: en el conjunto original la exactitud sube un punto.
+- **«La v4 cumplía tu criterio y no la adoptaste: ¿no es eso mover la portería?»** Lo sería si se
+  hubiera hecho para adoptar algo. Aquí se rechaza una mejora de 14 puntos porque apareció, en otro
+  conjunto, el error que el criterio quería impedir: dar por conforme lo que no lo es, y además
+  describiendo mal la cláusula. Se dice abiertamente, con las cifras, y se señala el fallo de diseño del
+  control que lo dejó pasar.
 - **«¿Por qué cinco estados en contratos y cuatro en actas?»** Porque en un acta el caso apenas aparece y
   añadirlo habría roto la comparabilidad de sus métricas; en un contrato es el caso central.
 
-Cifras de esta ampliación: 237 tests sin llamadas a APIs, 93 % de cobertura; resultados en
-`eval/results/resumen_contratos.md` (v2), `resumen_contratos_v1.md` y, para el experimento del índice,
-`resumen_contratos_nuevos_v2.md`, `resumen_contratos_nuevos_v3.md` y `resumen_contratos_v3.md`.
+Cifras de esta ampliación: 242 tests sin llamadas a APIs, 93 % de cobertura; resultados en
+`eval/results/resumen_contratos.md` (v2), `resumen_contratos_v1.md`; para el experimento del índice,
+`resumen_contratos_nuevos_v2.md`, `resumen_contratos_nuevos_v3.md` y `resumen_contratos_v3.md`; y para
+el de los criterios, `resumen_contratos_control_v2.md` y los `resumen_contratos*_v4.md`.
