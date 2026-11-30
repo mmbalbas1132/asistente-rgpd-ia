@@ -6,7 +6,8 @@
 >
 > **Nota:** las secciones 1 a 15 son el documento de la defensa del 30-11-2026 y se conservan tal como se
 > presentaron (dos modos, 178 tests, 92 % de cobertura). La ampliación posterior, la revisión de
-> contratos de encargo, está en la [sección 16](#16-ampliación-posterior-revisión-de-contratos-de-encargo).
+> contratos de encargo y la carga de documentos en PDF, está en la
+> [sección 16](#16-ampliación-posterior-revisión-de-contratos-de-encargo).
 
 ---
 
@@ -692,7 +693,7 @@ en directo.
 Un tercer modo, añadido después de la defensa: recibe un contrato de encargo del tratamiento y lo revisa
 cláusula por cláusula frente al art. 28 RGPD y el art. 33 LOPDGDD, con las mismas garantías que el resto
 (veredictos cerrados, citas validadas en código, revisión humana sin respaldo, omisiones a partir de una
-lista curada y evaluación medida).
+lista curada y evaluación medida). Después se añadió la carga de actas y contratos en PDF (16.6).
 
 ### 16.1 Por qué se generalizó el grafo en lugar de duplicarlo
 
@@ -777,18 +778,43 @@ lista curada y evaluación medida).
   conformes; ignorar una prueba directa de ese error porque llegó por otro conjunto sería cumplir la
   letra contra el propósito. Se documenta como excepción, con los números de las dos versiones.
 
-### 16.6 Qué haría a continuación
+### 16.6 Carga de documentos en PDF
+
+- **Qué hace:** las pestañas de actas y de contratos aceptan, además de `.md` y `.txt`, un PDF con texto
+  seleccionable (`asistente_rgpd_ia/documentos.py`, con `pypdf`: Python puro y sin dependencias).
+- **El problema real no era leer el PDF, sino que un PDF no guarda párrafos:** guarda líneas cortadas
+  al ancho de la página. La segmentación trabaja por líneas (un acuerdo numerado ocupa una línea), y en
+  la primera prueba un acta en PDF perdía la mitad de sus acuerdos.
+- **Decisión:** recomponer los párrafos al extraer el texto, sin tocar la segmentación. Así los `.md` y
+  `.txt` siguen dando exactamente lo mismo y la evaluación existente sigue valiendo. Una línea se une a
+  la siguiente si no termina en signo de cierre, la siguiente no abre un bloque (encabezado, punto de
+  lista, firmas) y, además, la siguiente empieza en minúscula o la línea ocupa casi todo el ancho (un
+  título corto como «1. Objeto» no se une con su párrafo). Las palabras partidas con guion se recomponen.
+- **Verificación:**
+  - los 17 documentos de evaluación (6 actas y 11 contratos), impresos a PDF con dos maquetaciones
+    distintas, se segmentan **igual** que su Markdown, acuerdo por acuerdo y cláusula por cláusula;
+  - prueba real en la app: un contrato del conjunto apartado subido en PDF da las mismas 12 cláusulas
+    y **los mismos cuatro errores** que la v2 sobre su Markdown;
+  - tests sin APIs con dos PDF sintéticos en `tests/fixtures/`, uno en blanco y otro dañado, y la subida
+    en la app con `streamlit.testing`.
+- **Límites, dichos de entrada:**
+  - un PDF escaneado no tiene texto: la app lo avisa y no deja revisar (no hay OCR);
+  - la recomposición es una heurística probada con maquetaciones sencillas; dos columnas, tablas o
+    cabeceras y pies de página (números de página) pueden colar texto en una cláusula o romper un
+    párrafo. El informe enseña el texto de cada cláusula, así que el error se ve.
+- **En la demo:** subir `contrato_02_crm` en PDF en la pestaña de contratos (es la captura del README) y,
+  si preguntan por los límites, un PDF en blanco para enseñar el aviso.
+
+### 16.7 Qué haría a continuación
 
 1. Precisar la regla de las brechas (sin la exigencia de notificar sin dilación indebida, o algo
    equivalente, es incompleta) y medirla con un control nuevo que incluya la notificación sin plazo.
    Las reglas que no funcionaron (categorías de interesados, canal) necesitan otro enfoque, no más texto.
 2. Usar el mapa «obligación → cláusula» que ya produce la lista curada en lugar del índice textual
    (obliga a ejecutar la lista antes que los veredictos).
-3. Lectura de DOCX y de PDF escaneados (OCR). La de PDF con texto ya está hecha: el PDF no guarda
-   párrafos, así que se recomponen las líneas antes de segmentar, y los 17 documentos de evaluación
-   impresos a PDF se segmentan igual que su Markdown.
+3. Lectura de DOCX y de PDF escaneados (OCR); la de PDF con texto ya está hecha (16.6).
 
-### 16.7 Preguntas probables
+### 16.8 Preguntas probables
 
 - **«¿Por qué no un grafo nuevo para contratos?»** Porque el 90 % es igual y las garantías (validación
   de citas, revisión humana, lista curada) tienen que ser las mismas; duplicarlo habría hecho que
@@ -811,10 +837,18 @@ lista curada y evaluación medida).
   conjunto, el error que el criterio quería impedir: dar por conforme lo que no lo es, y además
   describiendo mal la cláusula. Se dice abiertamente, con las cifras, y se señala el fallo de diseño del
   control que lo dejó pasar.
+- **«En la sección 5 dices que el PDF no es fiable y ahora lo lees.»** Son dos usos distintos. Para el
+  corpus normativo hay una alternativa mejor: HTML y XML oficiales con la estructura marcada (artículo,
+  apartado), que es lo que permite citar «art. 33.1». Para el documento del usuario no hay alternativa:
+  llega como llega. Y lo que necesita la segmentación (los encabezados de cláusula y los números de
+  acuerdo) sobrevive a la conversión, como muestran los 17 documentos de evaluación.
+- **«¿Por qué no OCR?»** Porque añade una dependencia pesada y un error nuevo (letras mal leídas en
+  cláusulas que luego se citan) para un caso que nadie había pedido. La app lo detecta y lo dice.
 - **«¿Por qué cinco estados en contratos y cuatro en actas?»** Porque en un acta el caso apenas aparece y
   añadirlo habría roto la comparabilidad de sus métricas; en un contrato es el caso central.
 
-Cifras de esta ampliación: 248 tests sin llamadas a APIs, 93 % de cobertura; resultados en
+Cifras de esta ampliación: 248 tests sin llamadas a APIs (los de PDF, en `tests/test_documentos.py`),
+93 % de cobertura; resultados en
 `eval/results/resumen_contratos.md` (v2), `resumen_contratos_v1.md`; para el experimento del índice,
 `resumen_contratos_nuevos_v2.md`, `resumen_contratos_nuevos_v3.md` y `resumen_contratos_v3.md`; y para
 el de los criterios, `resumen_contratos_control_v2.md` y los `resumen_contratos*_v4.md`.
