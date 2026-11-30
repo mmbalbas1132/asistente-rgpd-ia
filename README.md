@@ -23,6 +23,8 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
   cláusulas, con un quinto estado `contrario` que también exige cita; acierta las 7 cláusulas fuera de
   alcance y 7 de las 9 contrarias. Su error principal está medido y explicado: es demasiado estricto con
   las cláusulas correctas.
+- **Actas y contratos se pueden subir en PDF** (con texto seleccionable): los 17 documentos de evaluación
+  impresos a PDF se dividen en los mismos acuerdos y cláusulas que su Markdown.
 - 248 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
 
 ## Capturas
@@ -252,6 +254,14 @@ Y las decisiones técnicas que las hacen posibles:
   que exige; el silencio nunca es contrario (es `incompleto` o una omisión de la lista curada). Las actas
   mantienen sus cuatro estados para que sus métricas sigan siendo comparables. El alcance es estrecho:
   responsabilidad, indemnizaciones y obligaciones propias del Reglamento de IA son `fuera_de_alcance`.
+- **PDF del usuario: se recomponen los párrafos, no se toca la segmentación.** Un PDF no guarda
+  párrafos, sino líneas cortadas al ancho de la página, y la segmentación trabaja por líneas (en la
+  primera prueba, un acta en PDF perdía la mitad de sus acuerdos). [`documentos.py`](asistente_rgpd_ia/documentos.py)
+  extrae el texto con `pypdf` y une las líneas de cada párrafo sin unir encabezados, puntos de lista ni
+  firmas. Así el Markdown y el texto siguen dando exactamente lo mismo, y los 17 documentos de evaluación
+  impresos a PDF con dos maquetaciones se segmentan igual que su Markdown. En la prueba real, un contrato
+  subido en PDF dio las mismas cláusulas y los mismos veredictos erróneos que su Markdown. Para el corpus
+  normativo se sigue usando HTML/XML, que marca artículos y apartados.
 - **Menos dependencias en retirada.** BM25 (sobre `rank-bm25`) y el re-ranker (sobre
   `sentence-transformers`) son unas pocas líneas propias en lugar de las clases de `langchain-community`.
 
@@ -518,7 +528,7 @@ acuerdos, alrededor de un minuto; la revisión de un contrato de 10 cláusulas, 
 ## Uso
 
 ```bash
-streamlit run app.py                                     # interfaz: preguntas, actas y contratos
+streamlit run app.py                                     # interfaz: preguntas, actas y contratos (.md, .txt o PDF)
 
 python -m asistente_rgpd_ia.audit.graph eval/actas/acta_01_proveedores.md --salida informe.md
 python -m asistente_rgpd_ia.audit.graph eval/contratos/contrato_02_crm.md --perfil contrato
@@ -541,7 +551,8 @@ ruff check .
 ```
 
 Los tests usan el corpus real (parseo, chunking, BM25, referencias de las dos listas curadas y de los
-conjuntos de evaluación, y segmentación de los contratos de evaluación) y dobles para todo lo que llama a un modelo (cadena, grafo de auditoría, interfaz con
+conjuntos de evaluación, segmentación de los contratos de evaluación y de un acta y un contrato
+sintéticos en PDF) y dobles para todo lo que llama a un modelo (cadena, grafo de auditoría, interfaz con
 `streamlit.testing`). [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta lint y tests en cada
 push sin necesidad de secretos.
 
@@ -612,9 +623,13 @@ asistente-rgpd-ia/
   ejemplo, usar casillas premarcadas para el consentimiento): `incompleto` supone ir en la dirección
   correcta. El estado `contrario` existe solo en la revisión de contratos, a propósito, para que las
   métricas de las actas sigan siendo comparables.
+- **Documentos subidos:** la interfaz lee texto, Markdown y PDF con texto seleccionable; no lee DOCX ni
+  PDF escaneados (no hay OCR: la app lo avisa y no deja revisar). La línea de comandos solo lee texto o
+  Markdown. La recomposición de párrafos se ha probado con maquetaciones sencillas: dos columnas, tablas o
+  números de página pueden colar texto en un acuerdo o una cláusula (el informe muestra el texto de cada
+  uno, así que se ve).
 - **Revisión de contratos:**
-  - Lee texto, Markdown y PDF con texto seleccionable; no lee DOCX ni PDF escaneados (no hay OCR: la
-    app avisa). Da por hecho que el contrato consta por escrito (art. 28.9 RGPD).
+  - Da por hecho que el contrato consta por escrito (art. 28.9 RGPD).
   - Revisa el contenido del art. 28 RGPD y del art. 33 LOPDGDD; no revisa responsabilidad,
     indemnizaciones, penalizaciones ni obligaciones propias del Reglamento de IA.
   - El revisor de cada cláusula no ve el resto del contrato, y por eso le reclama lo que el contrato
