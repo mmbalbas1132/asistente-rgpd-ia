@@ -23,7 +23,7 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
   cláusulas, con un quinto estado `contrario` que también exige cita; acierta las 7 cláusulas fuera de
   alcance y 7 de las 9 contrarias. Su error principal está medido y explicado: es demasiado estricto con
   las cláusulas correctas.
-- 233 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
+- 237 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
 
 ## Capturas
 
@@ -389,7 +389,8 @@ Matriz de confusión (v2, ejecución 1; filas: esperado, columnas: obtenido):
   que estaba en los veredictos esperados pero no en el prompt: las listas de «qué falta» se acortan y la
   estabilidad sube del 91 % al 98 %, pero el estado apenas cambia. Es un error conservador: ninguna
   cláusula incompleta, contraria, no accionable o fuera de alcance salió como conforme en ninguna de las
-  dos ejecuciones. Su solución es de diseño: pasar al revisor el índice del contrato.
+  dos ejecuciones. Se probó una solución de diseño, pasar al revisor el índice del contrato, y no superó
+  el criterio fijado de antemano (ver el experimento más abajo).
 - **La frontera entre incompleto y contrario es inestable en los dos sentidos**: una notificación de
   brechas condicionada a terminar una investigación interna sale incompleta, y unas instrucciones
   «verbales», que el criterio de referencia considera incompletas, salen contrarias.
@@ -397,6 +398,46 @@ Matriz de confusión (v2, ejecución 1; filas: esperado, columnas: obtenido):
   ajustó el prompt a casos concretos. Con 56 cláusulas, cada una son casi 2 puntos de exactitud.
 - En las omisiones, el único fallo (en las dos ejecuciones) es una remisión genérica a la normativa que
   se toma como cobertura de las obligaciones del responsable.
+
+### Experimento: el índice del contrato (no se adoptó)
+
+**Hipótesis:** si el revisor de cada cláusula recibe un índice del resto del contrato (el encabezado y el
+principio del texto de cada cláusula), dejará de reclamarle lo que el contrato regula en otra parte.
+
+**Método:** para no medir sobre el conjunto que destapó el error, se escribió un **conjunto apartado** de
+3 contratos y 37 cláusulas ([`eval/contratos_nuevos/`](eval/contratos_nuevos/)) con veredictos fijados
+antes de ejecutar nada. Incluye 5 conformes cuyo complemento está en otra cláusula (las que debía
+arreglar el índice) y 5 **trampas**: incompletas a las que les falta algo que no está en ninguna parte
+del contrato (las que el índice no debía volver indulgentes). La línea base (v2) se ejecutó antes de
+tocar el código, y el criterio de adopción también se fijó antes: no más falsos conformes que la línea
+base, al menos 15 puntos más de recall de `conforme` y una exactitud que no baje.
+
+| Conjunto apartado (media de 2 ejecuciones) | v2 (línea base) | v3 (índice) | Criterio |
+|---|---|---|---|
+| Falsos conformes por ejecución | 1 | 2 | ≤ 1 ❌ |
+| Recall de `conforme` | 63 % | 70 % | ≥ 78 % ❌ |
+| Exactitud del estado | 72 % | 73 % | ≥ 72 % ✅ |
+| Trampas acertadas por el motivo correcto | 2,5 de 5 | 3 de 5 | — |
+
+En el conjunto original, un dato optimista, la exactitud pasa del 78 % al 79 %.
+
+**Resultado: no se adoptó**, y el cambio se revirtió (queda en el historial). Lectura:
+
+- El índice acorta mucho las listas de «qué falta», pero casi siempre queda algo y el estado no cambia.
+- Parte de lo que falla no es falta de contexto: en las tres cláusulas de datos el modelo dice que faltan
+  las «categorías de interesados», aunque nombran a los alumnos, los pacientes o los suscriptores; y
+  exige poder devolver los datos donde el contrato solo prevé suprimirlos, contra el criterio de
+  referencia.
+- El falso conforme nuevo, una cláusula de objeto sin duración en ninguna parte, es el riesgo que
+  buscaban las trampas. Con un matiz: en la v2 esa trampa salía incompleta por un motivo equivocado
+  (reclamaba otros temas), y contando solo los aciertos por el motivo correcto la v3 no empeora. El
+  criterio se aplicó tal como se había fijado.
+- Siguientes candidatos, que se medirían igual: llevar al prompt los criterios de referencia que aún no
+  están en él y usar el mapa «obligación → cláusula» de la lista curada en lugar del índice.
+
+Resúmenes: [`resumen_contratos_nuevos_v2.md`](eval/results/resumen_contratos_nuevos_v2.md),
+[`resumen_contratos_nuevos_v3.md`](eval/results/resumen_contratos_nuevos_v3.md) y
+[`resumen_contratos_v3.md`](eval/results/resumen_contratos_v3.md).
 
 ---
 
@@ -434,6 +475,7 @@ python -m asistente_rgpd_ia.audit.procesador_reuniones reunion.mp4   # transcrib
 python eval/run_eval.py          # evaluación de preguntas (≈25 min, ≈4-5 $); --solo-metricas sin API
 python eval/run_auditoria.py     # evaluación de la auditoría (≈13 min, <1 $); --solo-metricas sin API
 python eval/run_auditoria.py --perfil contrato   # evaluación de los contratos (≈17 min); ídem
+python eval/run_auditoria.py --perfil contrato_nuevo --sufijo v2   # conjunto apartado, resultados etiquetados
 
 python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, rehacer la ingesta)
 ```
@@ -441,7 +483,7 @@ python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, r
 ## Calidad
 
 ```bash
-pytest                                        # 233 tests, sin llamadas a APIs ni al modelo de re-ranking
+pytest                                        # 237 tests, sin llamadas a APIs ni al modelo de re-ranking
 pytest --cov=asistente_rgpd_ia --cov=app      # 93 % de cobertura
 ruff check .
 ```
@@ -484,11 +526,12 @@ asistente-rgpd-ia/
 │   ├── qa_dataset.jsonl           # 30 preguntas con referencias
 │   ├── actas/                     # 6 actas sintéticas + veredictos esperados
 │   ├── contratos/                 # 5 contratos sintéticos + veredictos esperados
+│   ├── contratos_nuevos/          # 3 contratos apartados para medir cambios (no se usan para ajustar)
 │   ├── run_eval.py                # Evaluación de preguntas (Ragas + métricas propias)
-│   ├── run_auditoria.py           # Evaluación de la auditoría (--perfil acta | contrato)
+│   ├── run_auditoria.py           # Evaluación de la auditoría (--perfil, --sufijo)
 │   └── results/                   # Resúmenes versionados (resumen*.md / .json)
 ├── scripts/descargar_corpus.py    # Descarga del corpus (API Cellar y BOE)
-├── tests/                         # 233 tests
+├── tests/                         # 237 tests
 ├── docs/                          # Defensa técnica (DEFENSA_TECNICA.md) y capturas
 ├── pyproject.toml                 # Configuración de ruff y pytest
 └── .github/workflows/ci.yml       # Lint + tests
@@ -521,8 +564,8 @@ asistente-rgpd-ia/
   - Revisa el contenido del art. 28 RGPD y del art. 33 LOPDGDD; no revisa responsabilidad,
     indemnizaciones, penalizaciones ni obligaciones propias del Reglamento de IA.
   - El revisor de cada cláusula no ve el resto del contrato, y por eso le reclama lo que el contrato
-    regula en otra cláusula (el error principal de la evaluación). El siguiente paso sería pasarle el
-    índice del contrato y medirlo con contratos nuevos.
+    regula en otra cláusula (el error principal de la evaluación). Pasarle el índice del contrato no
+    superó el criterio de adopción en un conjunto apartado (ver Evaluación); queda abierto.
   - La evaluación son 5 contratos sintéticos con un único criterio de referencia, el del autor.
   - Una cita de la letra h) o del párrafo final del art. 28.3 se muestra como «letras g-h», porque esa es
     la granularidad del fragmento: el texto citado sí se comprueba literalmente.

@@ -736,14 +736,36 @@ lista curada y evaluación medida).
 - **Decisión:** no seguir ajustando el prompt contra las mismas 56 cláusulas (sería ajustar al conjunto
   de evaluación) y dejar documentado el siguiente paso.
 
-### 16.4 Qué haría a continuación
+### 16.4 Experimento: el índice del contrato (resultado negativo)
 
-1. **Pasar al revisor el índice del contrato** (los títulos de las demás cláusulas), para que sepa qué
-   está regulado en otro sitio, y medirlo con contratos de evaluación nuevos.
-2. Ejemplos de la frontera incompleto / contrario en el prompt, también medidos con contratos nuevos.
+- **Hipótesis:** si el revisor recibe un índice del resto del contrato (encabezado y principio del texto
+  de cada cláusula), dejará de reclamar a una cláusula lo que el contrato regula en otra.
+- **Método, pensado para no hacerse trampas:**
+  - un **conjunto apartado** de 3 contratos y 37 cláusulas, con veredictos fijados antes de ejecutar;
+  - 5 casos «repartidos» (lo que el índice debía arreglar) y 5 **trampas** (incompletas a las que les
+    falta algo que no está en ninguna parte: lo que el índice no debía volver indulgente);
+  - la línea base ejecutada **antes** de tocar el código;
+  - el criterio de adopción fijado **antes** de ver nada: no más falsos conformes que la línea base,
+    +15 puntos de recall de `conforme` y exactitud no menor.
+- **Resultado:** falsos conformes de 1 a 2 por ejecución, recall de `conforme` del 63 % al 70 % y
+  exactitud del 72 % al 73 %. No cumple dos de las tres condiciones, así que **no se adoptó** y el commit
+  se revirtió (queda en el historial).
+- **Lectura:** el índice acorta las listas de «qué falta», pero no cambia el estado; parte de lo que
+  falla no es contexto (el modelo no reconoce «alumnos» o «pacientes» como categorías de interesados, y
+  exige poder devolver los datos donde el contrato solo prevé suprimirlos). Matiz: en la línea base, la
+  trampa que la v3 da por conforme salía incompleta por un motivo equivocado; por motivo correcto, la v3
+  no empeora. Se aplicó el criterio tal como se fijó, sin reinterpretarlo.
+
+### 16.5 Qué haría a continuación
+
+1. Llevar al prompt los criterios de referencia que aún no están en él (qué cuenta como «categorías de
+   interesados»; fijar una de las opciones de la supresión es conforme), y medirlo con el conjunto
+   apartado y un criterio fijado antes.
+2. Usar el mapa «obligación → cláusula» que ya produce la lista curada en lugar del índice textual
+   (obliga a ejecutar la lista antes que los veredictos).
 3. Lectura de PDF y DOCX (hoy solo texto o Markdown).
 
-### 16.5 Preguntas probables
+### 16.6 Preguntas probables
 
 - **«¿Por qué no un grafo nuevo para contratos?»** Porque el 90 % es igual y las garantías (validación
   de citas, revisión humana, lista curada) tienen que ser las mismas; duplicarlo habría hecho que
@@ -757,8 +779,13 @@ lista curada y evaluación medida).
 - **«¿La v2 no está ajustada al conjunto de evaluación?»** Su mejora es optimista por eso, y así se dice.
   El cambio fue un criterio general decidido antes de ver los resultados, no un ajuste a casos concretos;
   y el siguiente cambio se medirá con contratos nuevos.
+- **«¿No es un fracaso que el índice no funcionara?»** Es un resultado: la hipótesis era razonable, se
+  midió en un conjunto que no se había usado para ajustar nada, con la línea base y el criterio fijados
+  antes, y no se adoptó. Además destapó errores que no son de contexto. Sin ese método habría parecido
+  una mejora: en el conjunto original la exactitud sube un punto.
 - **«¿Por qué cinco estados en contratos y cuatro en actas?»** Porque en un acta el caso apenas aparece y
   añadirlo habría roto la comparabilidad de sus métricas; en un contrato es el caso central.
 
-Cifras de esta ampliación: 233 tests sin llamadas a APIs, 93 % de cobertura; resultados en
-`eval/results/resumen_contratos.md` (v2) y `resumen_contratos_v1.md`.
+Cifras de esta ampliación: 237 tests sin llamadas a APIs, 93 % de cobertura; resultados en
+`eval/results/resumen_contratos.md` (v2), `resumen_contratos_v1.md` y, para el experimento del índice,
+`resumen_contratos_nuevos_v2.md`, `resumen_contratos_nuevos_v3.md` y `resumen_contratos_v3.md`.
