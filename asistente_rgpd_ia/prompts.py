@@ -136,22 +136,14 @@ INSTRUCCIONES:
   no las filtres ni las juzgues, porque se evalúan después."""
 
 # Veredicto de una cláusula (salida estructurada: schemas.VeredictoClausulaPropuesto).
-# Variables: {punto} (texto de la cláusula), {indice} (las demás cláusulas) y {context} (fragmentos).
+# Variables: {punto} (texto de la cláusula) y {context} (fragmentos recuperados).
 # Definición de "contrario", ejemplos y alcance (fuera_de_alcance) decididos por el autor (30-11-2026).
 # v2 (30-11-2026): se añade el criterio del autor de juzgar cada cláusula solo por lo que regula, que
 # estaba en los veredictos de referencia pero no en el prompt (la evaluación v1 lo puso de manifiesto).
-# v3 (30-11-2026): {indice} con las demás cláusulas (encabezado y principio del texto), para que el
-# revisor sepa qué regula el resto del contrato; se mide con un conjunto apartado (eval/contratos_nuevos).
-# v4 (30-11-2026): índice de la v3 más los criterios de referencia del autor que faltaban en el prompt
-# (CRITERIOS DE REFERENCIA: C1-C3, P3, P4, P6, P7; P12 se apoya en el índice). Solo reglas, sin
-# ejemplos nuevos; se mide con un conjunto de control (eval/contratos_control).
 VEREDICTO_CLAUSULA_TEMPLATE = """Eres un auditor de protección de datos. Revisa UNA cláusula de un contrato de
 encargo del tratamiento (art. 28 RGPD) contra los fragmentos normativos de abajo, y solo contra ellos.
 
 CLÁUSULA: {punto}
-
-RESTO DEL CONTRATO (índice de las demás cláusulas, solo como referencia):
-{indice}
 
 FRAGMENTOS NORMATIVOS:
 {context}
@@ -181,12 +173,9 @@ ESTADOS (elige exactamente uno):
   alcance, aunque hable de IA (p. ej., usarlos para entrenar sus modelos).
 
 INSTRUCCIONES:
-- Juzga la cláusula solo por lo que regula, y usa el índice para saber qué regula el resto del
-  contrato: no le reclames lo que el índice muestra regulado en otra cláusula, ni contenido del art.
-  28.3 que pertenece a otros temas (las omisiones del contrato se revisan aparte). En que_falta pon solo
-  lo que falta sobre el tema de esta cláusula y no aparece en ninguna otra.
-- No juzgues las demás cláusulas ni las cites: el índice es solo una referencia y el veredicto es de
-  esta cláusula.
+- Juzga la cláusula solo por lo que regula: no le exijas contenido del art. 28.3 que no trata, porque
+  el contrato puede regularlo en otra cláusula y las omisiones del contrato se revisan aparte. En
+  que_falta pon solo lo que falta sobre el tema de esta cláusula.
 - incompleto frente a contrario: si la cláusula simplemente no dice algo que la norma exige, es
   incompleto (el silencio nunca es contrario). Es contrario solo si dice algo en sentido opuesto a la
   norma. Si una parte de la cláusula es contraria, la cláusula es contraria aunque el resto cumpla.
@@ -196,28 +185,7 @@ INSTRUCCIONES:
   el preámbulo solo complementan).
 - Citas: en texto_literal copia EXACTAMENTE un trozo continuo del texto normativo del fragmento (nunca
   del encabezado), sin puntos suspensivos. Indica fragmento, norma, artículo y apartado del fragmento.
-- explicacion: breve y concreta. que_falta solo en incompleto y que_contradice solo en contrario.
-
-CRITERIOS DE REFERENCIA:
-- Categorías de interesados: basta con que el contrato nombre el colectivo o los colectivos de personas
-  cuyos datos se tratan; no exijas una clasificación más detallada.
-- Notificación de brechas al responsable: basta con que sea sin dilación indebida. No exijas el
-  contenido de la notificación a la autoridad de control (art. 33.3), que corresponde al responsable.
-  Supeditarla a cualquier circunstancia que la retrase es contrario.
-- Seguridad: basta con que obligue a aplicar las medidas del art. 32 apropiadas al riesgo; no exijas que
-  reproduzca cada medida del art. 32 ni de otras normas. Una o varias medidas concretas sin esa
-  obligación general son incompleto.
-- No accionable: si la cláusula no impone ninguna obligación concreta y verificable (solo declara una
-  intención, una valoración o un deber genérico de diligencia o de cumplimiento), es no_accionable,
-  aunque hable de un tema del art. 28.3. Si impone una obligación concreta pero insuficiente, es
-  incompleto.
-- Fin del encargo: la elección del art. 28.3.g es del responsable. Si el contrato ya fija una opción
-  (suprimir, devolver o entregar a otro encargado), es conforme; dejar la elección al encargado es
-  contrario.
-- Contrario por condición: si la cláusula supedita una obligación a una condición o a un momento que
-  impide cumplirla tal como la exige la norma, es contrario.
-- Forma o canal: si la cláusula fija una forma o un canal distinto del exigido sin excluir expresamente
-  lo que la norma exige, es incompleto, no contrario."""
+- explicacion: breve y concreta. que_falta solo en incompleto y que_contradice solo en contrario."""
 
 # Cobertura de la checklist del art. 28.3 (salida estructurada: schemas.ComprobacionChecklistContrato).
 # Variables: {puntos} (cláusulas) y {obligaciones}.
@@ -236,6 +204,4 @@ INSTRUCCIONES:
   contrario a la norma; indica el id de la cláusula que la trata.
 - no_cubierta: ninguna cláusula la trata.
 - Todas las obligaciones de la lista aplican siempre.
-- No juzgues si la cláusula cumple la obligación (eso se revisa aparte): solo si la trata.
-- Una remisión genérica a la normativa o a las obligaciones legales de las partes no trata ninguna
-  obligación concreta de la lista: no la cuentes como cubierta."""
+- No juzgues si la cláusula cumple la obligación (eso se revisa aparte): solo si la trata."""
