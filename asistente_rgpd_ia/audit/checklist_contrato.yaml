@@ -1,0 +1,65 @@
+# Lista curada del contenido obligatorio de un contrato de encargo del tratamiento (art. 28.3 RGPD).
+# Referencias verificadas contra el corpus a 30-11-2026 (art. 28 y 33.2 RGPD; art. 33 LOPDGDD); el
+# test tests/test_checklist.py comprueba que existen artículo, apartado y letra.
+# ambito: contrato -> siempre aplica (no hay "no_aplica").
+#
+# Criterios del autor (30-11-2026):
+# - La forma escrita (art. 28.9) no está en la lista: si el sistema lee el texto, ya consta por escrito.
+# - La notificación de brechas va aparte de la asistencia de la letra f), para medir su omisión sola.
+# - Supresión o devolución con el art. 33.3 y 33.4 LOPDGDD: la conservación bloqueada es lícita.
+# - Fuera de la lista (no son contenido del contrato): art. 28.1 (garantías suficientes, obligación del
+#   responsable al elegir), art. 30.2, art. 37 y capítulo V (las transferencias ya están en la letra a).
+
+obligaciones:
+  - id: objeto_duracion
+    descripcion: Objeto, duración, naturaleza y finalidad del tratamiento
+    referencias: ["art. 28.3 RGPD"]
+    ambito: contrato
+  - id: datos_interesados
+    descripcion: Tipo de datos personales y categorías de interesados
+    referencias: ["art. 28.3 RGPD"]
+    ambito: contrato
+  - id: obligaciones_responsable
+    descripcion: Obligaciones y derechos del responsable
+    referencias: ["art. 28.3 RGPD"]
+    ambito: contrato
+  - id: instrucciones_documentadas
+    descripcion: Tratar los datos solo siguiendo instrucciones documentadas del responsable, también para las transferencias
+    referencias: ["art. 28.3.a RGPD", "art. 29 RGPD"]
+    ambito: contrato
+  - id: confidencialidad
+    descripcion: Compromiso de confidencialidad del personal autorizado para tratar los datos
+    referencias: ["art. 28.3.b RGPD"]
+    ambito: contrato
+  - id: seguridad
+    descripcion: Medidas de seguridad del art. 32
+    referencias: ["art. 28.3.c RGPD", "art. 32 RGPD"]
+    ambito: contrato
+  - id: subencargados
+    descripcion: Subencargados solo con autorización previa (específica, o general con aviso de los cambios y posibilidad de oponerse) y con las mismas obligaciones que el encargado
+    referencias: ["art. 28.2 RGPD", "art. 28.3.d RGPD", "art. 28.4 RGPD"]
+    ambito: contrato
+  - id: asistencia_derechos
+    descripcion: Asistencia al responsable para atender los derechos de los interesados
+    referencias: ["art. 28.3.e RGPD"]
+    ambito: contrato
+  - id: asistencia_32_36
+    descripcion: Asistencia al responsable con la seguridad, la evaluación de impacto y la consulta previa
+    referencias: ["art. 28.3.f RGPD"]
+    ambito: contrato
+  - id: notificacion_brechas
+    descripcion: Notificar las brechas de seguridad al responsable sin dilación indebida
+    referencias: ["art. 28.3.f RGPD", "art. 33.2 RGPD"]
+    ambito: contrato
+  - id: supresion_devolucion
+    descripcion: Al terminar, suprimir o devolver los datos (o entregarlos a un nuevo encargado) a elección del responsable; devolverlos si hay obligación legal de conservarlos
+    referencias: ["art. 28.3.g RGPD", "art. 33.3 LOPDGDD", "art. 33.4 LOPDGDD"]
+    ambito: contrato
+  - id: auditorias
+    descripcion: Poner a disposición del responsable la información para demostrar el cumplimiento y permitir auditorías e inspecciones
+    referencias: ["art. 28.3.h RGPD"]
+    ambito: contrato
+  - id: aviso_instrucciones
+    descripcion: Informar de inmediato al responsable si una instrucción infringe la normativa de protección de datos
+    referencias: ["art. 28.3 RGPD"]
+    ambito: contrato

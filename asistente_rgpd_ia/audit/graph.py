@@ -18,6 +18,7 @@ nombres de las actas ("acta", "acuerdos").
 
 Uso (desde la raíz del proyecto):
     python -m asistente_rgpd_ia.audit.graph eval/actas/acta_01_proveedores.md [--salida informe.md]
+    python -m asistente_rgpd_ia.audit.graph contrato.md --perfil contrato
 """
 import argparse
 import json
@@ -34,6 +35,7 @@ from langgraph.types import Send
 
 from asistente_rgpd_ia.audit.perfiles import (
     PERFIL_ACTA,
+    PERFIL_CONTRATO,
     acuerdos_numerados,  # noqa: F401  (se reexporta: lo importan tests y eval)
 )
 from asistente_rgpd_ia.audit.report import construir_informe, informe_markdown
@@ -69,11 +71,13 @@ def aplicar_regla(acuerdo, propuesto, docs, estados_con_cita=ESTADOS_CON_CITA):
     - los estados de estados_con_cita (en actas, conforme e incompleto) exigen al menos una cita válida
       de articulado o anexo;
     - incompleto exige decir qué falta;
+    - contrario (solo perfil contrato) exige decir qué contradice;
     - no_accionable y fuera_de_alcance exigen una justificación (pueden ir sin cita).
     Si no se cumple, el acuerdo va a revisión humana (estado=None) en lugar de inventar un estado.
     """
     validas, descartadas = validar_citas(propuesto.citas, docs)
     que_falta = [q.strip() for q in propuesto.que_falta if q.strip()]
+    que_contradice = getattr(propuesto, "que_contradice", "").strip()  # solo existe en el esquema del contrato
 
     motivo = ""
     if propuesto.estado in estados_con_cita and not any(c.tipo in TIPOS_BASE_LEGAL for c in validas):
@@ -81,6 +85,8 @@ def aplicar_regla(acuerdo, propuesto, docs, estados_con_cita=ESTADOS_CON_CITA):
                   f"superó la validación.")
     elif propuesto.estado == "incompleto" and not que_falta:
         motivo = "El modelo propuso «incompleto» sin indicar qué falta."
+    elif propuesto.estado == "contrario" and not que_contradice:
+        motivo = "El modelo propuso «contrario» sin indicar qué contradice."
     elif not propuesto.explicacion.strip():
         motivo = f"El modelo propuso «{propuesto.estado}» sin justificarlo."
 
@@ -97,16 +103,19 @@ def aplicar_regla(acuerdo, propuesto, docs, estados_con_cita=ESTADOS_CON_CITA):
         revision_humana=bool(motivo),
         motivo_revision=motivo,
         docs=list(docs),
+        que_contradice=que_contradice if propuesto.estado == "contrario" else "",
     )
 
 
-def normalizar_checklist(comprobacion, checklist, acuerdos):
+def normalizar_checklist(comprobacion, checklist, acuerdos, campo_id="acuerdo_id"):
     """Regla de diseño 4: una entrada por obligación de la lista curada, y coherente con ella.
 
     - Se ignoran ids que no están en la lista y duplicados; las que falten quedan no_cubierta.
     - cubierta exige un acuerdo que exista.
     - no_aplica solo vale para el ámbito ia (las del RGPD siempre aplican) y solo si el acta no trata
       IA (ver coherencia_ia).
+    campo_id es el nombre del id del punto en la entrada del modelo y en el resultado ("acuerdo_id",
+    "clausula_id"; ver PerfilAuditoria.campo_id).
     """
     ids_acuerdos = {a.id for a in acuerdos}
     propuestas = {}
@@ -123,13 +132,13 @@ def normalizar_checklist(comprobacion, checklist, acuerdos):
             estado, acuerdo_id = "no_cubierta", None
             justificacion = "El modelo no la evaluó; se marca como no cubierta."
         else:
-            estado, acuerdo_id, justificacion = entrada.estado, entrada.acuerdo_id, entrada.justificacion
+            estado, acuerdo_id, justificacion = entrada.estado, getattr(entrada, campo_id), entrada.justificacion
         if estado == "cubierta" and acuerdo_id not in ids_acuerdos:
             estado, justificacion = "no_cubierta", f"{justificacion} (marcada como cubierta sin un acuerdo válido)"
         if estado == "no_aplica" and obligacion["ambito"] != "ia":
             estado, justificacion = "no_cubierta", f"{justificacion} (las obligaciones del RGPD siempre aplican)"
         resultado.append({**obligacion, "estado": estado,
-                          "acuerdo_id": acuerdo_id if estado == "cubierta" else None,
+                          campo_id: acuerdo_id if estado == "cubierta" else None,
                           "justificacion": justificacion})
     return coherencia_ia(resultado)
 
@@ -159,7 +168,7 @@ def extraer_acuerdos_de_texto(acta, extractor=None, perfil=PERFIL_ACTA):
         return acuerdos
     cadena = (PromptTemplate.from_template(perfil.plantilla_extraccion)
               | (extractor or _llm(QUERY_MODEL, perfil.esquema_extraccion)))
-    acuerdos = cadena.invoke({"documento": acta}).acuerdos
+    acuerdos = getattr(cadena.invoke({"documento": acta}), perfil.clave_puntos)  # ListaAcuerdos.acuerdos, ...
     return [a.model_copy(update={"id": i}) for i, a in enumerate(acuerdos, 1)]  # ids 1..N seguros
 
 
@@ -169,7 +178,8 @@ def describir_obligaciones(checklist):
 
 
 def describir_acuerdos(acuerdos):
-    return "\n".join(f"{a.id}. {a.texto}" for a in acuerdos) or "(ninguno)"
+    """Una línea por punto, aunque el texto tenga varias (cláusulas de un contrato)."""
+    return "\n".join(f"{a.id}. {a.texto.replace('\n', ' ')}" for a in acuerdos) or "(ninguno)"
 
 
 # --- Grafo -----------------------------------------------------------------------------------------
@@ -215,12 +225,12 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
         acuerdos = entrada["acuerdos"]
         comprobacion = comprobar.invoke({"puntos": describir_acuerdos(acuerdos),
                                          "obligaciones": describir_obligaciones(checklist)})
-        return {"obligaciones": normalizar_checklist(comprobacion, checklist, acuerdos)}
+        return {"obligaciones": normalizar_checklist(comprobacion, checklist, acuerdos, perfil.campo_id)}
 
     def generar_informe(estado):
         veredictos = sorted(estado.get("veredictos", []), key=lambda v: v.acuerdo.id)
-        informe = construir_informe(estado["acuerdos"], veredictos, estado.get("obligaciones", []))
-        return {"informe": informe, "informe_md": informe_markdown(informe)}
+        informe = construir_informe(estado["acuerdos"], veredictos, estado.get("obligaciones", []), perfil)
+        return {"informe": informe, "informe_md": informe_markdown(informe, perfil)}
 
     grafo = StateGraph(EstadoAuditoria)
     grafo.add_node("extraer_acuerdos", extraer_acuerdos)
@@ -236,17 +246,23 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
 
 
 def auditar(acta, grafo=None):
-    """Audita el texto de un acta y devuelve el estado final (acuerdos, veredictos, obligaciones, informe)."""
+    """Audita el texto de un documento y devuelve el estado final (acuerdos, veredictos, obligaciones, informe).
+
+    Sin grafo, audita un acta; para otro perfil, crear_grafo(perfil=...).
+    """
     return (grafo or crear_grafo()).invoke({"acta": acta})
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Audita un acta contra el RGPD, la LOPDGDD y el Reglamento de IA.")
-    parser.add_argument("acta", help="Fichero de texto o Markdown con el acta")
+    perfiles = {"acta": PERFIL_ACTA, "contrato": PERFIL_CONTRATO}
+    parser = argparse.ArgumentParser(description="Audita un acta (RGPD, LOPDGDD y Reglamento de IA) o un contrato "
+                                                 "de encargo del tratamiento (art. 28 RGPD).")
+    parser.add_argument("acta", help="Fichero de texto o Markdown con el acta o el contrato")
+    parser.add_argument("--perfil", choices=perfiles, default="acta", help="Tipo de documento (por defecto, acta)")
     parser.add_argument("--salida", help="Guarda el informe en Markdown (y el JSON junto a él)")
     args = parser.parse_args()
 
-    resultado = auditar(Path(args.acta).read_text(encoding="utf-8"))
+    resultado = auditar(Path(args.acta).read_text(encoding="utf-8"), crear_grafo(perfil=perfiles[args.perfil]))
     if args.salida:
         salida = Path(args.salida)
         salida.write_text(resultado["informe_md"], encoding="utf-8")

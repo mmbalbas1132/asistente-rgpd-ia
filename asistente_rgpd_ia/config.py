@@ -86,3 +86,4 @@ WEB_FALLBACK_DOMAINS = [
 
 # --- Auditoría (Fase 7) --------------------------------------------------------------------------
 CHECKLIST_PATH = RAIZ / "asistente_rgpd_ia" / "audit" / "checklist.yaml"
+CHECKLIST_CONTRATO_PATH = RAIZ / "asistente_rgpd_ia" / "audit" / "checklist_contrato.yaml"

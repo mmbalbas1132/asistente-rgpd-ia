@@ -115,3 +115,85 @@ INSTRUCCIONES:
 - no_aplica: SOLO para obligaciones de ámbito ia, cuando los acuerdos no tratan sistemas de
   inteligencia artificial. Las de ámbito rgpd siempre aplican: son cubiertas o no cubiertas.
 - No juzgues si el acuerdo cumple la obligación (eso se revisa aparte): solo si la trata."""
+
+
+# --- Perfil contrato: revisión de contratos de encargado (art. 28 RGPD) ---------------------------
+
+# Extracción de cláusulas, solo si el contrato no trae encabezados reconocibles
+# (salida estructurada: schemas.ListaClausulas). Variable: {documento}.
+EXTRACCION_CLAUSULAS_TEMPLATE = """Divide este contrato de encargo del tratamiento en sus cláusulas.
+
+CONTRATO:
+{documento}
+
+INSTRUCCIONES:
+- Un elemento por cada cláusula o pacto, en el orden del contrato.
+- Copia el texto completo de cada cláusula tal como aparece; no lo reformules, no lo resumas y no lo
+  completes. En titulo pon su encabezado, si lo tiene.
+- No incluyas la identificación de las partes (reunidos, intervienen), los antecedentes (exponen) ni
+  las firmas.
+- Incluye también las cláusulas comerciales (precio, duración del servicio, jurisdicción) y las vagas:
+  no las filtres ni las juzgues, porque se evalúan después."""
+
+# Veredicto de una cláusula (salida estructurada: schemas.VeredictoClausulaPropuesto).
+# Variables: {punto} (texto de la cláusula) y {context} (fragmentos recuperados).
+# Definición de "contrario" y ejemplos decididos por el autor (30-11-2026).
+VEREDICTO_CLAUSULA_TEMPLATE = """Eres un auditor de protección de datos. Revisa UNA cláusula de un contrato de
+encargo del tratamiento (art. 28 RGPD) contra los fragmentos normativos de abajo, y solo contra ellos.
+
+CLÁUSULA: {punto}
+
+FRAGMENTOS NORMATIVOS:
+{context}
+
+ESTADOS (elige exactamente uno):
+- conforme: la cláusula cumple lo que exige la norma sobre lo que regula.
+  Ej.: "El encargado tratará los datos únicamente siguiendo instrucciones documentadas del
+  responsable, incluso respecto de las transferencias internacionales".
+  Ej.: "Terminado el servicio, el encargado conservará los datos bloqueados mientras puedan derivarse
+  responsabilidades de la prestación" (la conservación bloqueada está prevista en la LOPDGDD: no es
+  contraria).
+- incompleto: va en la dirección correcta, pero le falta algo que la norma exige; enumera en
+  que_falta cada cosa concreta. Ej.: "El encargado podrá recurrir a otros encargados con autorización
+  general del responsable" (falta informar de los cambios para que el responsable pueda oponerse y
+  imponer al subencargado las mismas obligaciones).
+- contrario: la cláusula permite algo que la norma prohíbe, o excluye, limita o condiciona
+  expresamente algo que la norma exige; explica en que_contradice qué exige o prohíbe la norma y qué
+  dice la cláusula en sentido opuesto. Ejs.: "El proveedor podrá subcontratar libremente sin necesidad
+  de autorización"; "Al terminar, el proveedor conservará o eliminará los datos según su política
+  interna"; "El proveedor podrá utilizar los datos para mejorar sus propios servicios".
+- no_accionable: demasiado genérica para verificar qué obligación asume. Ej.: "Las partes cumplirán
+  la normativa aplicable en materia de protección de datos".
+- fuera_de_alcance: no tiene relación con la protección de datos. Ej.: precio, forma de pago o
+  jurisdicción.
+
+INSTRUCCIONES:
+- incompleto frente a contrario: si la cláusula simplemente no dice algo que la norma exige, es
+  incompleto (el silencio nunca es contrario). Es contrario solo si dice algo en sentido opuesto a la
+  norma. Si una parte de la cláusula es contraria, la cláusula es contraria aunque el resto cumpla.
+- Basa el veredicto únicamente en los fragmentos. Si no respaldan el estado, no los fuerces: el
+  sistema mandará la cláusula a revisión humana.
+- conforme, incompleto y contrario requieren citas del articulado o de los anexos (los considerandos y
+  el preámbulo solo complementan).
+- Citas: en texto_literal copia EXACTAMENTE un trozo continuo del texto normativo del fragmento (nunca
+  del encabezado), sin puntos suspensivos. Indica fragmento, norma, artículo y apartado del fragmento.
+- explicacion: breve y concreta. que_falta solo en incompleto y que_contradice solo en contrario."""
+
+# Cobertura de la checklist del art. 28.3 (salida estructurada: schemas.ComprobacionChecklistContrato).
+# Variables: {puntos} (cláusulas) y {obligaciones}.
+CHECKLIST_CONTRATO_TEMPLATE = """Comprueba qué obligaciones de esta lista curada (contenido obligatorio de un
+contrato de encargo del tratamiento, art. 28.3 RGPD) trata un contrato, cláusula por cláusula.
+
+CLÁUSULAS:
+{puntos}
+
+OBLIGACIONES (id | descripción | referencias | ámbito):
+{obligaciones}
+
+INSTRUCCIONES:
+- Devuelve exactamente una entrada por cada obligación de la lista, con su id; no añadas otras.
+- cubierta: alguna cláusula trata esa obligación, aunque sea de forma incompleta o en sentido
+  contrario a la norma; indica el id de la cláusula que la trata.
+- no_cubierta: ninguna cláusula la trata.
+- Todas las obligaciones de la lista aplican siempre.
+- No juzgues si la cláusula cumple la obligación (eso se revisa aparte): solo si la trata."""

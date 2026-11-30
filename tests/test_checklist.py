@@ -1,4 +1,4 @@
-"""Cada referencia de audit/checklist.yaml debe existir en el corpus (sin APIs).
+"""Cada referencia de las listas curadas (audit/checklist.yaml y checklist_contrato.yaml) debe existir en el corpus.
 
 Evita que la lista curada apunte a artículos, apartados o letras que no existen (o que dejen de
 existir al actualizar el corpus).
@@ -8,7 +8,7 @@ import re
 import pytest
 import yaml
 
-from asistente_rgpd_ia.config import CHECKLIST_PATH
+from asistente_rgpd_ia.config import CHECKLIST_CONTRATO_PATH, CHECKLIST_PATH
 from asistente_rgpd_ia.ingest import cargar_articulos
 
 PATRON = re.compile(r"^(arts?\.|anexo) ([\w.]+?)(?:-(\d+))? (RGPD|LOPDGDD|RIA)$")
@@ -20,8 +20,9 @@ def articulos():
 
 
 def referencias():
-    checklist = yaml.safe_load(CHECKLIST_PATH.read_text(encoding="utf-8"))
-    return [(o["id"], ref) for o in checklist["obligaciones"] for ref in o["referencias"]]
+    return [(f"{ruta.stem}:{o['id']}", ref)
+            for ruta in (CHECKLIST_PATH, CHECKLIST_CONTRATO_PATH)
+            for o in yaml.safe_load(ruta.read_text(encoding="utf-8"))["obligaciones"] for ref in o["referencias"]]
 
 
 @pytest.mark.parametrize("obligacion,ref", referencias())
