@@ -177,6 +177,33 @@ def describir_obligaciones(checklist):
                      for o in checklist)
 
 
+def _recortar(texto, maximo):
+    """Texto en una línea y, si pasa de maximo caracteres, cortado en una palabra completa con «…»."""
+    texto = " ".join(texto.split())
+    if len(texto) <= maximo:
+        return texto
+    return texto[:maximo].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def indice_documento(puntos, actual, maximo=150):
+    """Índice de los demás puntos del documento, para que el revisor sepa qué se regula en otra parte.
+
+    Una línea por punto: su encabezado (si lo tiene) y el principio de su texto. Solo el encabezado no
+    basta: los subapartados comparten el de su cláusula madre ("3. Obligaciones del encargado (3.1)").
+    """
+    lineas = []
+    for p in puntos:
+        if p.id == actual.id:
+            continue
+        titulo = getattr(p, "titulo", "")
+        cuerpo = " ".join(p.texto.split("\n")[1:]) if titulo else p.texto  # sin repetir el encabezado
+        if titulo and cuerpo.strip():
+            lineas.append(f"- {_recortar(titulo, 80)} — {_recortar(cuerpo, maximo)}")
+        else:
+            lineas.append(f"- {_recortar(titulo or f'{p.id}. {p.texto}', maximo)}")
+    return "\n".join(lineas) or "(no hay más puntos)"
+
+
 def describir_acuerdos(acuerdos):
     """Una línea por punto, aunque el texto tenga varias (cláusulas de un contrato)."""
     return "\n".join(f"{a.id}. {a.texto.replace('\n', ' ')}" for a in acuerdos) or "(ninguno)"
@@ -196,8 +223,9 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
         from asistente_rgpd_ia.retrieval import crear_retriever
 
         retriever = crear_retriever()
-    revisar = (PromptTemplate.from_template(perfil.plantilla_veredicto)
-               | (revisor or _llm(GENERATION_MODEL, perfil.esquema_veredicto)))
+    plantilla_veredicto = PromptTemplate.from_template(perfil.plantilla_veredicto)
+    usa_indice = "indice" in plantilla_veredicto.input_variables  # solo la plantilla del contrato
+    revisar = plantilla_veredicto | (revisor or _llm(GENERATION_MODEL, perfil.esquema_veredicto))
     comprobar = (PromptTemplate.from_template(perfil.plantilla_checklist)
                  | (comprobador or _llm(GENERATION_MODEL, perfil.esquema_checklist)))
     checklist = checklist if checklist is not None else cargar_checklist(perfil.ruta_checklist)
@@ -206,7 +234,7 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
         return {"acuerdos": extraer_acuerdos_de_texto(estado["acta"], extractor, perfil)}
 
     def repartir(estado):
-        envios = [Send("revisar_acuerdo", {"acuerdo": a}) for a in estado["acuerdos"]]
+        envios = [Send("revisar_acuerdo", {"acuerdo": a, "acuerdos": estado["acuerdos"]}) for a in estado["acuerdos"]]
         return envios + [Send("comprobar_checklist", {"acuerdos": estado["acuerdos"]})]
 
     def revisar_acuerdo(entrada):
@@ -214,7 +242,10 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
         consulta = perfil.consulta.format(texto=acuerdo.texto)
         try:
             docs = retriever.invoke(consulta)
-            propuesto = revisar.invoke({"punto": acuerdo.texto, "context": formatear_docs(docs)})
+            entrada_prompt = {"punto": acuerdo.texto, "context": formatear_docs(docs)}
+            if usa_indice:
+                entrada_prompt["indice"] = indice_documento(entrada["acuerdos"], acuerdo)
+            propuesto = revisar.invoke(entrada_prompt)
             return {"veredictos": [aplicar_regla(acuerdo, propuesto, docs, perfil.estados_con_cita)]}
         except Exception as e:  # un acuerdo que falla no tumba la auditoría: va a revisión humana
             logger.exception("Error al revisar el acuerdo %s", acuerdo.id)

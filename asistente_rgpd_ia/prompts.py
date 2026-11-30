@@ -136,14 +136,19 @@ INSTRUCCIONES:
   no las filtres ni las juzgues, porque se evalúan después."""
 
 # Veredicto de una cláusula (salida estructurada: schemas.VeredictoClausulaPropuesto).
-# Variables: {punto} (texto de la cláusula) y {context} (fragmentos recuperados).
+# Variables: {punto} (texto de la cláusula), {indice} (las demás cláusulas) y {context} (fragmentos).
 # Definición de "contrario", ejemplos y alcance (fuera_de_alcance) decididos por el autor (30-11-2026).
 # v2 (30-11-2026): se añade el criterio del autor de juzgar cada cláusula solo por lo que regula, que
 # estaba en los veredictos de referencia pero no en el prompt (la evaluación v1 lo puso de manifiesto).
+# v3 (30-11-2026): {indice} con las demás cláusulas (encabezado y principio del texto), para que el
+# revisor sepa qué regula el resto del contrato; se mide con un conjunto apartado (eval/contratos_nuevos).
 VEREDICTO_CLAUSULA_TEMPLATE = """Eres un auditor de protección de datos. Revisa UNA cláusula de un contrato de
 encargo del tratamiento (art. 28 RGPD) contra los fragmentos normativos de abajo, y solo contra ellos.
 
 CLÁUSULA: {punto}
+
+RESTO DEL CONTRATO (índice de las demás cláusulas, solo como referencia):
+{indice}
 
 FRAGMENTOS NORMATIVOS:
 {context}
@@ -173,9 +178,12 @@ ESTADOS (elige exactamente uno):
   alcance, aunque hable de IA (p. ej., usarlos para entrenar sus modelos).
 
 INSTRUCCIONES:
-- Juzga la cláusula solo por lo que regula: no le exijas contenido del art. 28.3 que no trata, porque
-  el contrato puede regularlo en otra cláusula y las omisiones del contrato se revisan aparte. En
-  que_falta pon solo lo que falta sobre el tema de esta cláusula.
+- Juzga la cláusula solo por lo que regula, y usa el índice para saber qué regula el resto del
+  contrato: no le reclames lo que el índice muestra regulado en otra cláusula, ni contenido del art.
+  28.3 que pertenece a otros temas (las omisiones del contrato se revisan aparte). En que_falta pon solo
+  lo que falta sobre el tema de esta cláusula y no aparece en ninguna otra.
+- No juzgues las demás cláusulas ni las cites: el índice es solo una referencia y el veredicto es de
+  esta cláusula.
 - incompleto frente a contrario: si la cláusula simplemente no dice algo que la norma exige, es
   incompleto (el silencio nunca es contrario). Es contrario solo si dice algo en sentido opuesto a la
   norma. Si una parte de la cláusula es contraria, la cláusula es contraria aunque el resto cumpla.
