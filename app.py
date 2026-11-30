@@ -35,6 +35,7 @@ from asistente_rgpd_ia.config import (
     RAIZ,
     WEB_FALLBACK_DOMAINS,
 )
+from asistente_rgpd_ia.documentos import EXTENSIONES, DocumentoNoLegible, texto_de_documento
 from asistente_rgpd_ia.ingest import texto_normativo
 from asistente_rgpd_ia.presentacion import etiqueta_confianza, motivo_legible, resaltar, versiones_corpus
 from asistente_rgpd_ia.retrieval import describir_configuracion
@@ -174,6 +175,20 @@ def clave_subida(documento):
     """Clave del selector de ficheros. Streamlit no deja vaciarlo: al limpiar cambia de clave y sale vacío."""
     subida = PESTANAS[documento][2]
     return f"{subida}_{st.session_state.get(f'{subida}_n', 0)}"
+
+
+def leer_subido(subido, alternativo):
+    """Texto del fichero subido (.md, .txt o .pdf) o, si no hay fichero, el texto pegado.
+
+    Si el PDF no tiene texto seleccionable avisa y devuelve "" (el botón de revisar queda desactivado).
+    """
+    if not subido:
+        return alternativo
+    try:
+        return texto_de_documento(subido.name, subido.getvalue())
+    except DocumentoNoLegible as e:
+        st.warning(str(e), icon="⚠️")
+        return ""
 
 
 def limpiar_documento(documento):
@@ -326,9 +341,10 @@ with tab_auditoria:
     st.markdown("Pega o sube un acta de reunión. Cada acuerdo se revisa contra la normativa con un veredicto "
                 "cerrado y citas verificadas, y se comprueba qué obligaciones de la lista curada no se han tratado.")
     st.button("📄 Cargar el acta de ejemplo", on_click=cargar_acta_ejemplo)
-    subido = st.file_uploader("Sube el acta (.md o .txt)", type=["md", "txt"], key=clave_subida("acta"))
+    subido = st.file_uploader("Sube el acta (.md, .txt o .pdf con texto)", type=list(EXTENSIONES),
+                              key=clave_subida("acta"))
     st.text_area("…o pega aquí el texto del acta", key="acta_texto", height=220)
-    acta = subido.getvalue().decode("utf-8", errors="ignore") if subido else st.session_state.get("acta_texto", "")
+    acta = leer_subido(subido, st.session_state.get("acta_texto", ""))
 
     col_auditar, col_limpiar_acta, _ = st.columns([2, 1, 5])
     col_limpiar_acta.button("🗑️ Limpiar", key="limpiar_acta", on_click=limpiar_documento, args=("acta",),
@@ -354,11 +370,10 @@ with tab_contratos:
                 "RGPD y el art. 33 LOPDGDD con un veredicto cerrado (también si es **contraria** a la norma) y citas "
                 "verificadas, y se comprueba qué contenido obligatorio del art. 28.3 falta.")
     st.button("📄 Cargar el contrato de ejemplo", on_click=cargar_contrato_ejemplo)
-    subido_contrato = st.file_uploader("Sube el contrato (.md o .txt)", type=["md", "txt"],
+    subido_contrato = st.file_uploader("Sube el contrato (.md, .txt o .pdf con texto)", type=list(EXTENSIONES),
                                        key=clave_subida("contrato"))
     st.text_area("…o pega aquí el texto del contrato", key="contrato_texto", height=220)
-    contrato = (subido_contrato.getvalue().decode("utf-8", errors="ignore") if subido_contrato
-                else st.session_state.get("contrato_texto", ""))
+    contrato = leer_subido(subido_contrato, st.session_state.get("contrato_texto", ""))
 
     col_revisar, col_limpiar_contrato, _ = st.columns([2, 1, 5])
     col_limpiar_contrato.button("🗑️ Limpiar", key="limpiar_contrato", on_click=limpiar_documento, args=("contrato",),

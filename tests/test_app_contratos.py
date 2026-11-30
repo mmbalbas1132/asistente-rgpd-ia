@@ -124,3 +124,24 @@ def test_limpiar_cada_pestana_sin_tocar_las_demas(app_documentos):
     assert at.text_area(key="contrato_texto").value == "" and "revision_contrato" not in at.session_state
     assert len(at.session_state.messages) == 2
     assert not any("Contenido obligatorio del contrato" in m.value for m in at.markdown)   # sin informe
+
+
+def test_subir_un_pdf_en_las_pestanas_de_documentos(app_documentos, monkeypatch):
+    """Un PDF con texto se revisa como si se hubiera pegado; uno escaneado avisa y no deja revisar."""
+    from tests.test_documentos import FIXTURES, pdf_en_blanco
+
+    at = app_documentos
+    subidas = {u.label.split()[2]: u for u in at.file_uploader}  # "Sube el acta (...)" -> "acta"
+    assert all(".pdf" in u.allowed_type for u in subidas.values())
+
+    pdf = (FIXTURES / "contrato_09_reservas_hotel.pdf").read_bytes()
+    subidas["contrato"].set_value(("contrato.pdf", pdf, "application/pdf")).run()
+    assert not at.exception and not at.warning
+    assert not boton(at, "Revisar el contrato").disabled
+    boton(at, "Revisar el contrato").click().run()
+    assert "revision_contrato" in at.session_state and "error" not in at.session_state.revision_contrato
+
+    subidas = {u.label.split()[2]: u for u in at.file_uploader}
+    subidas["acta"].set_value(("escaneada.pdf", pdf_en_blanco(), "application/pdf")).run()
+    assert any("no contiene texto seleccionable" in w.value for w in at.warning)
+    assert boton(at, "Auditar").disabled

@@ -23,7 +23,7 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
   cláusulas, con un quinto estado `contrario` que también exige cita; acierta las 7 cláusulas fuera de
   alcance y 7 de las 9 contrarias. Su error principal está medido y explicado: es demasiado estricto con
   las cláusulas correctas.
-- 242 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
+- 248 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
 
 ## Capturas
 
@@ -51,8 +51,8 @@ total seguridad**. En cumplimiento normativo, una cita inventada es peor que no 
 | Modo | Entrada | Salida |
 |---|---|---|
 | **Preguntas y respuestas** | "¿En cuánto tiempo hay que notificar una brecha de seguridad?" | Respuesta + citas validadas (*art. 33.1 RGPD*, con el texto literal resaltado en el fragmento) + nivel de confianza, o "No consta en la normativa consultada". |
-| **Auditoría de actas** | Un acta de reunión (texto; o audio/vídeo, que se transcribe) | Un veredicto por acuerdo (`conforme`, `incompleto`, `no_accionable`, `fuera_de_alcance`) con citas y qué falta, y las obligaciones de una lista curada que no se han tratado. |
-| **Revisión de contratos de encargo** | Un contrato de encargo del tratamiento (texto o Markdown) | Un veredicto por cláusula con los mismos estados más `contrario` (exige cita y decir qué contradice), y una tabla con cada obligación del art. 28.3 RGPD: la cláusula que la trata y su veredicto, o que falta. |
+| **Auditoría de actas** | Un acta de reunión (texto, Markdown o PDF con texto; o audio/vídeo, que se transcribe) | Un veredicto por acuerdo (`conforme`, `incompleto`, `no_accionable`, `fuera_de_alcance`) con citas y qué falta, y las obligaciones de una lista curada que no se han tratado. |
+| **Revisión de contratos de encargo** | Un contrato de encargo del tratamiento (texto, Markdown o PDF con texto) | Un veredicto por cláusula con los mismos estados más `contrario` (exige cita y decir qué contradice), y una tabla con cada obligación del art. 28.3 RGPD: la cláusula que la trata y su veredicto, o que falta. |
 
 ### Ejemplo de auditoría
 
@@ -535,7 +535,7 @@ python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, r
 ## Calidad
 
 ```bash
-pytest                                        # 242 tests, sin llamadas a APIs ni al modelo de re-ranking
+pytest                                        # 248 tests, sin llamadas a APIs ni al modelo de re-ranking
 pytest --cov=asistente_rgpd_ia --cov=app      # 93 % de cobertura
 ruff check .
 ```
@@ -564,6 +564,7 @@ asistente-rgpd-ia/
 │   ├── presentacion.py            # Resaltado de citas, confianza y motivos (sin Streamlit)
 │   ├── web_fallback.py            # Respaldo web (Tavily) en dominios oficiales, en un bloque aparte
 │   ├── evaluacion.py              # Métricas propias de evaluación (funciones puras)
+│   ├── documentos.py              # Texto de los ficheros subidos (.md, .txt y PDF con texto)
 │   └── audit/
 │       ├── graph.py               # Grafo de auditoría: extracción, revisión en paralelo, checklist (reglas 3 y 4)
 │       ├── perfiles.py            # Perfiles acta y contrato; segmentación de acuerdos y de cláusulas
@@ -584,7 +585,7 @@ asistente-rgpd-ia/
 │   ├── run_auditoria.py           # Evaluación de la auditoría (--perfil, --sufijo)
 │   └── results/                   # Resúmenes versionados (resumen*.md / .json)
 ├── scripts/descargar_corpus.py    # Descarga del corpus (API Cellar y BOE)
-├── tests/                         # 242 tests
+├── tests/                         # 248 tests
 ├── docs/                          # Defensa técnica (DEFENSA_TECNICA.md) y capturas
 ├── pyproject.toml                 # Configuración de ruff y pytest
 └── .github/workflows/ci.yml       # Lint + tests
@@ -612,8 +613,8 @@ asistente-rgpd-ia/
   correcta. El estado `contrario` existe solo en la revisión de contratos, a propósito, para que las
   métricas de las actas sigan siendo comparables.
 - **Revisión de contratos:**
-  - Solo lee texto o Markdown (no PDF ni DOCX) y da por hecho que el contrato consta por escrito
-    (art. 28.9 RGPD).
+  - Lee texto, Markdown y PDF con texto seleccionable; no lee DOCX ni PDF escaneados (no hay OCR: la
+    app avisa). Da por hecho que el contrato consta por escrito (art. 28.9 RGPD).
   - Revisa el contenido del art. 28 RGPD y del art. 33 LOPDGDD; no revisa responsabilidad,
     indemnizaciones, penalizaciones ni obligaciones propias del Reglamento de IA.
   - El revisor de cada cláusula no ve el resto del contrato, y por eso le reclama lo que el contrato

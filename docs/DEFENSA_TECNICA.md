@@ -784,7 +784,9 @@ lista curada y evaluación medida).
    Las reglas que no funcionaron (categorías de interesados, canal) necesitan otro enfoque, no más texto.
 2. Usar el mapa «obligación → cláusula» que ya produce la lista curada en lugar del índice textual
    (obliga a ejecutar la lista antes que los veredictos).
-3. Lectura de PDF y DOCX (hoy solo texto o Markdown).
+3. Lectura de DOCX y de PDF escaneados (OCR). La de PDF con texto ya está hecha: el PDF no guarda
+   párrafos, así que se recomponen las líneas antes de segmentar, y los 17 documentos de evaluación
+   impresos a PDF se segmentan igual que su Markdown.
 
 ### 16.7 Preguntas probables
 
@@ -812,7 +814,7 @@ lista curada y evaluación medida).
 - **«¿Por qué cinco estados en contratos y cuatro en actas?»** Porque en un acta el caso apenas aparece y
   añadirlo habría roto la comparabilidad de sus métricas; en un contrato es el caso central.
 
-Cifras de esta ampliación: 242 tests sin llamadas a APIs, 93 % de cobertura; resultados en
+Cifras de esta ampliación: 248 tests sin llamadas a APIs, 93 % de cobertura; resultados en
 `eval/results/resumen_contratos.md` (v2), `resumen_contratos_v1.md`; para el experimento del índice,
 `resumen_contratos_nuevos_v2.md`, `resumen_contratos_nuevos_v3.md` y `resumen_contratos_v3.md`; y para
 el de los criterios, `resumen_contratos_control_v2.md` y los `resumen_contratos*_v4.md`.
