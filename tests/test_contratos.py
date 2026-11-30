@@ -7,13 +7,7 @@ from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 from langchain_core.runnables import RunnableLambda
 
-from asistente_rgpd_ia.audit.graph import (
-    aplicar_regla,
-    cargar_checklist,
-    crear_grafo,
-    indice_documento,
-    normalizar_checklist,
-)
+from asistente_rgpd_ia.audit.graph import aplicar_regla, cargar_checklist, crear_grafo, normalizar_checklist
 from asistente_rgpd_ia.audit.perfiles import PERFIL_ACTA, PERFIL_CONTRATO, clausulas_numeradas
 from asistente_rgpd_ia.config import RAIZ
 from asistente_rgpd_ia.schemas import (
@@ -235,7 +229,7 @@ class RetrieverFijo(BaseRetriever):
 
 
 def revisor_falso(prompt):
-    clausula = prompt.to_string().split("RESTO DEL CONTRATO")[0]  # solo la cláusula revisada, sin el índice
+    clausula = prompt.to_string().split("FRAGMENTOS NORMATIVOS")[0]
     if "Precio" in clausula:
         return propuesto("fuera_de_alcance", [], que_contradice="", explicacion="Cláusula comercial.")
     return propuesto()
@@ -350,48 +344,3 @@ def test_metricas_con_el_perfil_contrato():
     assert r["omisiones_precision"] == 1 and r["no_aplica_exactitud"] is None
     assert "acierto_apartado" not in resumir_auditoria([(esperado, informe)], PERFIL_CONTRATO)
     assert estabilidad(informe, informe, PERFIL_CONTRATO) == {"clausulas": 1, "obligaciones": 1}
-
-
-# --- Índice del contrato (v3) ----------------------------------------------------------------------
-
-def test_indice_documento_excluye_la_actual_y_usa_el_principio_del_texto(clausulas):
-    indice = indice_documento(clausulas, clausulas[2])            # revisando TERCERA (3.1)
-    lineas = indice.splitlines()
-    assert len(lineas) == len(clausulas) - 1
-    assert "(3.1)" not in indice                                  # no se incluye a sí misma
-    # subapartado: encabezado de la madre con su número y el texto propio, sin repetir el encabezado
-    assert "- TERCERA.- Subencargados (3.2) — 3.2 Informará de los cambios." in lineas
-    # encabezado y cuerpo en la misma línea: se muestra una sola vez
-    assert lineas[0] == "- PRIMERA.- Objeto. El encargado tratará los datos para alojar la web."
-
-
-def test_indice_documento_recorta_en_palabra_completa():
-    largo = Clausula(id=2, titulo="SEGUNDA.- Datos.", texto="SEGUNDA.- Datos.\n" + "palabra " * 40)
-    indice = indice_documento([CLAUSULA, largo], CLAUSULA, maximo=50)
-    cuerpo = indice.split(" — ", 1)[1]
-    assert cuerpo.endswith("palabra…") and len(cuerpo) <= 51
-
-
-def test_indice_documento_sin_otros_puntos():
-    assert indice_documento([CLAUSULA], CLAUSULA) == "(no hay más puntos)"
-
-
-def test_el_revisor_recibe_el_indice_de_las_demas_clausulas():
-    recibidos = []
-
-    def revisor(prompt):
-        recibidos.append(prompt.to_string())
-        return propuesto("fuera_de_alcance", [], que_contradice="", explicacion="x")
-
-    grafo = crear_grafo(retriever=RetrieverFijo(documentos=DOCS), revisor=RunnableLambda(revisor),
-                        comprobador=RunnableLambda(comprobador_falso), checklist=CHECKLIST, perfil=PERFIL_CONTRATO)
-    grafo.invoke({"acta": "PRIMERA.- Objeto\nAlojar la web.\n\nSEGUNDA.- Precio\n100 euros."})
-    revision_objeto = next(r for r in recibidos if r.split("RESTO DEL CONTRATO")[0].endswith(
-        "CLÁUSULA: PRIMERA.- Objeto\nAlojar la web.\n\n"))
-    indice = revision_objeto.split("RESTO DEL CONTRATO")[1].split("FRAGMENTOS NORMATIVOS")[0]
-    assert "- SEGUNDA.- Precio — 100 euros." in indice and "Alojar la web" not in indice
-
-
-def test_las_actas_no_reciben_indice():
-    from langchain_core.prompts import PromptTemplate
-    assert "indice" not in PromptTemplate.from_template(PERFIL_ACTA.plantilla_veredicto).input_variables
