@@ -10,11 +10,11 @@
   ],
   "repeticiones": 2,
   "media": {
-    "exactitud": 0.7589285714285714,
-    "revision_humana": 0.017857142857142856,
+    "exactitud": 0.7767857142857143,
+    "revision_humana": 0.008928571428571428,
     "veredictos_con_cita_valida": 1.0,
-    "acierto_articulo": 0.9222222222222223,
-    "acierto_apartado": 0.8333333333333333,
+    "acierto_articulo": 0.9444444444444444,
+    "acierto_apartado": 0.8555555555555556,
     "omisiones_precision": 1.0,
     "omisiones_recall": 0.9333333333333333
   },
@@ -24,7 +24,7 @@
       "no_extraidos": 0,
       "extraidos_de_mas": 0,
       "exactitud": 0.7678571428571429,
-      "revision_humana": 0.0,
+      "revision_humana": 0.017857142857142856,
       "por_estado": {
         "conforme": {
           "precision": 1.0,
@@ -33,9 +33,9 @@
           "n": 24
         },
         "incompleto": {
-          "precision": 0.4782608695652174,
+          "precision": 0.5,
           "recall": 0.9166666666666666,
-          "f1": 0.6285714285714286,
+          "f1": 0.6470588235294118,
           "n": 12
         },
         "contrario": {
@@ -60,11 +60,11 @@
       "matriz": {
         "conforme": {
           "conforme": 15,
-          "incompleto": 9,
+          "incompleto": 8,
           "contrario": 0,
           "no_accionable": 0,
           "fuera_de_alcance": 0,
-          "revision_humana": 0,
+          "revision_humana": 1,
           "no_extraido": 0
         },
         "incompleto": {
@@ -116,13 +116,13 @@
       "clausulas": 56,
       "no_extraidos": 0,
       "extraidos_de_mas": 0,
-      "exactitud": 0.75,
-      "revision_humana": 0.03571428571428571,
+      "exactitud": 0.7857142857142857,
+      "revision_humana": 0.0,
       "por_estado": {
         "conforme": {
           "precision": 1.0,
-          "recall": 0.5416666666666666,
-          "f1": 0.7027027027027027,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
           "n": 24
         },
         "incompleto": {
@@ -132,9 +132,9 @@
           "n": 12
         },
         "contrario": {
-          "precision": 0.8888888888888888,
-          "recall": 0.8888888888888888,
-          "f1": 0.8888888888888888,
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.823529411764706,
           "n": 9
         },
         "no_accionable": {
@@ -152,12 +152,12 @@
       },
       "matriz": {
         "conforme": {
-          "conforme": 13,
-          "incompleto": 9,
+          "conforme": 16,
+          "incompleto": 8,
           "contrario": 0,
           "no_accionable": 0,
           "fuera_de_alcance": 0,
-          "revision_humana": 2,
+          "revision_humana": 0,
           "no_extraido": 0
         },
         "incompleto": {
@@ -171,8 +171,8 @@
         },
         "contrario": {
           "conforme": 0,
-          "incompleto": 1,
-          "contrario": 8,
+          "incompleto": 2,
+          "contrario": 7,
           "no_accionable": 0,
           "fuera_de_alcance": 0,
           "revision_humana": 0,
@@ -198,12 +198,12 @@
         }
       },
       "veredictos_con_cita_valida": 1.0,
-      "acierto_articulo": 0.9111111111111111,
+      "acierto_articulo": 0.9555555555555556,
       "omisiones_precision": 1.0,
       "omisiones_recall": 0.9333333333333333,
       "obligaciones_exactitud": 0.9841269841269841,
       "no_aplica_exactitud": null,
-      "acierto_apartado": 0.8222222222222222
+      "acierto_apartado": 0.8666666666666667
     }
   },
   "por_contrato_r1": {
@@ -584,7 +584,7 @@
       "no_extraidos": 0,
       "extraidos_de_mas": 0,
       "exactitud": 0.8333333333333334,
-      "revision_humana": 0.0,
+      "revision_humana": 0.08333333333333333,
       "por_estado": {
         "conforme": {
           "precision": 1.0,
@@ -593,9 +593,9 @@
           "n": 5
         },
         "incompleto": {
-          "precision": 0.6,
+          "precision": 0.75,
           "recall": 1.0,
-          "f1": 0.7499999999999999,
+          "f1": 0.8571428571428571,
           "n": 3
         },
         "contrario": {
@@ -620,11 +620,11 @@
       "matriz": {
         "conforme": {
           "conforme": 3,
-          "incompleto": 2,
+          "incompleto": 1,
           "contrario": 0,
           "no_accionable": 0,
           "fuera_de_alcance": 0,
-          "revision_humana": 0,
+          "revision_humana": 1,
           "no_extraido": 0
         },
         "incompleto": {
@@ -674,7 +674,7 @@
     }
   },
   "estabilidad": {
-    "clausulas": 0.9131002331002331,
+    "clausulas": 0.9833333333333333,
     "obligaciones": 1.0
   }
 }
