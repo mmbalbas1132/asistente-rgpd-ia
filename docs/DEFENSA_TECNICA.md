@@ -3,6 +3,10 @@
 > Guía para explicar y defender el proyecto en una entrevista técnica: qué hace, cómo está construido,
 > por qué se tomó cada decisión, qué dicen las métricas, dónde falla y qué haría después.
 > Las cifras están sacadas de `eval/results/` y del propio código; cada sección indica dónde mirar.
+>
+> **Nota:** las secciones 1 a 15 son el documento de la defensa del 30-11-2026 y se conservan tal como se
+> presentaron (dos modos, 178 tests, 92 % de cobertura). La ampliación posterior, la revisión de
+> contratos de encargo, está en la [sección 16](#16-ampliación-posterior-revisión-de-contratos-de-encargo).
 
 ---
 
@@ -23,6 +27,7 @@
 13. [Chuleta de cifras](#13-chuleta-de-cifras)
 14. [Glosario](#14-glosario)
 15. [Guion de demo](#15-guion-de-demo)
+16. [Ampliación posterior: revisión de contratos de encargo](#16-ampliación-posterior-revisión-de-contratos-de-encargo)
 
 ---
 
@@ -679,3 +684,81 @@ Preparación: `streamlit run app.py` con el modelo de re-ranking ya descargado (
 Si no hay red o claves: enseñar las capturas de `docs/capturas/`, `eval/results/resumen.md`, y abrir
 `citations.py` y `audit/graph.py` (`aplicar_regla`, `coherencia_ia`) — el código es corto y se lee bien
 en directo.
+
+---
+
+## 16. Ampliación posterior: revisión de contratos de encargo
+
+Un tercer modo, añadido después de la defensa: recibe un contrato de encargo del tratamiento y lo revisa
+cláusula por cláusula frente al art. 28 RGPD y el art. 33 LOPDGDD, con las mismas garantías que el resto
+(veredictos cerrados, citas validadas en código, revisión humana sin respaldo, omisiones a partir de una
+lista curada y evaluación medida).
+
+### 16.1 Por qué se generalizó el grafo en lugar de duplicarlo
+
+- El flujo es el mismo que en las actas: documento → puntos → veredicto por punto + lista curada →
+  informe. Lo que cambia (segmentación, prompts, esquemas, consulta al retriever, lista curada y estados)
+  cabe en un **perfil**: un dataclass en `audit/perfiles.py`, sin clases abstractas ni registros.
+- El refactor se hizo primero y **sin cambio de comportamiento**: los tests de actas no se tocaron y una
+  prueba de equivalencia comparó, para las 6 actas, todo lo que recibe el modelo (prompts ya rellenados,
+  consultas al retriever y esquemas JSON) y los informes, antes y después. Salieron idénticos byte a byte,
+  y esa comprobación se repitió en cada fase.
+- Las claves que se ven fuera salen del perfil (`clausulas`, `clausula_id` en el JSON del contrato), para
+  que el informe de un contrato no hable de «acuerdos».
+
+### 16.2 Por qué `contrario` en contratos y no en actas
+
+- En un contrato es el defecto más frecuente y el que más importa: subcontratar sin autorización, usar los
+  datos para fines propios, decidir el encargado si conserva o destruye los datos.
+- **Definición (criterio del autor):** contradicción expresa. La cláusula permite algo que la norma
+  prohíbe, o excluye, limita o condiciona expresamente algo que la norma exige; si una parte es
+  contraria, la cláusula entera lo es. **El silencio nunca es contrario**: es `incompleto`, o una omisión
+  de la lista curada. Así la frontera se puede comprobar contra el texto.
+- Exige lo mismo que `conforme` e `incompleto` (una cita válida del articulado) y, además, decir qué
+  contradice; si no, va a revisión humana.
+- Las actas mantienen sus cuatro estados para que sus métricas sigan siendo comparables con las de la
+  defensa.
+- **Alcance estrecho:** responsabilidad, indemnizaciones, penalizaciones y obligaciones propias del
+  Reglamento de IA son `fuera_de_alcance`. Usar los datos para entrenar modelos sí está dentro, porque
+  trata de qué hace el encargado con los datos.
+
+### 16.3 Evaluación y lo que enseñó
+
+- 5 contratos sintéticos (56 cláusulas) con veredictos de referencia fijados antes de ejecutar nada.
+  Cuatro cláusulas se reescribieron porque eran casi paráfrasis de los ejemplos del prompt: con ellas se
+  habría medido memoria, no criterio.
+- **v1:** 76 % de exactitud del estado, 100 % de veredictos con cita válida, omisiones 100 % / 93 %. El
+  error dominante (9 de 24 conformes salen incompletas) tenía una causa concreta: el criterio de «juzgar
+  cada cláusula solo por lo que regula» estaba en los veredictos de referencia, pero no en el prompt.
+- **v2:** se añadió ese criterio y nada más. La exactitud pasa al 78 % y la estabilidad del 91 % al 98 %,
+  pero las conformes que salen incompletas apenas bajan (8 de 24). Leyendo qué reclama el modelo, la causa
+  es de diseño: el revisor ve una cláusula y el art. 28.3 entero, pero no qué regulan las demás.
+- **Decisión:** no seguir ajustando el prompt contra las mismas 56 cláusulas (sería ajustar al conjunto
+  de evaluación) y dejar documentado el siguiente paso.
+
+### 16.4 Qué haría a continuación
+
+1. **Pasar al revisor el índice del contrato** (los títulos de las demás cláusulas), para que sepa qué
+   está regulado en otro sitio, y medirlo con contratos de evaluación nuevos.
+2. Ejemplos de la frontera incompleto / contrario en el prompt, también medidos con contratos nuevos.
+3. Lectura de PDF y DOCX (hoy solo texto o Markdown).
+
+### 16.5 Preguntas probables
+
+- **«¿Por qué no un grafo nuevo para contratos?»** Porque el 90 % es igual y las garantías (validación
+  de citas, revisión humana, lista curada) tienen que ser las mismas; duplicarlo habría hecho que
+  divergieran. Un perfil de parámetros es la abstracción mínima.
+- **«¿Cómo sabes que el refactor no cambió nada?»** Por la prueba de equivalencia: todo lo que recibe el
+  modelo y los informes, comparados byte a byte con la versión anterior en las 6 actas.
+- **«Un 78 % es poco para un contrato.»** Es orientativo y está pensado para revisión humana. El error
+  principal es conservador (marca como incompleto algo correcto), está explicado y tiene solución de
+  diseño. El fallo peligroso, dar por conforme una cláusula que no lo es, no ocurrió ni una vez en las
+  dos ejecuciones (columna `conforme` de la matriz).
+- **«¿La v2 no está ajustada al conjunto de evaluación?»** Su mejora es optimista por eso, y así se dice.
+  El cambio fue un criterio general decidido antes de ver los resultados, no un ajuste a casos concretos;
+  y el siguiente cambio se medirá con contratos nuevos.
+- **«¿Por qué cinco estados en contratos y cuatro en actas?»** Porque en un acta el caso apenas aparece y
+  añadirlo habría roto la comparabilidad de sus métricas; en un contrato es el caso central.
+
+Cifras de esta ampliación: 233 tests sin llamadas a APIs, 93 % de cobertura; resultados en
+`eval/results/resumen_contratos.md` (v2) y `resumen_contratos_v1.md`.

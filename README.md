@@ -2,7 +2,8 @@
 
 [![CI](https://github.com/mmbalbas1132/asistente-rgpd-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/mmbalbas1132/asistente-rgpd-ia/actions/workflows/ci.yml)
 
-**RAG con citas verificables y auditoría de actas sobre el RGPD, la LOPDGDD y el Reglamento Europeo de IA.**
+**RAG con citas verificables, auditoría de actas y revisión de contratos de encargo sobre el RGPD, la LOPDGDD y
+el Reglamento Europeo de IA.**
 
 > ⚠️ Herramienta de apoyo. No sustituye al asesoramiento jurídico profesional.
 
@@ -18,7 +19,11 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
 - **Sabe decir "no consta"**: abstención correcta en 7 de 8 preguntas sin respuesta en el corpus.
 - **Auditoría de actas con veredictos cerrados**: ~80 % de exactitud en 36 acuerdos; los que no puede
   respaldar con una cita del articulado van a revisión humana en lugar de inventar un estado.
-- 178 tests sin llamadas a APIs (92 % de cobertura), lint con ruff e integración continua.
+- **Revisión de contratos de encargo (art. 28 RGPD) con el mismo grafo**: 78 % de exactitud en 56
+  cláusulas, con un quinto estado `contrario` que también exige cita; acierta las 7 cláusulas fuera de
+  alcance y 7 de las 9 contrarias. Su error principal está medido y explicado: es demasiado estricto con
+  las cláusulas correctas.
+- 233 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
 
 ## Capturas
 
@@ -29,6 +34,10 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
 | Auditoría de un acta | Respaldo web aparte (pregunta sobre fechas de aplicación) |
 |---|---|
 | ![Auditoría](docs/capturas/auditoria_informe.png) | ![Respaldo web](docs/capturas/preguntas_respaldo_web.png) |
+
+| Revisión de un contrato de encargo: veredicto por cláusula y contenido obligatorio del art. 28.3 |
+|---|
+| ![Revisión de contrato](docs/capturas/contratos_informe.png) |
 
 ---
 
@@ -43,6 +52,7 @@ total seguridad**. En cumplimiento normativo, una cita inventada es peor que no 
 |---|---|---|
 | **Preguntas y respuestas** | "¿En cuánto tiempo hay que notificar una brecha de seguridad?" | Respuesta + citas validadas (*art. 33.1 RGPD*, con el texto literal resaltado en el fragmento) + nivel de confianza, o "No consta en la normativa consultada". |
 | **Auditoría de actas** | Un acta de reunión (texto; o audio/vídeo, que se transcribe) | Un veredicto por acuerdo (`conforme`, `incompleto`, `no_accionable`, `fuera_de_alcance`) con citas y qué falta, y las obligaciones de una lista curada que no se han tratado. |
+| **Revisión de contratos de encargo** | Un contrato de encargo del tratamiento (texto o Markdown) | Un veredicto por cláusula con los mismos estados más `contrario` (exige cita y decir qué contradice), y una tabla con cada obligación del art. 28.3 RGPD: la cláusula que la trata y su veredicto, o que falta. |
 
 ### Ejemplo de auditoría
 
@@ -62,6 +72,30 @@ veredictos esperados ([`esperado.json`](eval/actas/acta_01_proveedores.esperado.
 Los 7 estados coinciden; el artículo clave, en 3 de 7 (en los demás cita otro artículo pertinente).
 Obligaciones no cubiertas: base jurídica (art. 6), información (arts. 13-14), registro de actividades
 (art. 30), EIPD (art. 35) y otras cinco; las seis del Reglamento de IA, `no_aplica`.
+
+### Ejemplo de revisión de contrato
+
+Contrato [`contrato_02_crm.md`](eval/contratos/contrato_02_crm.md), una plantilla de proveedor muy
+favorable al encargado: salida real frente a los veredictos esperados
+([`esperado.json`](eval/contratos/contrato_02_crm.esperado.json)).
+
+| # | Cláusula | Veredicto | Base citada | Esperado |
+|---|---|---|---|---|
+| 1 | Objeto (sin duración) | `incompleto` | art. 28.3 RGPD | `incompleto` · art. 28.3 |
+| 2 | Transferencias a cualquier país sin instrucción del cliente | `contrario` | art. 28.3 RGPD | `contrario` · art. 28.3.a |
+| 3 | «El personal conoce la importancia de la confidencialidad» | `incompleto` | art. 28.3 RGPD | `no_accionable` |
+| 4 | Medidas de seguridad «que considere oportunas» | `incompleto` | art. 28.3 RGPD | `incompleto` · art. 28.3.c |
+| 5 | Encargar partes del servicio a terceros a su discreción | `contrario` | art. 28.4 RGPD | `contrario` · art. 28.2 |
+| 6 | Usar la información del cliente para estudios de mercado | `contrario` | art. 28.3 RGPD | `contrario` · art. 28.10 |
+| 7 | Brechas «desde que concluya su investigación interna» | `incompleto` | art. 28.3 RGPD | `contrario` · art. 33.2 |
+| 8 | El proveedor decide si conserva o destruye los datos | `contrario` | art. 28.3 RGPD, art. 33.3 LOPDGDD | `contrario` · art. 28.3.g |
+| 9 | Remisión genérica a «las disposiciones legales vigentes» | `no_accionable` | — | `no_accionable` |
+| 10 | Limitación de responsabilidad | `fuera_de_alcance` | — | `fuera_de_alcance` |
+
+Coinciden 8 de 10 estados. De las seis omisiones esperadas, cinco salen como no cubiertas (datos e
+interesados, asistencia con los derechos y con los arts. 32-36, auditorías y aviso de instrucciones
+ilícitas); la sexta, las obligaciones del responsable, sale cubierta por la remisión genérica de la
+cláusula 9, que es el único fallo de omisiones de todo el conjunto de contratos.
 
 ---
 
@@ -128,18 +162,18 @@ sequenceDiagram
     end
 ```
 
-### Grafo de auditoría (LangGraph)
+### Grafo de auditoría (LangGraph): actas y contratos
 
 ```mermaid
 flowchart TD
-    IN[Acta: texto] --> X{¿Trae lista<br/>numerada?}
+    IN[Acta o contrato: texto] --> X{¿Trae los puntos escritos?<br/>lista de acuerdos · encabezados de cláusula}
     AU[Audio/vídeo] -. procesador_reuniones<br/>Whisper .-> IN
     X -- sí --> L[La usa tal cual]
     X -- no --> E[extraer_acuerdos<br/>salida estructurada]
     L & E --> S((Send))
     S --> R1[revisar_acuerdo 1]
     S --> RN[revisar_acuerdo N]
-    S --> CK[comprobar_checklist<br/>21 obligaciones curadas]
+    S --> CK[comprobar_checklist<br/>lista curada del perfil]
     R1 & RN & CK --> INF[generar_informe<br/>Markdown + JSON]
 
     subgraph rev["Cada revisar_acuerdo (en paralelo)"]
@@ -150,6 +184,18 @@ flowchart TD
         VC -- no --> HUM[revision_humana = true]
     end
 ```
+
+El grafo es el mismo para los dos tipos de documento; lo que cambia es un **perfil**
+([`audit/perfiles.py`](asistente_rgpd_ia/audit/perfiles.py)), un dataclass sin jerarquías de clases:
+
+| | Acta | Contrato de encargo |
+|---|---|---|
+| Puntos | acuerdos (lista numerada tras «Acuerdos») | cláusulas («PRIMERA.», «Cláusula 3», «3.», subapartados «3.1», anexos) |
+| Estados | 4 | 5: añade `contrario` |
+| Exigen cita del articulado | `conforme`, `incompleto` | `conforme`, `incompleto`, `contrario` (que además exige decir qué contradice) |
+| Lista curada | 21 obligaciones del RGPD, la LOPDGDD y el RIA | 13 obligaciones del art. 28.3 RGPD ([`checklist_contrato.yaml`](asistente_rgpd_ia/audit/checklist_contrato.yaml)) |
+| Consulta al retriever | obligaciones relacionadas con el acuerdo | obligaciones del encargado (art. 28 RGPD, art. 33 LOPDGDD) relacionadas con la cláusula |
+| Informe | obligaciones cubiertas y no cubiertas | tabla por obligación con la cláusula que la trata y su veredicto |
 
 ---
 
@@ -167,9 +213,10 @@ flowchart TD
    cita válida del articulado o los anexos (los considerandos solo complementan), la respuesta es "No
    consta en la normativa consultada" y el texto del modelo se descarta. *Resultado: 7/8 abstenciones
    correctas y ninguna indebida con la configuración por defecto.*
-3. **Veredictos cerrados con regla en código.** Cuatro estados fijos hacen que la auditoría se pueda
-   medir (matriz de confusión). `conforme` e `incompleto` exigen una cita válida del articulado;
-   `incompleto` exige decir qué falta. Si no se cumple, el acuerdo va a revisión humana en lugar de
+3. **Veredictos cerrados con regla en código.** Estados fijos (cuatro en actas; en contratos, además,
+   `contrario`) hacen que la auditoría se pueda medir (matriz de confusión). `conforme`, `incompleto` y
+   `contrario` exigen una cita válida del articulado; `incompleto` exige decir qué falta y `contrario`,
+   qué contradice. Si no se cumple, el acuerdo va a revisión humana en lugar de
    inventar un estado. *Resultado: ~80 % de exactitud; los fallos sin respaldo van a revisión humana.*
 4. **Omisiones a partir de una lista curada.** Generar "lo que falta" libremente es donde más alucina un
    LLM; aquí el modelo solo marca si cada obligación de
@@ -195,6 +242,16 @@ Y las decisiones técnicas que las hacen posibles:
   28.3", "72 horas"); BM25, con un tokenizador propio que añade tokens de referencia ("28.3",
   "rgpd:28.3"), las encuentra. Pero la evaluación mostró que **el híbrido sin re-ranking es peor que el
   vectorial**: el cross-encoder es quien pone arriba el candidato correcto.
+- **Un grafo, dos perfiles.** Actas y contratos comparten el grafo, la recuperación, la validación de
+  citas y la regla de revisión humana; un perfil reúne lo que cambia (segmentación, prompts, esquemas,
+  consulta, lista curada y estados). La generalización se hizo sin cambiar el comportamiento de las
+  actas: se comprobó que sus prompts, esquemas e informes salían idénticos.
+- **`contrario` solo en contratos.** En un contrato es el defecto más frecuente y el que más importa
+  (subcontratar sin autorización, suprimir los datos a criterio del encargado). Se define como
+  contradicción expresa: la cláusula permite lo que la norma prohíbe, o excluye, limita o condiciona lo
+  que exige; el silencio nunca es contrario (es `incompleto` o una omisión de la lista curada). Las actas
+  mantienen sus cuatro estados para que sus métricas sigan siendo comparables. El alcance es estrecho:
+  responsabilidad, indemnizaciones y obligaciones propias del Reglamento de IA son `fuera_de_alcance`.
 - **Menos dependencias en retirada.** BM25 (sobre `rank-bm25`) y el re-ranker (sobre
   `sentence-transformers`) son unas pocas líneas propias en lugar de las clases de `langchain-community`.
 
@@ -286,6 +343,61 @@ Matriz de confusión (ejecución 1; filas: esperado, columnas: obtenido):
   dos obligaciones de IA que sí cubre el cribado de CV con IA (acta 02) y salen como no cubiertas.
 - Con 36 acuerdos, cada uno son casi 3 puntos de exactitud: las cifras son orientativas.
 
+### Revisión de contratos de encargo
+
+5 contratos sintéticos con empresas ficticias ([`eval/contratos/`](eval/contratos/)): alojamiento en la
+nube casi conforme, plantilla de CRM favorable al proveedor, gestoría de nóminas, atención telefónica con
+subencargado y cribado de candidaturas con IA. Son 56 cláusulas (24 conformes, 12 incompletas, 9
+contrarias, 4 no accionables y 7 fuera de alcance) con estilos de encabezado distintos. Los veredictos
+esperados se fijaron antes de ejecutar nada, y el criterio de cada caso frontera queda anotado en su
+`esperado.json`. Las cláusulas se compararon con los ejemplos del prompt y las cuatro que eran casi
+paráfrasis (65-79 % de parecido) se reescribieron con el mismo defecto, para medir criterio y no memoria. Cada contrato se revisó
+**dos veces** con cada una de dos versiones del prompt: resultados en
+[`resumen_contratos.md`](eval/results/resumen_contratos.md) (v2) y
+[`resumen_contratos_v1.md`](eval/results/resumen_contratos_v1.md).
+
+| Métrica (media de 2 ejecuciones) | v1 | v2 |
+|---|---|---|
+| Exactitud del estado (56 cláusulas) | 76 % | 78 % |
+| A revisión humana | 2 % | 1 % |
+| Conforme/incompleto/contrario con cita válida | 100 % | 100 % |
+| Artículo clave citado | 92 % | 94 % |
+| Artículo y apartado clave citado | 83 % | 86 % |
+| Omisiones: precisión / recall | 100 % / 93 % | 100 % / 93 % |
+| Estabilidad entre ejecuciones (cláusulas) | 91 % | 98 % |
+
+Matriz de confusión (v2, ejecución 1; filas: esperado, columnas: obtenido):
+
+| Esperado \ Obtenido | conforme | incompleto | contrario | no accionable | fuera de alcance | revisión humana |
+|---|---|---|---|---|---|---|
+| **conforme** (24) | 15 | 8 | 0 | 0 | 0 | 1 |
+| **incompleto** (12) | 0 | 11 | 1 | 0 | 0 | 0 |
+| **contrario** (9) | 0 | 2 | 7 | 0 | 0 | 0 |
+| **no accionable** (4) | 0 | 1 | 0 | 3 | 0 | 0 |
+| **fuera de alcance** (7) | 0 | 0 | 0 | 0 | 7 | 0 |
+
+**Lectura:**
+
+- **`fuera_de_alcance` y `contrario` funcionan**: 7 de 7 fuera de alcance (incluidas una limitación de
+  responsabilidad, una indemnidad y las instrucciones de uso del RIA) y 7 de 9 contrarias, también las de
+  redacción sutil («la información podrá servir al Proveedor para elaborar estudios de mercado»), con una
+  precisión del 88 %.
+- **El error principal es sistemático y tiene causa conocida: 8 de 24 conformes salen incompletas.** El
+  revisor ve una cláusula y el art. 28.3 entero, pero no el resto del contrato, así que reclama a cada
+  cláusula lo que el contrato regula en otra (a la de objeto, por ejemplo, los datos y las obligaciones
+  del responsable). La v2 añadió al prompt el criterio de juzgar cada cláusula solo por lo que regula,
+  que estaba en los veredictos esperados pero no en el prompt: las listas de «qué falta» se acortan y la
+  estabilidad sube del 91 % al 98 %, pero el estado apenas cambia. Es un error conservador: ninguna
+  cláusula incompleta, contraria, no accionable o fuera de alcance salió como conforme en ninguna de las
+  dos ejecuciones. Su solución es de diseño: pasar al revisor el índice del contrato.
+- **La frontera entre incompleto y contrario es inestable en los dos sentidos**: una notificación de
+  brechas condicionada a terminar una investigación interna sale incompleta, y unas instrucciones
+  «verbales», que el criterio de referencia considera incompletas, salen contrarias.
+- **La v2 se midió sobre el mismo conjunto que destapó el fallo**, así que su mejora es optimista; no se
+  ajustó el prompt a casos concretos. Con 56 cláusulas, cada una son casi 2 puntos de exactitud.
+- En las omisiones, el único fallo (en las dos ejecuciones) es una remisión genérica a la normativa que
+  se toma como cobertura de las obligaciones del responsable.
+
 ---
 
 ## Instalación
@@ -306,19 +418,22 @@ python -m asistente_rgpd_ia.ingest   # construye el índice (embeddings: unos c�
 ```
 
 En CPU, cada pregunta tarda unos 10 s (unos 6 s son del re-ranking) y la auditoría de un acta de 7
-acuerdos, alrededor de un minuto. `MODO_RECUPERACION` y `CANDIDATOS_RERANK` en
+acuerdos, alrededor de un minuto; la revisión de un contrato de 10 cláusulas, entre 1,5 y 2 minutos.
+`MODO_RECUPERACION` y `CANDIDATOS_RERANK` en
 [`config.py`](asistente_rgpd_ia/config.py) permiten prescindir del re-ranking o aligerarlo.
 
 ## Uso
 
 ```bash
-streamlit run app.py                                     # interfaz: preguntas y auditoría
+streamlit run app.py                                     # interfaz: preguntas, actas y contratos
 
 python -m asistente_rgpd_ia.audit.graph eval/actas/acta_01_proveedores.md --salida informe.md
+python -m asistente_rgpd_ia.audit.graph eval/contratos/contrato_02_crm.md --perfil contrato
 python -m asistente_rgpd_ia.audit.procesador_reuniones reunion.mp4   # transcribe y extrae acuerdos
 
 python eval/run_eval.py          # evaluación de preguntas (≈25 min, ≈4-5 $); --solo-metricas sin API
 python eval/run_auditoria.py     # evaluación de la auditoría (≈13 min, <1 $); --solo-metricas sin API
+python eval/run_auditoria.py --perfil contrato   # evaluación de los contratos (≈17 min); ídem
 
 python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, rehacer la ingesta)
 ```
@@ -326,13 +441,13 @@ python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, r
 ## Calidad
 
 ```bash
-pytest                                        # 178 tests, sin llamadas a APIs ni al modelo de re-ranking
-pytest --cov=asistente_rgpd_ia --cov=app      # 92 % de cobertura
+pytest                                        # 233 tests, sin llamadas a APIs ni al modelo de re-ranking
+pytest --cov=asistente_rgpd_ia --cov=app      # 93 % de cobertura
 ruff check .
 ```
 
-Los tests usan el corpus real (parseo, chunking, BM25, referencias de la checklist y de los conjuntos de
-evaluación) y dobles para todo lo que llama a un modelo (cadena, grafo de auditoría, interfaz con
+Los tests usan el corpus real (parseo, chunking, BM25, referencias de las dos listas curadas y de los
+conjuntos de evaluación, y segmentación de los contratos de evaluación) y dobles para todo lo que llama a un modelo (cadena, grafo de auditoría, interfaz con
 `streamlit.testing`). [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta lint y tests en cada
 push sin necesidad de secretos.
 
@@ -342,7 +457,7 @@ push sin necesidad de secretos.
 
 ```
 asistente-rgpd-ia/
-├── app.py                         # Interfaz Streamlit (pestañas: Preguntas | Auditoría de actas)
+├── app.py                         # Interfaz Streamlit (pestañas: Preguntas | Actas | Contratos)
 ├── asistente_rgpd_ia/
 │   ├── config.py                  # Fuentes del corpus, modelos y parámetros
 │   ├── prompts.py                 # Plantillas de prompts (preguntas, MultiQuery, auditoría)
@@ -357,8 +472,10 @@ asistente-rgpd-ia/
 │   ├── evaluacion.py              # Métricas propias de evaluación (funciones puras)
 │   └── audit/
 │       ├── graph.py               # Grafo de auditoría: extracción, revisión en paralelo, checklist (reglas 3 y 4)
+│       ├── perfiles.py            # Perfiles acta y contrato; segmentación de acuerdos y de cláusulas
 │       ├── report.py              # Informe de auditoría en Markdown y JSON
-│       ├── checklist.yaml         # 21 obligaciones curadas con su artículo
+│       ├── checklist.yaml         # 21 obligaciones curadas con su artículo (actas)
+│       ├── checklist_contrato.yaml  # 13 obligaciones del art. 28.3 RGPD (contratos)
 │       └── procesador_reuniones.py  # Transcripción y extracción de acuerdos de una reunión
 ├── data/
 │   ├── README.md                  # Fuentes oficiales, versiones y por qué
@@ -366,11 +483,12 @@ asistente-rgpd-ia/
 ├── eval/
 │   ├── qa_dataset.jsonl           # 30 preguntas con referencias
 │   ├── actas/                     # 6 actas sintéticas + veredictos esperados
+│   ├── contratos/                 # 5 contratos sintéticos + veredictos esperados
 │   ├── run_eval.py                # Evaluación de preguntas (Ragas + métricas propias)
-│   ├── run_auditoria.py           # Evaluación de la auditoría
+│   ├── run_auditoria.py           # Evaluación de la auditoría (--perfil acta | contrato)
 │   └── results/                   # Resúmenes versionados (resumen*.md / .json)
 ├── scripts/descargar_corpus.py    # Descarga del corpus (API Cellar y BOE)
-├── tests/                         # 178 tests
+├── tests/                         # 233 tests
 ├── docs/                          # Defensa técnica (DEFENSA_TECNICA.md) y capturas
 ├── pyproject.toml                 # Configuración de ruff y pytest
 └── .github/workflows/ci.yml       # Lint + tests
@@ -393,9 +511,21 @@ asistente-rgpd-ia/
   se afirma; eso lo mide la *faithfulness* de Ragas en la evaluación.
 - Los veredictos de auditoría son orientativos y están pensados para revisión humana (exactitud en torno
   al 80 %). Los veredictos esperados de las actas sintéticas son criterio del autor y son revisables.
-- Los cuatro estados de la auditoría no contemplan un acuerdo **contrario** a la norma (por ejemplo, usar
-  casillas premarcadas para el consentimiento): `incompleto` supone ir en la dirección correcta. Las actas
-  de evaluación no incluyen ese caso.
+- Los cuatro estados de la auditoría de actas no contemplan un acuerdo **contrario** a la norma (por
+  ejemplo, usar casillas premarcadas para el consentimiento): `incompleto` supone ir en la dirección
+  correcta. El estado `contrario` existe solo en la revisión de contratos, a propósito, para que las
+  métricas de las actas sigan siendo comparables.
+- **Revisión de contratos:**
+  - Solo lee texto o Markdown (no PDF ni DOCX) y da por hecho que el contrato consta por escrito
+    (art. 28.9 RGPD).
+  - Revisa el contenido del art. 28 RGPD y del art. 33 LOPDGDD; no revisa responsabilidad,
+    indemnizaciones, penalizaciones ni obligaciones propias del Reglamento de IA.
+  - El revisor de cada cláusula no ve el resto del contrato, y por eso le reclama lo que el contrato
+    regula en otra cláusula (el error principal de la evaluación). El siguiente paso sería pasarle el
+    índice del contrato y medirlo con contratos nuevos.
+  - La evaluación son 5 contratos sintéticos con un único criterio de referencia, el del autor.
+  - Una cita de la letra h) o del párrafo final del art. 28.3 se muestra como «letras g-h», porque esa es
+    la granularidad del fragmento: el texto citado sí se comprueba literalmente.
 - La extracción de acuerdos de un acta narrativa puede incluir temas que se aplazaron.
 - Los resultados web son de dominios oficiales pero pueden estar desfasados (por ejemplo, una propuesta
   de modificación ya superada): por eso se muestran aparte y sin verificar.
