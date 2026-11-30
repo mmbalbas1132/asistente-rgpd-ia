@@ -37,6 +37,8 @@ eval/results/*
 !eval/results/resumen_contratos_v3.md
 !eval/results/resumen_contratos_nuevos_*.json
 !eval/results/resumen_contratos_nuevos_*.md
+!eval/results/resumen_contratos_control_*.json
+!eval/results/resumen_contratos_control_*.md
 
 # Audio/vídeo de reuniones (pesados y potencialmente con datos personales)
 *.mp4

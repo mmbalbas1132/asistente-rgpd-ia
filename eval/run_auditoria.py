@@ -75,6 +75,11 @@ EVALUACIONES = {
                                  "resumen_contratos_nuevos",
                                  "Evaluación de la revisión de contratos de encargo (conjunto apartado)", "contratos",
                                  "Contrato", apartado=True, no_aplica=False),
+    # Conjunto de control: escrito después de fijar los criterios de la v4, para medirla sin sesgo.
+    "contrato_control": Evaluacion(PERFIL_CONTRATO, RAIZ / "eval" / "contratos_control",
+                                   RESULTADOS / "contratos_control", "resumen_contratos_control",
+                                   "Evaluación de la revisión de contratos de encargo (conjunto de control)",
+                                   "contratos", "Contrato", apartado=True, no_aplica=False),
 }
 
 

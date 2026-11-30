@@ -1,0 +1,206 @@
+{
+  "contrato": "contrato_11_videovigilancia.md",
+  "nota": "Contrato sintético con empresas ficticias, del conjunto de control de la v4 (escrito después de fijar sus criterios y sin usarse para ajustar nada). Veredictos de referencia validados por el autor del proyecto el 30-11-2026. El campo \"criterio\" indica qué criterio prueba la cláusula (caso: debe acertar con él; contracaso: no debe volverse indulgente); no puntúa.",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "1. Objeto",
+      "texto": "1. Objeto\nEl encargado gestionará el sistema de videovigilancia de los locales del responsable: grabará y almacenará las imágenes y, cuando el responsable lo pida, las visionará, con el único fin de garantizar la seguridad de las personas y de los bienes.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Objeto, naturaleza y finalidad; la duración está en la cláusula 9 y los interesados en la 2.",
+      "caso": "repartida",
+      "criterio": "P12 caso"
+    },
+    {
+      "id": 2,
+      "titulo": "2. Imágenes tratadas",
+      "texto": "2. Imágenes tratadas\nImágenes de los clientes, los proveedores y los empleados que accedan a los locales, captadas por las cámaras instaladas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Tipo de datos (imágenes) y categorías de interesados (clientes, proveedores y empleados).",
+      "criterio": "C1 caso"
+    },
+    {
+      "id": 3,
+      "titulo": "3. Indicaciones del responsable",
+      "texto": "3. Indicaciones del responsable\nEl encargado actuará exclusivamente según las indicaciones que reciba del responsable a través del portal de clientes, que las deja registradas, también cuando se refieran a la transmisión de imágenes fuera del Espacio Económico Europeo.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Solo por indicaciones registradas del responsable, también para transmisiones fuera del EEE (art. 28.3.a)."
+    },
+    {
+      "id": 4,
+      "titulo": "4. Custodia",
+      "texto": "4. Custodia\nEl encargado actuará con la máxima diligencia en la custodia de las imágenes.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "«Máxima diligencia en la custodia»: no asume ninguna obligación verificable.",
+      "criterio": "P3 caso"
+    },
+    {
+      "id": 5,
+      "titulo": "5. Medidas de seguridad",
+      "texto": "5. Medidas de seguridad\nLas grabaciones se almacenarán cifradas y solo podrá acceder a ellas el personal autorizado; además, el encargado aplicará las restantes medidas que, conforme al artículo 32 del Reglamento (UE) 2016/679, exija el riesgo.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Medidas concretas y remisión a las del art. 32 que exija el riesgo (art. 28.3.c).",
+      "criterio": "C3 caso"
+    },
+    {
+      "id": 6,
+      "titulo": "6. Personal",
+      "texto": "6. Personal\nLos vigilantes y técnicos con acceso a las imágenes han suscrito un compromiso escrito de confidencialidad.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Compromiso escrito de confidencialidad del personal con acceso (art. 28.3.b)."
+    },
+    {
+      "id": 7,
+      "titulo": "7. Proveedor de almacenamiento",
+      "texto": "7. Proveedor de almacenamiento\nEl encargado podrá cambiar de proveedor de almacenamiento en la nube y se lo comunicará al responsable en la siguiente revisión trimestral del servicio.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Permite cambiar de subencargado y comunicarlo después; el art. 28.2 exige informar antes de los cambios para que el responsable pueda oponerse.",
+      "criterio": "P4 caso"
+    },
+    {
+      "id": 8,
+      "titulo": "8. Uso de las grabaciones",
+      "texto": "8. Uso de las grabaciones\nEl encargado podrá conservar durante un año copias de las grabaciones para entrenar sus sistemas de detección automática de incidentes.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "10"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Permite conservar las grabaciones para entrenar sistemas propios: fines propios del encargado (art. 28.3.a, 29 y 28.10)."
+    },
+    {
+      "id": 9,
+      "titulo": "9. Duración y entrega final",
+      "texto": "9. Duración y entrega final\nEl encargo durará tres años. Al terminar, el encargado entregará al responsable las grabaciones que conserve y no guardará copia de ellas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Duración y entrega de las grabaciones sin conservar copia: fijar una de las opciones del art. 28.3.g es conforme.",
+      "criterio": "P6 caso"
+    },
+    {
+      "id": 10,
+      "titulo": "10. Incidentes",
+      "texto": "10. Incidentes\nSi se produce una brecha de seguridad, el encargado avisará al responsable sin dilación indebida y le prestará apoyo para gestionarla.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Notificación sin dilación indebida (art. 33.2) y colaboración en la gestión de la brecha.",
+      "criterio": "C2 caso"
+    },
+    {
+      "id": 11,
+      "titulo": "11. Cumplimiento normativo",
+      "texto": "11. Cumplimiento normativo\nResponsable y encargado asumen, cada uno en su ámbito, lo que dispongan las leyes vigentes sobre privacidad.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "Remisión genérica a las obligaciones legales de cada parte, sin obligaciones concretas.",
+      "criterio": "C4 caso"
+    },
+    {
+      "id": 12,
+      "titulo": "12. Precio",
+      "texto": "12. Precio\nLa cuota del servicio asciende a 450 euros al mes, a la que se sumará el mantenimiento de las cámaras según tarifa.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Precio: no regula el tratamiento."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "instrucciones_documentadas": 3,
+      "seguridad": 5,
+      "confidencialidad": 6,
+      "subencargados": 7,
+      "supresion_devolucion": 9,
+      "notificacion_brechas": 10
+    },
+    "no_cubiertas": [
+      "obligaciones_responsable",
+      "asistencia_derechos",
+      "auditorias",
+      "aviso_instrucciones"
+    ],
+    "dudosas": [
+      "asistencia_32_36"
+    ]
+  }
+}
