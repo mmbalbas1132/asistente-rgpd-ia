@@ -80,3 +80,47 @@ def test_singular_en_el_informe_de_actas():
     assert ("- **2 acuerdos:** 0 conformes · 1 incompleto · 0 no accionables · 0 fuera de alcance · "
             "1 para revisión humana") in md
     assert "- **Obligaciones de la lista curada (1):** 1 no cubierta · 0 cubiertas" in md
+
+
+# --- Botón «Limpiar» de las pestañas de documentos -------------------------------------------------
+
+@pytest.fixture
+def app_documentos(monkeypatch):
+    """App con grafos falsos para actas y contratos (crear_grafo() o crear_grafo(perfil=...))."""
+    import asistente_rgpd_ia.audit.graph as modulo_grafo
+    from tests.test_app import informe_falso
+
+    def grafo_falso(perfil=None, **kwargs):
+        return RunnableLambda(informe_contrato_falso if perfil is PERFIL_CONTRATO else informe_falso)
+
+    monkeypatch.setattr(asistente_rgpd_ia.chain, "crear_cadena", lambda: RunnableLambda(resultado_falso))
+    monkeypatch.setattr(modulo_grafo, "crear_grafo", grafo_falso)
+    st.cache_resource.clear()
+    return AppTest.from_file(str(RAIZ / "app.py"), default_timeout=30).run()
+
+
+def boton(at, texto, clave=None):
+    return next(b for b in at.button if (b.key == clave if clave else texto in b.label))
+
+
+def test_limpiar_cada_pestana_sin_tocar_las_demas(app_documentos):
+    at = app_documentos
+    assert boton(at, "", "limpiar_acta").disabled and boton(at, "", "limpiar_contrato").disabled  # nada que limpiar
+    at.chat_input[0].set_value("¿Plazo de la brecha?").run()                 # el chat tiene una respuesta
+    boton(at, "acta de ejemplo").click().run()
+    boton(at, "Auditar").click().run()
+    boton(at, "contrato de ejemplo").click().run()
+    boton(at, "Revisar el contrato").click().run()
+    assert "auditoria" in at.session_state and "revision_contrato" in at.session_state
+
+    boton(at, "", "limpiar_acta").click().run()
+    assert not at.exception
+    assert at.text_area(key="acta_texto").value == "" and "auditoria" not in at.session_state
+    assert boton(at, "Auditar").disabled and boton(at, "", "limpiar_acta").disabled
+    assert "Software Ficticio de Gestión" in at.text_area(key="contrato_texto").value   # el contrato sigue
+    assert "revision_contrato" in at.session_state and len(at.session_state.messages) == 2  # y el chat también
+
+    boton(at, "", "limpiar_contrato").click().run()
+    assert at.text_area(key="contrato_texto").value == "" and "revision_contrato" not in at.session_state
+    assert len(at.session_state.messages) == 2
+    assert not any("Contenido obligatorio del contrato" in m.value for m in at.markdown)   # sin informe

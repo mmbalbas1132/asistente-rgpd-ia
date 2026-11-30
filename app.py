@@ -165,6 +165,25 @@ def cargar_contrato_ejemplo():
     st.session_state.contrato_texto = CONTRATO_EJEMPLO.read_text(encoding="utf-8")
 
 
+# Estado de cada pestaña de documento: (texto pegado, informe, selector de ficheros).
+PESTANAS = {"acta": ("acta_texto", "auditoria", "acta_subida"),
+            "contrato": ("contrato_texto", "revision_contrato", "contrato_subido")}
+
+
+def clave_subida(documento):
+    """Clave del selector de ficheros. Streamlit no deja vaciarlo: al limpiar cambia de clave y sale vacío."""
+    subida = PESTANAS[documento][2]
+    return f"{subida}_{st.session_state.get(f'{subida}_n', 0)}"
+
+
+def limpiar_documento(documento):
+    """Vacía una pestaña de documento (texto, fichero subido e informe) sin tocar las demás ni el chat."""
+    texto, informe, subida = PESTANAS[documento]
+    st.session_state[texto] = ""
+    st.session_state.pop(informe, None)
+    st.session_state[f"{subida}_n"] = st.session_state.get(f"{subida}_n", 0) + 1
+
+
 def pintar_informe(informe, markdown, perfil=PERFIL_ACTA):
     """Resumen, puntos (acuerdos o cláusulas) con su veredicto y citas, obligaciones y descargas."""
     r, punto = informe["resumen"], perfil.punto
@@ -268,7 +287,8 @@ with st.sidebar:
               help="Si no consta en el corpus, o la pregunta trata de fechas de aplicación o del estado de la "
                    "norma, busca en " + ", ".join(WEB_FALLBACK_DOMAINS) + ". Se muestra aparte y sin verificar.")
     st.divider()
-    if st.button("🗑️ Limpiar chat", width="stretch"):
+    if st.button("🗑️ Limpiar chat", width="stretch", help="Vacía la conversación de la pestaña Preguntas. Las "
+                 "pestañas de actas y de contratos tienen su propio botón «Limpiar»."):
         st.session_state.messages = []
         st.rerun()
     st.caption("No sustituye al asesoramiento jurídico profesional.")
@@ -306,11 +326,14 @@ with tab_auditoria:
     st.markdown("Pega o sube un acta de reunión. Cada acuerdo se revisa contra la normativa con un veredicto "
                 "cerrado y citas verificadas, y se comprueba qué obligaciones de la lista curada no se han tratado.")
     st.button("📄 Cargar el acta de ejemplo", on_click=cargar_acta_ejemplo)
-    subido = st.file_uploader("Sube el acta (.md o .txt)", type=["md", "txt"])
+    subido = st.file_uploader("Sube el acta (.md o .txt)", type=["md", "txt"], key=clave_subida("acta"))
     st.text_area("…o pega aquí el texto del acta", key="acta_texto", height=220)
     acta = subido.getvalue().decode("utf-8", errors="ignore") if subido else st.session_state.get("acta_texto", "")
 
-    if st.button("🔎 Auditar el acta", type="primary", disabled=not acta.strip()):
+    col_auditar, col_limpiar_acta, _ = st.columns([2, 1, 5])
+    col_limpiar_acta.button("🗑️ Limpiar", key="limpiar_acta", on_click=limpiar_documento, args=("acta",),
+                            disabled=not (acta.strip() or "auditoria" in st.session_state), width="stretch")
+    if col_auditar.button("🔎 Auditar el acta", type="primary", disabled=not acta.strip(), width="stretch"):
         with st.spinner("Auditando: extracción de acuerdos, revisión de cada uno y comprobación de la lista "
                         "curada (puede tardar un minuto)..."):
             try:
@@ -331,12 +354,17 @@ with tab_contratos:
                 "RGPD y el art. 33 LOPDGDD con un veredicto cerrado (también si es **contraria** a la norma) y citas "
                 "verificadas, y se comprueba qué contenido obligatorio del art. 28.3 falta.")
     st.button("📄 Cargar el contrato de ejemplo", on_click=cargar_contrato_ejemplo)
-    subido_contrato = st.file_uploader("Sube el contrato (.md o .txt)", type=["md", "txt"], key="contrato_subido")
+    subido_contrato = st.file_uploader("Sube el contrato (.md o .txt)", type=["md", "txt"],
+                                       key=clave_subida("contrato"))
     st.text_area("…o pega aquí el texto del contrato", key="contrato_texto", height=220)
     contrato = (subido_contrato.getvalue().decode("utf-8", errors="ignore") if subido_contrato
                 else st.session_state.get("contrato_texto", ""))
 
-    if st.button("📑 Revisar el contrato", type="primary", disabled=not contrato.strip()):
+    col_revisar, col_limpiar_contrato, _ = st.columns([2, 1, 5])
+    col_limpiar_contrato.button("🗑️ Limpiar", key="limpiar_contrato", on_click=limpiar_documento, args=("contrato",),
+                                disabled=not (contrato.strip() or "revision_contrato" in st.session_state),
+                                width="stretch")
+    if col_revisar.button("📑 Revisar el contrato", type="primary", disabled=not contrato.strip(), width="stretch"):
         with st.spinner("Revisando: división en cláusulas, revisión de cada una y comprobación del contenido "
                         "obligatorio (puede tardar un par de minutos)..."):
             try:
