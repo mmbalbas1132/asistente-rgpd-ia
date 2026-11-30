@@ -17,13 +17,17 @@ Uso (desde la raíz del proyecto):
     python eval/run_auditoria.py                       # todas las actas, 2 ejecuciones
     python eval/run_auditoria.py --actas acta_03_brecha --repeticiones 1
     python eval/run_auditoria.py --perfil contrato     # los contratos de eval/contratos
+    python eval/run_auditoria.py --perfil contrato_nuevo --sufijo v2   # conjunto apartado, con etiqueta
     python eval/run_auditoria.py --solo-metricas       # recalcula el resumen con lo ya guardado
+
+--sufijo guarda los informes en eval/results/<carpeta>_<sufijo>/ y el resumen en
+resumen_<...>_<sufijo>.json/.md, para comparar versiones del sistema sin sobrescribirlas.
 """
 import argparse
 import json
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from statistics import mean
@@ -66,7 +70,20 @@ EVALUACIONES = {
     "contrato": Evaluacion(PERFIL_CONTRATO, RAIZ / "eval" / "contratos", RESULTADOS / "contratos", "resumen_contratos",
                            "Evaluación de la revisión de contratos de encargo", "contratos", "Contrato", apartado=True,
                            no_aplica=False),
+    # Conjunto apartado: contratos que no se usaron para diagnosticar ni ajustar el sistema.
+    "contrato_nuevo": Evaluacion(PERFIL_CONTRATO, RAIZ / "eval" / "contratos_nuevos", RESULTADOS / "contratos_nuevos",
+                                 "resumen_contratos_nuevos",
+                                 "Evaluación de la revisión de contratos de encargo (conjunto apartado)", "contratos",
+                                 "Contrato", apartado=True, no_aplica=False),
 }
+
+
+def con_sufijo(ev, sufijo):
+    """La misma evaluación con informes y resumen etiquetados: contratos_nuevos_v3, resumen_..._v3."""
+    if not sufijo:
+        return ev
+    return replace(ev, informes=ev.informes.with_name(f"{ev.informes.name}_{sufijo}"),
+                   resumen=f"{ev.resumen}_{sufijo}", titulo=f"{ev.titulo} — {sufijo}")
 
 
 def nombres_documentos(ev):
@@ -214,9 +231,10 @@ def main():
                         help="Nombres de los documentos (sin extensión)")
     parser.add_argument("--repeticiones", type=int, default=2)
     parser.add_argument("--solo-metricas", action="store_true", help="Recalcula el resumen con lo ya guardado")
+    parser.add_argument("--sufijo", default="", help="Etiqueta de la versión evaluada (p. ej. v2, v3)")
     args = parser.parse_args()
 
-    ev = EVALUACIONES[args.perfil]
+    ev = con_sufijo(EVALUACIONES[args.perfil], args.sufijo)
     nombres = args.documentos or nombres_documentos(ev)
     if not args.solo_metricas:
         ejecutar(ev, nombres, args.repeticiones)

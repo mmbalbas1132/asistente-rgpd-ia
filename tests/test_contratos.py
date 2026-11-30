@@ -267,6 +267,7 @@ def test_grafo_completo_con_el_perfil_contrato():
 # --- Contratos de evaluación (eval/contratos) ------------------------------------------------------
 
 CONTRATOS = sorted((RAIZ / "eval" / "contratos").glob("*.esperado.json"))
+CONTRATOS_NUEVOS = sorted((RAIZ / "eval" / "contratos_nuevos").glob("*.esperado.json"))  # conjunto apartado
 
 
 @pytest.fixture(scope="module")
@@ -279,7 +280,11 @@ def test_hay_cinco_contratos():
     assert len(CONTRATOS) == 5
 
 
-@pytest.mark.parametrize("ruta", CONTRATOS, ids=lambda r: r.name.removesuffix(".esperado.json"))
+def test_conjunto_apartado_de_tres_contratos():
+    assert len(CONTRATOS_NUEVOS) == 3
+
+
+@pytest.mark.parametrize("ruta", CONTRATOS + CONTRATOS_NUEVOS, ids=lambda r: r.name.removesuffix(".esperado.json"))
 def test_esperado_coherente_con_el_contrato(ruta, articulos):
     esperado = json.loads(ruta.read_text(encoding="utf-8"))
     contrato = (ruta.parent / esperado["contrato"]).read_text(encoding="utf-8")
@@ -291,6 +296,9 @@ def test_esperado_coherente_con_el_contrato(ruta, articulos):
 
     for e in esperado["clausulas"]:
         assert e["estado"] in PERFIL_CONTRATO.estados and e["debe_senalar"]
+        # caso (informativo): "repartida" = conforme con su complemento en otra cláusula;
+        # "trampa" = incompleto sin lo que falta en ninguna parte del contrato
+        assert {None: e["estado"], "repartida": "conforme", "trampa": "incompleto"}[e.get("caso")] == e["estado"]
         assert bool(e["articulos_clave"]) == (e["estado"] in PERFIL_CONTRATO.estados_con_cita)
         for ref in e["articulos_clave"]:
             articulo = articulos[(ref["norma"], ref["articulo"])]

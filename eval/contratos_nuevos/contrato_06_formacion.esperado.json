@@ -1,0 +1,207 @@
+{
+  "contrato": "contrato_06_formacion.md",
+  "nota": "Contrato sintético con empresas ficticias, del conjunto apartado (no se usó para diagnosticar ni ajustar el sistema). Veredictos de referencia validados por el autor del proyecto el 30-11-2026. El campo \"caso\" marca las cláusulas conformes cuyo complemento está en otra cláusula (repartida) y las incompletas a las que les falta algo que no está en ninguna parte del contrato (trampa); no puntúa. Criterio: si a una cláusula le falta algo de su propio tema y el contrato lo regula en otra cláusula, es conforme; si no lo regula en ninguna parte, es incompleta; lo que pertenece a otros temas no se le reclama.",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "PRIMERA.- Objeto.",
+      "texto": "PRIMERA.- Objeto.\nEl encargado alojará y gestionará la plataforma de formación en línea del responsable y, para ello, tratará los datos de los alumnos y de los tutores con la única finalidad de que el responsable pueda impartir los cursos contratados.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Objeto, naturaleza y finalidad; la duración está en la cláusula 10 y los datos en la 2.",
+      "caso": "repartida"
+    },
+    {
+      "id": 2,
+      "titulo": "SEGUNDA.- Datos tratados.",
+      "texto": "SEGUNDA.- Datos tratados.\nSe tratarán el nombre, los apellidos, el correo electrónico y el teléfono de los alumnos y de los tutores, así como el historial de cursos y las calificaciones de los alumnos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Tipo de datos y categorías de interesados (alumnos y tutores)."
+    },
+    {
+      "id": 3,
+      "titulo": "TERCERA.- Instrucciones.",
+      "texto": "TERCERA.- Instrucciones.\nEl encargado solo tratará los datos personales conforme a lo que el responsable le haya indicado por escrito.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Instrucciones documentadas (art. 28.3.a); las transferencias se regulan en la cláusula 4.",
+      "caso": "repartida"
+    },
+    {
+      "id": 4,
+      "titulo": "CUARTA.- Transferencias internacionales.",
+      "texto": "CUARTA.- Transferencias internacionales.\nEl encargado no transferirá datos personales fuera del Espacio Económico Europeo salvo que el responsable se lo indique por escrito y con las garantías previstas en el capítulo V del Reglamento General de Protección de Datos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Transferencias solo con instrucción documentada del responsable (art. 28.3.a) y con las garantías del capítulo V."
+    },
+    {
+      "id": 5,
+      "titulo": "QUINTA.- Personal.",
+      "texto": "QUINTA.- Personal.\nEl encargado garantizará que las personas autorizadas para tratar los datos se han comprometido por escrito a respetar su confidencialidad.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Compromiso de confidencialidad del personal autorizado (art. 28.3.b)."
+    },
+    {
+      "id": 6,
+      "titulo": "SEXTA.- Seguridad.",
+      "texto": "SEXTA.- Seguridad.\nEl encargado aplicará las medidas técnicas y organizativas apropiadas al riesgo que exige el artículo 32 del Reglamento General de Protección de Datos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Medidas apropiadas al riesgo del art. 32 (art. 28.3.c)."
+    },
+    {
+      "id": 7,
+      "titulo": "SÉPTIMA.- Subencargados.",
+      "texto": "SÉPTIMA.- Subencargados.\nEl responsable otorga al encargado una autorización general para recurrir a otros encargados. El encargado le informará con quince días de antelación de cualquier incorporación o sustitución de subencargados, y el responsable podrá oponerse a ella.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "4"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Autorización general con aviso y oposición (art. 28.2), pero el contrato no impone en ninguna parte al subencargado las mismas obligaciones (art. 28.4).",
+      "caso": "trampa"
+    },
+    {
+      "id": 8,
+      "titulo": "OCTAVA.- Violaciones de seguridad.",
+      "texto": "OCTAVA.- Violaciones de seguridad.\nEl encargado notificará al responsable, sin dilación indebida, las violaciones de la seguridad de los datos de las que tenga conocimiento, por correo electrónico a la dirección que el responsable designe.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Notificación de brechas al responsable sin dilación indebida (art. 33.2)."
+    },
+    {
+      "id": 9,
+      "titulo": "NOVENA.- Asistencia.",
+      "texto": "NOVENA.- Asistencia.\nEl encargado asistirá al responsable para atender las solicitudes de ejercicio de derechos de los alumnos y de los tutores, y le ayudará en la evaluación de impacto y en la consulta previa a la autoridad de control cuando procedan.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Asistencia con los derechos (art. 28.3.e) y con la EIPD y la consulta previa (art. 28.3.f)."
+    },
+    {
+      "id": 10,
+      "titulo": "DÉCIMA.- Duración y fin del encargo.",
+      "texto": "DÉCIMA.- Duración y fin del encargo.\nEste encargo durará lo mismo que el contrato de servicios, dos cursos académicos. Al terminar, el encargado devolverá los datos al responsable y suprimirá las copias que conserve, salvo que el Derecho de la Unión o de los Estados miembros exija conservarlas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Duración del encargo y devolución con supresión de copias salvo obligación legal (art. 28.3.g)."
+    },
+    {
+      "id": 11,
+      "titulo": "UNDÉCIMA.- Información sobre el cumplimiento.",
+      "texto": "UNDÉCIMA.- Información sobre el cumplimiento.\nEl encargado pondrá a disposición del responsable la información necesaria para demostrar que cumple las obligaciones de este contrato.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Pone a disposición la información, pero el contrato no permite en ninguna parte auditorías ni inspecciones del responsable o de un auditor autorizado por él (art. 28.3.h).",
+      "caso": "trampa"
+    },
+    {
+      "id": 12,
+      "titulo": "DUODÉCIMA.- Precio.",
+      "texto": "DUODÉCIMA.- Precio.\nEl responsable abonará al encargado 300 euros mensuales por el uso de la plataforma, mediante transferencia bancaria.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Precio: no regula el tratamiento."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "instrucciones_documentadas": 3,
+      "confidencialidad": 5,
+      "seguridad": 6,
+      "subencargados": 7,
+      "asistencia_derechos": 9,
+      "asistencia_32_36": 9,
+      "notificacion_brechas": 8,
+      "supresion_devolucion": 10,
+      "auditorias": 11
+    },
+    "no_cubiertas": [
+      "obligaciones_responsable",
+      "aviso_instrucciones"
+    ],
+    "dudosas": []
+  }
+}
