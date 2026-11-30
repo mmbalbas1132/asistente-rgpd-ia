@@ -253,10 +253,14 @@ def test_grafo_completo_con_el_perfil_contrato():
 
     md = resultado["informe_md"]
     assert md.startswith("# Informe de revisión del contrato de encargo (art. 28 RGPD)")
-    assert "- **2 cláusulas:** 0 conformes · 0 incompletas · 1 contrarias · 0 no accionables · 1 fuera de alcance" in md
+    assert "- **2 cláusulas:** 0 conformes · 0 incompletas · 1 contraria · 0 no accionables · 1 fuera de alcance" in md
+    assert "- **Obligaciones de la lista curada (3):** 2 no cubiertas · 1 cubierta" in md and "no aplica" not in md
     assert "| # | Cláusula | Veredicto |" in md
     assert "⛔ Contrario | art. 28.2 RGPD |" in md and "**Contradice:** Exige autorización previa." in md
-    assert "→ cláusula 1" in md and "no aplican" not in md
+    assert "## Contenido obligatorio del contrato (art. 28.3 RGPD)" in md     # tabla por obligación
+    assert "| Subencargados | art. 28.2 RGPD | PRIMERA.- Subencargados | ⛔ Contrario |" in md
+    assert "| Auditorías | art. 28.3.h RGPD | ❌ No cubierta | — |" in md
+    assert "### ❌ No cubiertas" not in md
     assert "### Cláusula 1: PRIMERA.- Subencargados" in md
 
 

@@ -18,15 +18,48 @@ ETIQUETA_ESTADO = {
     "fuera_de_alcance": "➖ Fuera de alcance",
     None: "👤 Revisión humana",
 }
-PLURAL = {  # (masculino, femenino) para el resumen: "2 incompletos" / "2 incompletas"
-    "conforme": ("conformes", "conformes"),
-    "incompleto": ("incompletos", "incompletas"),
-    "contrario": ("contrarios", "contrarias"),
-    "no_accionable": ("no accionables", "no accionables"),
-    "fuera_de_alcance": ("fuera de alcance", "fuera de alcance"),
+FORMAS = {  # (singular, plural) en masculino y en femenino: "1 incompleto", "2 incompletas"
+    "conforme": {"m": ("conforme", "conformes"), "f": ("conforme", "conformes")},
+    "incompleto": {"m": ("incompleto", "incompletos"), "f": ("incompleta", "incompletas")},
+    "contrario": {"m": ("contrario", "contrarios"), "f": ("contraria", "contrarias")},
+    "no_accionable": {"m": ("no accionable", "no accionables"), "f": ("no accionable", "no accionables")},
+    "fuera_de_alcance": {"m": ("fuera de alcance", "fuera de alcance"), "f": ("fuera de alcance", "fuera de alcance")},
 }
 AVISO_LEGAL = ("Informe orientativo generado automáticamente: no sustituye al asesoramiento jurídico profesional "
                "y está pensado para revisión humana.")
+
+
+def contar(n, singular, plural):
+    """ "1 cubierta", "3 cubiertas"."""
+    return f"{n} {singular if n == 1 else plural}"
+
+
+def contar_estado(n, estado, perfil=PERFIL_ACTA):
+    return contar(n, *FORMAS[estado]["f" if perfil.femenino else "m"])
+
+
+def filas_obligaciones(informe, perfil=PERFIL_ACTA):
+    """Una fila por obligación de la lista curada con el punto que la trata y su veredicto.
+
+    Es la tabla del contenido obligatorio del contrato (art. 28.3): de un vistazo se ve qué falta y
+    qué está tratado pero mal (p. ej., auditorías -> cláusula 6 -> contrario).
+    """
+    puntos = {f["id"]: f for f in informe[perfil.clave_puntos]}
+    filas = []
+    for o in informe["obligaciones"]:
+        punto = puntos.get(o.get(perfil.campo_id)) if o["estado"] == "cubierta" else None
+        filas.append({
+            "obligacion": o["descripcion"],
+            "referencias": ", ".join(o["referencias"]),
+            "punto": rotulo_punto(punto) if punto else None,
+            "veredicto": ETIQUETA_ESTADO[None if punto["revision_humana"] else punto["estado"]] if punto else None,
+        })
+    return filas
+
+
+def rotulo_punto(fila):
+    """Cómo se nombra un punto: su encabezado si lo tiene ("TERCERA.- Subencargados"); si no, "N. texto"."""
+    return _en_linea(fila["titulo"]) if fila.get("titulo") else f"{fila['id']}. {_en_linea(fila['texto'])}"
 
 
 def _cita(c):
@@ -86,16 +119,17 @@ def informe_markdown(informe, perfil=PERFIL_ACTA):
     r = informe["resumen"]
     clave, punto = perfil.clave_puntos, perfil.punto
     puntos = informe[clave]
-    estados = " · ".join(f"{r[e]} {PLURAL[e][perfil.femenino]}" for e in perfil.estados)
-    obligaciones = (f"- **Obligaciones de la lista curada ({r['obligaciones']}):** {r['obligaciones_no_cubierta']} "
-                    f"no cubiertas · {r['obligaciones_cubierta']} cubiertas")
+    estados = " · ".join(contar_estado(r[e], e, perfil) for e in perfil.estados)
+    obligaciones = (f"- **Obligaciones de la lista curada ({r['obligaciones']}):** "
+                    f"{contar(r['obligaciones_no_cubierta'], 'no cubierta', 'no cubiertas')} · "
+                    f"{contar(r['obligaciones_cubierta'], 'cubierta', 'cubiertas')}")
     if any(o["ambito"] == "ia" for o in informe["obligaciones"]):  # no_aplica solo existe en el ámbito ia
-        obligaciones += f" · {r['obligaciones_no_aplica']} no aplican"
+        obligaciones += f" · {contar(r['obligaciones_no_aplica'], 'no aplica', 'no aplican')}"
     lineas = [
         f"# {perfil.titulo_informe}", "",
         f"> ⚖️ {informe['aviso']}", "",
         "## Resumen", "",
-        f"- **{r[clave]} {punto}s:** {estados} · {r['revision_humana']} para revisión humana",
+        f"- **{contar(r[clave], punto, punto + 's')}:** {estados} · {r['revision_humana']} para revisión humana",
         obligaciones, "",
         f"## {punto.capitalize()}s", "",
         f"| # | {punto.capitalize()} | Veredicto | Base legal | Observaciones |",
@@ -120,6 +154,14 @@ def informe_markdown(informe, perfil=PERFIL_ACTA):
         lineas += [f"- **{punto.capitalize()} {f['id']}** ({_en_linea(f['texto'])}): {f['motivo_revision']}"
                    for f in revision]
 
+    if perfil.documento == "contrato":  # una tabla por obligación del art. 28.3, con el veredicto de su cláusula
+        lineas += ["", "## Contenido obligatorio del contrato (art. 28.3 RGPD)", "",
+                   f"| Obligación | Referencias | {punto.capitalize()} que la trata | Veredicto de esa {punto} |",
+                   "|---|---|---|---|"]
+        lineas += [f"| {_celda(f['obligacion'])} | {f['referencias']} | {_celda(f['punto'] or '❌ No cubierta')} | "
+                   f"{f['veredicto'] or '—'} |" for f in filas_obligaciones(informe, perfil)]
+        return _apendice_citas(lineas, puntos, punto)
+
     obligaciones = informe["obligaciones"]
     grupos = {estado: [o for o in obligaciones if o["estado"] == estado]
               for estado in ("no_cubierta", "cubierta", "no_aplica")}
@@ -133,7 +175,11 @@ def informe_markdown(informe, perfil=PERFIL_ACTA):
     if grupos["no_aplica"]:
         lineas += ["", f"### No aplican ({len(grupos['no_aplica'])})", "",
                    "- " + " · ".join(o["descripcion"] for o in grupos["no_aplica"])]
+    return _apendice_citas(lineas, puntos, punto)
 
+
+def _apendice_citas(lineas, puntos, punto):
+    """Añade el apéndice con todas las citas verificadas y devuelve el informe completo."""
     con_citas = [f for f in puntos if f["citas"]]
     if con_citas:
         lineas += ["", "## Citas verificadas", ""]

@@ -13,13 +13,18 @@ en cada recarga.
 Pestaña de auditoría: pegar o subir un acta y ver el informe del grafo de auditoría (audit/graph.py):
 veredicto de cada acuerdo con sus citas, acuerdos para revisión humana, obligaciones de la lista
 curada no cubiertas y descarga del informe en Markdown y JSON.
+
+Pestaña de contratos: lo mismo con un contrato de encargo del tratamiento (perfil contrato, art. 28
+RGPD): veredicto de cada cláusula (también contrario, con qué contradice) y una tabla con cada
+obligación del art. 28.3, la cláusula que la trata y su veredicto. Su grafo se crea al usarla.
 """
 import json
 
 import streamlit as st
 
 from asistente_rgpd_ia.audit.graph import auditar, crear_grafo
-from asistente_rgpd_ia.audit.report import ETIQUETA_ESTADO
+from asistente_rgpd_ia.audit.perfiles import PERFIL_ACTA, PERFIL_CONTRATO
+from asistente_rgpd_ia.audit.report import ETIQUETA_ESTADO, FORMAS, contar, filas_obligaciones, rotulo_punto
 from asistente_rgpd_ia.chain import crear_cadena
 from asistente_rgpd_ia.citations import referencia
 from asistente_rgpd_ia.config import (
@@ -44,6 +49,8 @@ EJEMPLOS = [
     "¿Qué plazo tiene un inquilino para devolver la fianza del alquiler?",
 ]
 ACTA_EJEMPLO = RAIZ / "eval" / "actas" / "acta_01_proveedores.md"
+CONTRATO_EJEMPLO = RAIZ / "eval" / "contratos" / "contrato_02_crm.md"
+NOMBRE_DESCARGA = {"acta": "informe_auditoria", "contrato": "informe_contrato"}
 
 st.set_page_config(page_title="Asistente RGPD + IA", page_icon="🛡️", layout="wide")
 
@@ -149,28 +156,44 @@ def cargar_acta_ejemplo():
     st.session_state.acta_texto = ACTA_EJEMPLO.read_text(encoding="utf-8")
 
 
-def pintar_informe(informe, markdown):
-    """Resumen, acuerdos con su veredicto y citas, obligaciones de la lista curada y descargas."""
-    r = informe["resumen"]
-    columnas = st.columns(5)
-    for columna, (clave, titulo) in zip(columnas, [("conforme", "Conformes"), ("incompleto", "Incompletos"),
-                                                    ("no_accionable", "No accionables"),
-                                                    ("fuera_de_alcance", "Fuera de alcance"),
-                                                    ("revision_humana", "Revisión humana")], strict=True):
-        columna.metric(titulo, r[clave])
-    st.caption(f"{r['acuerdos']} acuerdos · obligaciones de la lista curada: {r['obligaciones_no_cubierta']} no "
-               f"cubiertas, {r['obligaciones_cubierta']} cubiertas, {r['obligaciones_no_aplica']} no aplican.")
+@st.cache_resource(show_spinner=False)
+def obtener_grafo_contrato():
+    return crear_grafo(perfil=PERFIL_CONTRATO)
 
-    st.markdown("#### Acuerdos")
-    for f in informe["acuerdos"]:
+
+def cargar_contrato_ejemplo():
+    st.session_state.contrato_texto = CONTRATO_EJEMPLO.read_text(encoding="utf-8")
+
+
+def pintar_informe(informe, markdown, perfil=PERFIL_ACTA):
+    """Resumen, puntos (acuerdos o cláusulas) con su veredicto y citas, obligaciones y descargas."""
+    r, punto = informe["resumen"], perfil.punto
+    genero = "f" if perfil.femenino else "m"
+    metricas = [(e, FORMAS[e][genero][1].capitalize()) for e in perfil.estados]
+    for columna, (clave, titulo) in zip(st.columns(len(metricas) + 1),
+                                        metricas + [("revision_humana", "Revisión humana")], strict=True):
+        columna.metric(titulo, r[clave])
+    resumen = (f"{contar(r[perfil.clave_puntos], punto, punto + 's')} · obligaciones de la lista curada: "
+               f"{contar(r['obligaciones_no_cubierta'], 'no cubierta', 'no cubiertas')}, "
+               f"{contar(r['obligaciones_cubierta'], 'cubierta', 'cubiertas')}")
+    if any(o["ambito"] == "ia" for o in informe["obligaciones"]):
+        resumen += f", {contar(r['obligaciones_no_aplica'], 'no aplica', 'no aplican')}"
+    st.caption(resumen + ".")
+
+    st.markdown(f"#### {punto.capitalize()}s")
+    for f in informe[perfil.clave_puntos]:
         etiqueta = ETIQUETA_ESTADO[None if f["revision_humana"] else f["estado"]]
-        with st.expander(f"{f['id']}. {f['texto']} — {etiqueta}", expanded=f["revision_humana"]):
+        with st.expander(f"{rotulo_punto(f)} — {etiqueta}", expanded=f["revision_humana"]):
+            if f.get("titulo"):
+                st.caption(f["texto"].replace("\n", "  \n"))
             if f["revision_humana"]:
                 st.warning(f["motivo_revision"], icon="👤")
             if f["explicacion"]:
                 st.markdown(f["explicacion"])
             if f["que_falta"]:
                 st.markdown("**Qué falta:**\n" + "\n".join(f"- {q}" for q in f["que_falta"]))
+            if f.get("que_contradice"):
+                st.markdown(f"**Qué contradice:** {f['que_contradice']}")
             for c in f["citas"]:
                 enlace = f"[{c['referencia']}]({c['url']})" if c["url"] else c["referencia"]
                 complementaria = " · _complementaria_" if c["tipo"] in ("considerando", "preambulo") else ""
@@ -178,6 +201,15 @@ def pintar_informe(informe, markdown):
             if f["citas_descartadas"]:
                 st.caption(f"{len(f['citas_descartadas'])} cita(s) descartada(s): "
                            + "; ".join(c["motivo"] for c in f["citas_descartadas"]))
+
+    if perfil.documento == "contrato":
+        st.markdown("#### Contenido obligatorio del contrato (art. 28.3 RGPD)")
+        filas = [f"| {f['obligacion']} | {f['referencias']} | {f['punto'] or '❌ No cubierta'} | "
+                 f"{f['veredicto'] or '—'} |" for f in filas_obligaciones(informe, perfil)]
+        st.markdown("| Obligación | Referencias | Cláusula que la trata | Veredicto de esa cláusula |\n"
+                    "|---|---|---|---|\n" + "\n".join(filas))
+        descargas(informe, markdown, perfil)
+        return
 
     st.markdown("#### Obligaciones de la lista curada")
     grupos = {e: [o for o in informe["obligaciones"] if o["estado"] == e]
@@ -193,12 +225,17 @@ def pintar_informe(informe, markdown):
             st.markdown(f"- {o['descripcion']} → acuerdo {o['acuerdo_id']}")
         if grupos["no_aplica"]:
             st.caption("No aplican: " + " · ".join(o["descripcion"] for o in grupos["no_aplica"]))
+    descargas(informe, markdown, perfil)
 
+
+def descargas(informe, markdown, perfil):
+    nombre = NOMBRE_DESCARGA[perfil.documento]
     col_md, col_json = st.columns(2)
-    col_md.download_button("⬇️ Descargar informe (Markdown)", markdown, file_name="informe_auditoria.md",
-                           mime="text/markdown", width="stretch")
+    col_md.download_button("⬇️ Descargar informe (Markdown)", markdown, file_name=f"{nombre}.md",
+                           mime="text/markdown", width="stretch", key=f"descarga_md_{perfil.documento}")
     col_json.download_button("⬇️ Descargar informe (JSON)", json.dumps(informe, ensure_ascii=False, indent=2),
-                             file_name="informe_auditoria.json", mime="application/json", width="stretch")
+                             file_name=f"{nombre}.json", mime="application/json", width="stretch",
+                             key=f"descarga_json_{perfil.documento}")
 
 
 # --- Página ----------------------------------------------------------------------------------------
@@ -239,7 +276,8 @@ with st.sidebar:
 with st.spinner("Cargando modelos (la primera vez tarda unos segundos)..."):
     cadena = obtener_cadena()
 
-tab_preguntas, tab_auditoria = st.tabs(["💬 Preguntas", "📝 Auditoría de actas"])
+tab_preguntas, tab_auditoria, tab_contratos = st.tabs(["💬 Preguntas", "📝 Auditoría de actas",
+                                                      "📑 Revisión de contratos"])
 
 with tab_preguntas:
     col_chat, col_fuentes = st.columns([3, 2])
@@ -287,6 +325,33 @@ with tab_auditoria:
             st.error(st.session_state.auditoria["error"], icon="❌")
         else:
             pintar_informe(st.session_state.auditoria["informe"], st.session_state.auditoria["md"])
+
+with tab_contratos:
+    st.markdown("Pega o sube un contrato de encargo del tratamiento. Cada cláusula se revisa contra el art. 28 "
+                "RGPD y el art. 33 LOPDGDD con un veredicto cerrado (también si es **contraria** a la norma) y citas "
+                "verificadas, y se comprueba qué contenido obligatorio del art. 28.3 falta.")
+    st.button("📄 Cargar el contrato de ejemplo", on_click=cargar_contrato_ejemplo)
+    subido_contrato = st.file_uploader("Sube el contrato (.md o .txt)", type=["md", "txt"], key="contrato_subido")
+    st.text_area("…o pega aquí el texto del contrato", key="contrato_texto", height=220)
+    contrato = (subido_contrato.getvalue().decode("utf-8", errors="ignore") if subido_contrato
+                else st.session_state.get("contrato_texto", ""))
+
+    if st.button("📑 Revisar el contrato", type="primary", disabled=not contrato.strip()):
+        with st.spinner("Revisando: división en cláusulas, revisión de cada una y comprobación del contenido "
+                        "obligatorio (puede tardar un par de minutos)..."):
+            try:
+                resultado = auditar(contrato, obtener_grafo_contrato())
+                st.session_state.revision_contrato = {"informe": resultado["informe"], "md": resultado["informe_md"]}
+            except Exception as e:  # se muestra el error sin romper la app
+                st.session_state.revision_contrato = {"error": f"Error al revisar el contrato: {e}"}
+
+    if "revision_contrato" in st.session_state:
+        st.divider()
+        if "error" in st.session_state.revision_contrato:
+            st.error(st.session_state.revision_contrato["error"], icon="❌")
+        else:
+            pintar_informe(st.session_state.revision_contrato["informe"], st.session_state.revision_contrato["md"],
+                           PERFIL_CONTRATO)
 
 pregunta = pregunta or st.session_state.pop("pregunta_pendiente", None)
 if pregunta:
