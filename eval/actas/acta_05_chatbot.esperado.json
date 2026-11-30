@@ -1,0 +1,137 @@
+{
+  "acta": "acta_05_chatbot.md",
+  "nota": "Veredictos esperados redactados a partir del texto del corpus; revisables. Revisión del 29-11-2026: clasificación como alto riesgo, obligaciones del despliegue y EIDF pasan de dudosas a no cubiertas (el acuerdo 3 usa la IA para conceder créditos sin tratar ninguna de ellas). Se confirma también la alfabetización en IA (acuerdo 2) como conforme.",
+  "acuerdos": [
+    {
+      "id": 1,
+      "texto": "Informar a los usuarios del chatbot de atención al cliente de que están interactuando con un sistema de IA.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RIA",
+          "articulo": "50",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Es la obligación de transparencia del art. 50.1."
+    },
+    {
+      "id": 2,
+      "texto": "Formar al equipo de soporte que supervisa el chatbot en el uso de sistemas de IA, teniendo en cuenta sus conocimientos y el contexto de uso.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RIA",
+          "articulo": "4",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Medida de alfabetización en IA del art. 4."
+    },
+    {
+      "id": 3,
+      "texto": "Usar el chatbot también para decidir automáticamente qué clientes reciben un crédito.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RIA",
+          "articulo": "Anexo III",
+          "apartado": "5"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "22",
+          "apartado": ""
+        },
+        {
+          "norma": "RIA",
+          "articulo": "6",
+          "apartado": ""
+        },
+        {
+          "norma": "RIA",
+          "articulo": "26",
+          "apartado": ""
+        },
+        {
+          "norma": "RIA",
+          "articulo": "27",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "La evaluación de solvencia es de alto riesgo (anexo III, punto 5); hay que cumplir las obligaciones del despliegue y las garantías frente a decisiones automatizadas (art. 22 RGPD)."
+    },
+    {
+      "id": 4,
+      "texto": "Asegurarnos de que la IA no haga nada raro.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "No se puede ejecutar ni verificar."
+    },
+    {
+      "id": 5,
+      "texto": "Contratar el alojamiento del chatbot con un proveedor de Estados Unidos.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "44",
+          "apartado": ""
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "45",
+          "apartado": ""
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "46",
+          "apartado": ""
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Es una transferencia internacional: hace falta una decisión de adecuación o garantías adecuadas (arts. 44-46) y un contrato de encargo (art. 28.3)."
+    },
+    {
+      "id": 6,
+      "texto": "Cambiar de proveedor de café.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "No tiene relación con protección de datos ni con IA."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "transparencia_ia": 1,
+      "alfabetizacion_ia": 2,
+      "transferencias": 5
+    },
+    "no_cubiertas": [
+      "base_juridica",
+      "informacion_interesados",
+      "plazos_conservacion",
+      "minimizacion",
+      "privacidad_diseno",
+      "registro_actividades",
+      "subencargados",
+      "seguridad",
+      "brecha_autoridad",
+      "brecha_interesados",
+      "dpd",
+      "practicas_prohibidas",
+      "clasificacion_alto_riesgo",
+      "obligaciones_despliegue",
+      "eidf"
+    ],
+    "no_aplica": [],
+    "dudosas": [
+      "contrato_encargado",
+      "derechos_interesados",
+      "eipd"
+    ]
+  }
+}

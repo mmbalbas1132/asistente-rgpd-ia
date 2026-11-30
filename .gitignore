@@ -1,0 +1,58 @@
+# Entorno virtual y caché de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Empaquetado
+build/
+dist/
+*.egg-info/
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Datos generados (se reconstruyen con la ingesta)
+data/chroma_db/
+data/chunks.jsonl
+*.log
+
+# Resultados de evaluación intermedios (se versionan solo los finales que cite el README)
+eval/results/*
+!eval/results/.gitkeep
+!eval/results/resumen.json
+!eval/results/resumen.md
+!eval/results/resumen_auditoria.json
+!eval/results/resumen_auditoria.md
+
+# Audio/vídeo de reuniones (pesados y potencialmente con datos personales)
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.mkv
+*.webm
+
+# IDE y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# El corpus (HTML/XML oficiales) SÍ se versiona: ver data/README.md. Los PDF no se usan.
+data/corpus/*.pdf
+.playwright-mcp/
+.coverage
+htmlcov/
+
+# Ficheros de trabajo locales (no se versionan)
+local/

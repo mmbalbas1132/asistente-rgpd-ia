@@ -1,0 +1,96 @@
+# Lista curada de obligaciones para el modo auditoría (Fase 7).
+# Referencias verificadas contra el corpus a 29-11-2026 (RGPD consolidado, LOPDGDD vigente y Reglamento
+# de IA consolidado a 27-07-2026, tras el Reglamento (UE) 2026/1744). Ver data/README.md.
+# ambito: rgpd -> siempre aplica | ia -> solo si el acta trata sistemas de IA (si no, "no_aplica")
+
+obligaciones:
+  - id: base_juridica
+    descripcion: Base jurídica del tratamiento
+    referencias: ["art. 6 RGPD"]
+    ambito: rgpd
+  - id: informacion_interesados
+    descripcion: Información a los interesados
+    referencias: ["art. 13 RGPD", "art. 14 RGPD"]
+    ambito: rgpd
+  - id: derechos_interesados
+    descripcion: Procedimiento para atender los derechos de los interesados
+    referencias: ["arts. 12-22 RGPD"]
+    ambito: rgpd
+  - id: plazos_conservacion
+    descripcion: Plazos de conservación definidos
+    referencias: ["art. 5.1.e RGPD"]
+    ambito: rgpd
+  - id: minimizacion
+    descripcion: Minimización de datos
+    referencias: ["art. 5.1.c RGPD"]
+    ambito: rgpd
+  - id: privacidad_diseno
+    descripcion: Protección de datos desde el diseño y por defecto
+    referencias: ["art. 25 RGPD"]
+    ambito: rgpd
+  - id: registro_actividades
+    descripcion: Registro de actividades de tratamiento
+    referencias: ["art. 30 RGPD"]
+    ambito: rgpd
+  - id: contrato_encargado
+    descripcion: Contrato con los encargados del tratamiento
+    referencias: ["art. 28.3 RGPD"]
+    ambito: rgpd
+  - id: subencargados
+    descripcion: Autorización previa de los subencargados
+    referencias: ["art. 28.2 RGPD", "art. 28.4 RGPD"]
+    ambito: rgpd
+  - id: seguridad
+    descripcion: Medidas de seguridad adecuadas al riesgo
+    referencias: ["art. 32 RGPD"]
+    ambito: rgpd
+  - id: brecha_autoridad
+    descripcion: Notificación de brechas a la autoridad de control
+    referencias: ["art. 33 RGPD"]
+    ambito: rgpd
+  - id: brecha_interesados
+    descripcion: Comunicación de brechas a los interesados
+    referencias: ["art. 34 RGPD"]
+    ambito: rgpd
+  - id: eipd
+    descripcion: Evaluación de impacto relativa a la protección de datos
+    referencias: ["art. 35 RGPD"]
+    ambito: rgpd
+  - id: dpd
+    descripcion: Delegado de protección de datos
+    referencias: ["art. 37 RGPD", "art. 34 LOPDGDD"]
+    ambito: rgpd
+  - id: transferencias
+    # Siempre aplica: lo que se comprueba es si el acta identifica si existen transferencias y su base.
+    descripcion: Transferencias internacionales (identificar si existen y, en su caso, su base)
+    referencias: ["arts. 44-46 RGPD"]
+    ambito: rgpd
+
+  - id: alfabetizacion_ia
+    # Tras el Reglamento (UE) 2026/1744 el art. 4.1 obliga a adoptar medidas para apoyar la promoción
+    # de la alfabetización en IA, sin exigir que se garantice un nivel específico.
+    descripcion: Medidas para promover la alfabetización en IA del personal
+    referencias: ["art. 4 RIA"]
+    ambito: ia
+  - id: practicas_prohibidas
+    descripcion: Ausencia de prácticas de IA prohibidas
+    referencias: ["art. 5 RIA"]
+    ambito: ia
+  - id: clasificacion_alto_riesgo
+    descripcion: Clasificación del sistema como de alto riesgo
+    referencias: ["art. 6 RIA", "anexo III RIA"]
+    ambito: ia
+  - id: obligaciones_despliegue
+    descripcion: Obligaciones de los responsables del despliegue de sistemas de alto riesgo
+    referencias: ["art. 26 RIA"]
+    ambito: ia
+  - id: eidf
+    # Solo obliga a organismos de Derecho público, entidades privadas que prestan servicios públicos y
+    # a los despliegues del anexo III, punto 5, letras b) y c) (art. 27.1).
+    descripcion: Evaluación de impacto relativa a los derechos fundamentales (solo ciertos responsables del despliegue)
+    referencias: ["art. 27.1 RIA"]
+    ambito: ia
+  - id: transparencia_ia
+    descripcion: Obligaciones de transparencia
+    referencias: ["art. 50 RIA"]
+    ambito: ia

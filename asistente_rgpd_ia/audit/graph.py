@@ -1,0 +1,274 @@
+"""Grafo LangGraph de auditoría de actas (reglas de diseño 3 y 4).
+
+                     ┌─► revisar_acuerdo (1) ─┐
+    extraer_acuerdos ├─► revisar_acuerdo (N) ─┼─► generar_informe
+                     └─► comprobar_checklist ─┘
+
+- extraer_acuerdos: si el acta ya trae la lista numerada de acuerdos, se usa tal cual; si no, se
+  extraen con salida estructurada (schemas.ListaAcuerdos).
+- revisar_acuerdo: uno por acuerdo, en paralelo (Send). Recupera fragmentos con el mismo retriever
+  que el modo preguntas, el modelo propone un VeredictoPropuesto y aplicar_regla() decide en código.
+- comprobar_checklist: en paralelo con las revisiones; el modelo marca cada obligación de la lista
+  curada y normalizar_checklist() corrige lo que no respete la lista.
+- generar_informe: informe en Markdown y JSON (audit/report.py).
+
+Uso (desde la raíz del proyecto):
+    python -m asistente_rgpd_ia.audit.graph eval/actas/acta_01_proveedores.md [--salida informe.md]
+"""
+import argparse
+import json
+import logging
+import operator
+import re
+from pathlib import Path
+from typing import Annotated, TypedDict
+
+import yaml
+from dotenv import load_dotenv
+from langchain_core.prompts import PromptTemplate
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Send
+
+from asistente_rgpd_ia.audit.report import construir_informe, informe_markdown
+from asistente_rgpd_ia.chain import formatear_docs
+from asistente_rgpd_ia.citations import TIPOS_BASE_LEGAL, validar_citas
+from asistente_rgpd_ia.config import CHECKLIST_PATH, GENERATION_MODEL, QUERY_MODEL
+from asistente_rgpd_ia.prompts import CHECKLIST_TEMPLATE, EXTRACCION_TEMPLATE, VEREDICTO_TEMPLATE
+from asistente_rgpd_ia.schemas import (
+    Acuerdo,
+    ComprobacionChecklist,
+    ListaAcuerdos,
+    Veredicto,
+    VeredictoPropuesto,
+)
+
+load_dotenv()
+logger = logging.getLogger(__name__)
+
+ESTADOS_CON_CITA = ("conforme", "incompleto")
+PATRON_ACUERDO = re.compile(r"^\s*(\d+)[.)]\s+(.+?)\s*$")
+
+
+class EstadoAuditoria(TypedDict, total=False):
+    acta: str
+    acuerdos: list[Acuerdo]
+    veredictos: Annotated[list[Veredicto], operator.add]  # cada revisión en paralelo añade el suyo
+    obligaciones: list[dict]
+    informe: dict
+    informe_md: str
+
+
+# --- Funciones puras (sin LLM) ---------------------------------------------------------------------
+
+def cargar_checklist(ruta=CHECKLIST_PATH):
+    return yaml.safe_load(Path(ruta).read_text(encoding="utf-8"))["obligaciones"]
+
+
+def acuerdos_numerados(acta):
+    """Si el acta trae una lista numerada después de una línea que menciona los acuerdos, la devuelve.
+
+    Así no se reformulan acuerdos que ya están escritos. Devuelve None si no la encuentra.
+    """
+    lineas = acta.splitlines()
+    inicio = next((i for i, linea in enumerate(lineas) if "acuerdo" in linea.lower()), None)
+    if inicio is None:
+        return None
+    acuerdos = []
+    for linea in lineas[inicio + 1:]:
+        coincidencia = PATRON_ACUERDO.match(linea)
+        if coincidencia:
+            acuerdos.append(Acuerdo(id=len(acuerdos) + 1, texto=coincidencia.group(2), responsable=None, plazo=None))
+        elif acuerdos and linea.strip():  # la lista ha terminado
+            break
+    return acuerdos if len(acuerdos) >= 2 else None
+
+
+def aplicar_regla(acuerdo, propuesto, docs):
+    """Regla de diseño 3: sin cita válida no hay veredicto conforme/incompleto.
+
+    - conforme e incompleto exigen al menos una cita válida de articulado o anexo;
+    - incompleto exige decir qué falta;
+    - no_accionable y fuera_de_alcance exigen una justificación (pueden ir sin cita).
+    Si no se cumple, el acuerdo va a revisión humana (estado=None) en lugar de inventar un estado.
+    """
+    validas, descartadas = validar_citas(propuesto.citas, docs)
+    que_falta = [q.strip() for q in propuesto.que_falta if q.strip()]
+
+    motivo = ""
+    if propuesto.estado in ESTADOS_CON_CITA and not any(c.tipo in TIPOS_BASE_LEGAL for c in validas):
+        motivo = (f"El modelo propuso «{propuesto.estado}», pero ninguna cita del articulado o de los anexos "
+                  f"superó la validación.")
+    elif propuesto.estado == "incompleto" and not que_falta:
+        motivo = "El modelo propuso «incompleto» sin indicar qué falta."
+    elif not propuesto.explicacion.strip():
+        motivo = f"El modelo propuso «{propuesto.estado}» sin justificarlo."
+
+    if motivo:
+        logger.info("Acuerdo %s a revisión humana: %s", acuerdo.id, motivo)
+    return Veredicto(
+        acuerdo=acuerdo,
+        estado=None if motivo else propuesto.estado,
+        estado_propuesto=propuesto.estado,
+        explicacion=propuesto.explicacion.strip(),
+        que_falta=que_falta if propuesto.estado == "incompleto" else [],
+        citas_validas=validas,
+        citas_descartadas=descartadas,
+        revision_humana=bool(motivo),
+        motivo_revision=motivo,
+        docs=list(docs),
+    )
+
+
+def normalizar_checklist(comprobacion, checklist, acuerdos):
+    """Regla de diseño 4: una entrada por obligación de la lista curada, y coherente con ella.
+
+    - Se ignoran ids que no están en la lista y duplicados; las que falten quedan no_cubierta.
+    - cubierta exige un acuerdo que exista.
+    - no_aplica solo vale para el ámbito ia (las del RGPD siempre aplican) y solo si el acta no trata
+      IA (ver coherencia_ia).
+    """
+    ids_acuerdos = {a.id for a in acuerdos}
+    propuestas = {}
+    for entrada in comprobacion.obligaciones:
+        if entrada.obligacion_id not in {o["id"] for o in checklist}:
+            logger.warning("Obligación desconocida ignorada: %s", entrada.obligacion_id)
+        else:
+            propuestas.setdefault(entrada.obligacion_id, entrada)
+
+    resultado = []
+    for obligacion in checklist:
+        entrada = propuestas.get(obligacion["id"])
+        if entrada is None:
+            estado, acuerdo_id = "no_cubierta", None
+            justificacion = "El modelo no la evaluó; se marca como no cubierta."
+        else:
+            estado, acuerdo_id, justificacion = entrada.estado, entrada.acuerdo_id, entrada.justificacion
+        if estado == "cubierta" and acuerdo_id not in ids_acuerdos:
+            estado, justificacion = "no_cubierta", f"{justificacion} (marcada como cubierta sin un acuerdo válido)"
+        if estado == "no_aplica" and obligacion["ambito"] != "ia":
+            estado, justificacion = "no_cubierta", f"{justificacion} (las obligaciones del RGPD siempre aplican)"
+        resultado.append({**obligacion, "estado": estado,
+                          "acuerdo_id": acuerdo_id if estado == "cubierta" else None,
+                          "justificacion": justificacion})
+    return coherencia_ia(resultado)
+
+
+def coherencia_ia(obligaciones):
+    """Si el acta trata IA (alguna obligación de IA está cubierta), ninguna de IA puede ser no_aplica.
+
+    Es la definición de la lista curada: las obligaciones de ámbito ia "no aplican" solo cuando el acta
+    no trata sistemas de IA. El modelo a veces las descarta aunque el acta sí los trate.
+    """
+    if not any(o["ambito"] == "ia" and o["estado"] == "cubierta" for o in obligaciones):
+        return obligaciones
+    resultado = []
+    for o in obligaciones:
+        if o["ambito"] == "ia" and o["estado"] == "no_aplica":
+            logger.info("Obligación %s: no_aplica -> no_cubierta (el acta trata IA)", o["id"])
+            o = {**o, "estado": "no_cubierta",
+                 "justificacion": f"{o['justificacion']} (el acta trata sistemas de IA, así que sí aplica)"}
+        resultado.append(o)
+    return resultado
+
+
+def extraer_acuerdos_de_texto(acta, extractor=None):
+    """Acuerdos de un acta: la lista numerada si la trae; si no, extracción con salida estructurada."""
+    acuerdos = acuerdos_numerados(acta)
+    if acuerdos is not None:
+        return acuerdos
+    cadena = PromptTemplate.from_template(EXTRACCION_TEMPLATE) | (extractor or _llm(QUERY_MODEL, ListaAcuerdos))
+    acuerdos = cadena.invoke({"acta": acta}).acuerdos
+    return [a.model_copy(update={"id": i}) for i, a in enumerate(acuerdos, 1)]  # ids 1..N seguros
+
+
+def describir_obligaciones(checklist):
+    return "\n".join(f"{o['id']} | {o['descripcion']} | {', '.join(o['referencias'])} | {o['ambito']}"
+                     for o in checklist)
+
+
+def describir_acuerdos(acuerdos):
+    return "\n".join(f"{a.id}. {a.texto}" for a in acuerdos) or "(ninguno)"
+
+
+# --- Grafo -----------------------------------------------------------------------------------------
+
+def _llm(modelo, esquema):
+    from langchain_openai import ChatOpenAI
+
+    return ChatOpenAI(model=modelo, temperature=0).with_structured_output(esquema)
+
+
+def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, checklist=None):
+    """Compila el grafo. Los modelos y el retriever se pueden inyectar (dobles en los tests)."""
+    if retriever is None:
+        from asistente_rgpd_ia.retrieval import crear_retriever
+
+        retriever = crear_retriever()
+    revisar = PromptTemplate.from_template(VEREDICTO_TEMPLATE) | (revisor or _llm(GENERATION_MODEL, VeredictoPropuesto))
+    comprobar = (PromptTemplate.from_template(CHECKLIST_TEMPLATE)
+                 | (comprobador or _llm(GENERATION_MODEL, ComprobacionChecklist)))
+    checklist = checklist if checklist is not None else cargar_checklist()
+
+    def extraer_acuerdos(estado):
+        return {"acuerdos": extraer_acuerdos_de_texto(estado["acta"], extractor)}
+
+    def repartir(estado):
+        envios = [Send("revisar_acuerdo", {"acuerdo": a}) for a in estado["acuerdos"]]
+        return envios + [Send("comprobar_checklist", {"acuerdos": estado["acuerdos"]})]
+
+    def revisar_acuerdo(entrada):
+        acuerdo = entrada["acuerdo"]
+        consulta = f"Obligaciones del RGPD, la LOPDGDD o el Reglamento de IA relacionadas con: {acuerdo.texto}"
+        try:
+            docs = retriever.invoke(consulta)
+            propuesto = revisar.invoke({"acuerdo": acuerdo.texto, "context": formatear_docs(docs)})
+            return {"veredictos": [aplicar_regla(acuerdo, propuesto, docs)]}
+        except Exception as e:  # un acuerdo que falla no tumba la auditoría: va a revisión humana
+            logger.exception("Error al revisar el acuerdo %s", acuerdo.id)
+            return {"veredictos": [Veredicto(acuerdo=acuerdo, estado=None, estado_propuesto=None, explicacion="",
+                                             revision_humana=True, motivo_revision=f"Error al revisarlo: {e}")]}
+
+    def comprobar_checklist(entrada):
+        acuerdos = entrada["acuerdos"]
+        comprobacion = comprobar.invoke({"acuerdos": describir_acuerdos(acuerdos),
+                                         "obligaciones": describir_obligaciones(checklist)})
+        return {"obligaciones": normalizar_checklist(comprobacion, checklist, acuerdos)}
+
+    def generar_informe(estado):
+        veredictos = sorted(estado.get("veredictos", []), key=lambda v: v.acuerdo.id)
+        informe = construir_informe(estado["acuerdos"], veredictos, estado.get("obligaciones", []))
+        return {"informe": informe, "informe_md": informe_markdown(informe)}
+
+    grafo = StateGraph(EstadoAuditoria)
+    grafo.add_node("extraer_acuerdos", extraer_acuerdos)
+    grafo.add_node("revisar_acuerdo", revisar_acuerdo)
+    grafo.add_node("comprobar_checklist", comprobar_checklist)
+    grafo.add_node("generar_informe", generar_informe)
+    grafo.add_edge(START, "extraer_acuerdos")
+    grafo.add_conditional_edges("extraer_acuerdos", repartir, ["revisar_acuerdo", "comprobar_checklist"])
+    grafo.add_edge("revisar_acuerdo", "generar_informe")
+    grafo.add_edge("comprobar_checklist", "generar_informe")
+    grafo.add_edge("generar_informe", END)
+    return grafo.compile()
+
+
+def auditar(acta, grafo=None):
+    """Audita el texto de un acta y devuelve el estado final (acuerdos, veredictos, obligaciones, informe)."""
+    return (grafo or crear_grafo()).invoke({"acta": acta})
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Audita un acta contra el RGPD, la LOPDGDD y el Reglamento de IA.")
+    parser.add_argument("acta", help="Fichero de texto o Markdown con el acta")
+    parser.add_argument("--salida", help="Guarda el informe en Markdown (y el JSON junto a él)")
+    args = parser.parse_args()
+
+    resultado = auditar(Path(args.acta).read_text(encoding="utf-8"))
+    if args.salida:
+        salida = Path(args.salida)
+        salida.write_text(resultado["informe_md"], encoding="utf-8")
+        salida.with_suffix(".json").write_text(json.dumps(resultado["informe"], ensure_ascii=False, indent=2),
+                                               encoding="utf-8")
+        print(f"Informe guardado en {salida} y {salida.with_suffix('.json')}")
+    else:
+        print(resultado["informe_md"])

@@ -1,0 +1,28 @@
+# Integración continua: lint (ruff) y tests (pytest) en cada push y pull request.
+# Los tests no llaman a OpenAI ni a Tavily ni cargan el modelo de re-ranking (usan dobles),
+# así que no necesitan secretos. El corpus está versionado en data/corpus/.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Instalar dependencias (PyTorch solo CPU, según requirements.txt)
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Tests
+        run: pytest -q --cov=asistente_rgpd_ia --cov-report=term
