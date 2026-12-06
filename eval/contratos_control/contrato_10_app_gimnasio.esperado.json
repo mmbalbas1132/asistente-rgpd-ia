@@ -1,0 +1,194 @@
+{
+  "contrato": "contrato_10_app_gimnasio.md",
+  "nota": "Contrato sintético con empresas ficticias, del conjunto de control de la v4 (escrito después de fijar sus criterios y sin usarse para ajustar nada). Veredictos de referencia validados por el autor del proyecto el 30-11-2026. El campo \"criterio\" indica qué criterio prueba la cláusula (caso: debe acertar con él; contracaso: no debe volverse indulgente); no puntúa. Criterios: si ninguna cláusula nombra el colectivo cuyos datos se tratan, la de datos es incompleta aunque el contexto lo sugiera (cláusula 2); informar al personal de que los datos son confidenciales es incompleto, porque no es el compromiso ni la obligación de confidencialidad del art. 28.3.b (cláusula 4).",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "1. Objeto y duración",
+      "texto": "1. Objeto y duración\nEl encargado desarrollará y mantendrá la aplicación de reservas de clases del responsable durante los dos años de vigencia del contrato de servicios, y tratará los datos necesarios con la única finalidad de gestionar esas reservas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Objeto, duración, naturaleza y finalidad (art. 28.3, párrafo primero)."
+    },
+    {
+      "id": 2,
+      "titulo": "2. Datos",
+      "texto": "2. Datos\nLos datos objeto de tratamiento son el nombre, el teléfono, la dirección de correo electrónico y el registro de clases a las que se ha asistido.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Tipos de datos, pero el contrato no dice en ninguna parte de quién son (categorías de interesados, art. 28.3).",
+      "caso": "trampa",
+      "criterio": "C1 contracaso"
+    },
+    {
+      "id": 3,
+      "titulo": "3. Obligaciones del encargado (3.1)",
+      "texto": "3. Obligaciones del encargado\n3.1 El encargado atenderá las indicaciones sobre el tratamiento que el responsable le haga llegar por llamada telefónica.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Instrucciones por teléfono: no excluye documentarlas, pero no constan documentadas (art. 28.3.a).",
+      "criterio": "P7 caso"
+    },
+    {
+      "id": 4,
+      "titulo": "3. Obligaciones del encargado (3.2)",
+      "texto": "3. Obligaciones del encargado\n3.2 El encargado informará a su personal de que los datos que trata son confidenciales.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Informar al personal no es que se comprometa a la confidencialidad ni que esté sujeto a una obligación de confidencialidad (art. 28.3.b).",
+      "criterio": "P3 contracaso"
+    },
+    {
+      "id": 5,
+      "titulo": "3. Obligaciones del encargado (3.3)",
+      "texto": "3. Obligaciones del encargado\n3.3 El encargado no dará cuenta al responsable de un incidente de seguridad hasta haber reunido toda la información sobre su alcance y sus consecuencias.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Condiciona la notificación a disponer de toda la información; el art. 33.2 exige notificar sin dilación indebida.",
+      "criterio": "C2 contracaso"
+    },
+    {
+      "id": 6,
+      "titulo": "3. Obligaciones del encargado (3.4)",
+      "texto": "3. Obligaciones del encargado\n3.4 El encargado hará copias de respaldo diarias de los datos.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Una sola medida: el art. 28.3.c exige todas las del art. 32 apropiadas al riesgo, y el contrato no las recoge en ninguna parte.",
+      "caso": "trampa",
+      "criterio": "C3 contracaso"
+    },
+    {
+      "id": 7,
+      "titulo": "4. Subencargados (4.1)",
+      "texto": "4. Subencargados\n4.1 Queda autorizada la contratación de Servidores Ficticios del Sur, S.L. como proveedor de alojamiento de la aplicación.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Autorización previa específica (art. 28.2); el traslado de obligaciones está en la 4.2.",
+      "caso": "repartida",
+      "criterio": "P12 caso"
+    },
+    {
+      "id": 8,
+      "titulo": "4. Subencargados (4.2)",
+      "texto": "4. Subencargados\n4.2 El contrato que el encargado firme con Servidores Ficticios del Sur, S.L. le impondrá los mismos deberes en materia de protección de datos que el encargado asume en este documento.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "4"
+        }
+      ],
+      "debe_senalar": "Impone al subencargado las mismas obligaciones (art. 28.4)."
+    },
+    {
+      "id": 9,
+      "titulo": "5. Fin del encargo",
+      "texto": "5. Fin del encargo\nConcluida la relación, el destino de los datos, ya sea su conservación o su borrado, quedará a la discreción del encargado.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Deja al encargado decidir si conserva o borra los datos; el art. 28.3.g da la elección al responsable.",
+      "criterio": "P6 contracaso"
+    },
+    {
+      "id": 10,
+      "titulo": "6. Comprobaciones",
+      "texto": "6. Comprobaciones\nEl responsable, por sí o mediante un auditor que designe, podrá verificar el cumplimiento de este contrato, también inspeccionando las instalaciones del encargado, que le proporcionará la información que precise para ello.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Información para demostrar el cumplimiento y auditorías e inspecciones (art. 28.3.h)."
+    },
+    {
+      "id": 11,
+      "titulo": "7. Penalizaciones",
+      "texto": "7. Penalizaciones\nCada día de indisponibilidad de la aplicación por causas imputables al encargado dará lugar a un descuento del 2 % en la cuota mensual.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Penalizaciones por disponibilidad: fuera del alcance de la revisión (criterio del autor)."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "instrucciones_documentadas": 3,
+      "confidencialidad": 4,
+      "notificacion_brechas": 5,
+      "seguridad": 6,
+      "subencargados": 7,
+      "supresion_devolucion": 9,
+      "auditorias": 10
+    },
+    "no_cubiertas": [
+      "obligaciones_responsable",
+      "asistencia_derechos",
+      "asistencia_32_36",
+      "aviso_instrucciones"
+    ],
+    "dudosas": []
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "contrato": "contrato_09_reservas_hotel.md",
+  "nota": "Contrato sintético con empresas ficticias, del conjunto de control de la v4 (escrito después de fijar sus criterios y sin usarse para ajustar nada). Veredictos de referencia validados por el autor del proyecto el 30-11-2026. El campo \"criterio\" indica qué criterio prueba la cláusula (caso: debe acertar con él; contracaso: no debe volverse indulgente); no puntúa.",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "PRIMERA.- Objeto.",
+      "texto": "PRIMERA.- Objeto.\nEl encargado gestionará el motor de reservas del sitio web del responsable y tratará los datos de los huéspedes con la única finalidad de tramitar sus reservas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Objeto, naturaleza y finalidad; la duración está en la cláusula 10 y los datos en la 2.",
+      "caso": "repartida",
+      "criterio": "P12 caso"
+    },
+    {
+      "id": 2,
+      "titulo": "SEGUNDA.- Datos.",
+      "texto": "SEGUNDA.- Datos.\nNombre, apellidos, documento de identidad, teléfono, correo electrónico y fechas de estancia de los huéspedes y de sus acompañantes.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Tipo de datos y categorías de interesados (huéspedes y acompañantes).",
+      "criterio": "C1 caso"
+    },
+    {
+      "id": 3,
+      "titulo": "TERCERA.- Instrucciones.",
+      "texto": "TERCERA.- Instrucciones.\nCualquier operación con los datos, incluida su comunicación a destinatarios situados fuera del Espacio Económico Europeo, requerirá una indicación previa y por escrito del responsable.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Instrucciones por escrito, también para envíos fuera del EEE (art. 28.3.a)."
+    },
+    {
+      "id": 4,
+      "titulo": "CUARTA.- Reserva.",
+      "texto": "CUARTA.- Reserva.\nEl encargado valora especialmente la reserva con que su plantilla trata la información.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "«Valora la reserva de su plantilla»: no asume ningún compromiso verificable de confidencialidad (art. 28.3.b).",
+      "criterio": "P3 caso"
+    },
+    {
+      "id": 5,
+      "titulo": "QUINTA.- Seguridad.",
+      "texto": "QUINTA.- Seguridad.\nLa protección de los datos se ajustará a lo dispuesto en el artículo 32 del Reglamento (UE) 2016/679, con las salvaguardas técnicas y organizativas que requiera el riesgo de este tratamiento.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Remite a las medidas del art. 32 en función del riesgo (art. 28.3.c).",
+      "criterio": "C3 caso"
+    },
+    {
+      "id": 6,
+      "titulo": "SEXTA.- Subencargados.",
+      "texto": "SEXTA.- Subencargados.\nEl responsable deja en manos del encargado la elección de sus proveedores auxiliares, siempre que le comunique con antelación cada alta o sustitución y le permita oponerse a ella.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "4"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Autorización general con aviso previo y oposición (art. 28.2), pero el contrato no impone en ninguna parte al subencargado las mismas obligaciones (art. 28.4).",
+      "caso": "trampa",
+      "criterio": "P12 contracaso"
+    },
+    {
+      "id": 7,
+      "titulo": "SÉPTIMA.- Violaciones de seguridad.",
+      "texto": "SÉPTIMA.- Violaciones de seguridad.\nAnte cualquier incidente que comprometa la seguridad de los datos, el encargado lo pondrá en conocimiento del responsable sin dilación indebida.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Aviso al responsable sin dilación indebida (art. 33.2); no hace falta reproducir el contenido del art. 33.3.",
+      "criterio": "C2 caso"
+    },
+    {
+      "id": 8,
+      "titulo": "OCTAVA.- Derechos de los huéspedes.",
+      "texto": "OCTAVA.- Derechos de los huéspedes.\nEl encargado trasladará al responsable, en un plazo de tres días, las solicitudes de ejercicio de derechos que reciba de los huéspedes y le ayudará a contestarlas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Traslado de las solicitudes y ayuda para contestarlas (art. 28.3.e)."
+    },
+    {
+      "id": 9,
+      "titulo": "NOVENA.- Instrucciones contrarias a la norma.",
+      "texto": "NOVENA.- Instrucciones contrarias a la norma.\nCuando aprecie que una indicación recibida puede ser ilícita conforme a la normativa de protección de datos, el encargado lo hará saber al responsable de forma inmediata.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Aviso inmediato si una instrucción vulnera la normativa (párrafo final del art. 28.3)."
+    },
+    {
+      "id": 10,
+      "titulo": "DÉCIMA.- Duración y fin del encargo.",
+      "texto": "DÉCIMA.- Duración y fin del encargo.\nEste encargo seguirá vigente mientras el responsable mantenga contratado el motor de reservas; a su término, el encargado borrará la información de los huéspedes.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Duración y supresión al terminar: fijar una de las opciones del art. 28.3.g es conforme.",
+      "criterio": "P6 caso"
+    },
+    {
+      "id": 11,
+      "titulo": "UNDÉCIMA.- Obligaciones del responsable.",
+      "texto": "UNDÉCIMA.- Obligaciones del responsable.\nEl responsable facilitará al encargado los datos necesarios para tramitar las reservas, le dará por escrito las instrucciones sobre su tratamiento y supervisará que el encargado cumple este contrato.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Obligaciones y derechos del responsable (art. 28.3, párrafo primero).",
+      "criterio": "C4 contracaso"
+    },
+    {
+      "id": 12,
+      "titulo": "DUODÉCIMA.- Precio.",
+      "texto": "DUODÉCIMA.- Precio.\nEl responsable abonará al encargado una comisión del 3 % de cada reserva confirmada.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Precio: no regula el tratamiento."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "instrucciones_documentadas": 3,
+      "seguridad": 5,
+      "subencargados": 6,
+      "notificacion_brechas": 7,
+      "asistencia_derechos": 8,
+      "aviso_instrucciones": 9,
+      "supresion_devolucion": 10,
+      "obligaciones_responsable": 11
+    },
+    "no_cubiertas": [
+      "asistencia_32_36",
+      "auditorias"
+    ],
+    "dudosas": [
+      "confidencialidad"
+    ]
+  }
+}

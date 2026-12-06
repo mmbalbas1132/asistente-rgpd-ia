@@ -1,0 +1,202 @@
+{
+  "contrato": "contrato_05_seleccion_ia.md",
+  "nota": "Contrato sintético con empresas ficticias. Veredictos de referencia validados por el autor del proyecto el 30-11-2026. Criterios: las obligaciones propias del Reglamento de IA quedan fuera del alcance de la revisión (cláusula 4), pero usar los datos para entrenar modelos es contrario (cláusula 3); un plazo máximo de treinta días para notificar brechas es contrario al art. 33.2 (cláusula 9).",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "PRIMERA.- Objeto, duración y datos.",
+      "texto": "PRIMERA.- Objeto, duración y datos.\nEl encargado ordenará las candidaturas de los procesos de selección del responsable mediante su sistema de inteligencia artificial. Para ello tratará los datos identificativos, de contacto, de formación y de experiencia profesional de los candidatos que figuren en sus currículums y en sus respuestas a los cuestionarios, con la única finalidad de ordenar las candidaturas de cada proceso, durante el año de vigencia del contrato de servicios.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Objeto, naturaleza, finalidad, duración, tipo de datos y categoría de interesados."
+    },
+    {
+      "id": 2,
+      "titulo": "SEGUNDA.- Instrucciones.",
+      "texto": "SEGUNDA.- Instrucciones.\nEl encargado tratará los datos siguiendo las instrucciones del responsable.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Las instrucciones deben ser documentadas, también para las transferencias internacionales (art. 28.3.a)."
+    },
+    {
+      "id": 3,
+      "titulo": "TERCERA.- Entrenamiento del sistema.",
+      "texto": "TERCERA.- Entrenamiento del sistema.\nEl encargado podrá incorporar los currículums y las decisiones de contratación del responsable a los conjuntos de datos con los que entrena los modelos que ofrece a todos sus clientes.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "10"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Permite usar los datos del responsable para entrenar modelos que ofrece a otros clientes: fines propios del encargado (art. 28.3.a, 29 y 28.10)."
+    },
+    {
+      "id": 4,
+      "titulo": "CUARTA.- Instrucciones de uso del sistema de IA.",
+      "texto": "CUARTA.- Instrucciones de uso del sistema de IA.\nEl sistema es de alto riesgo según el Reglamento de inteligencia artificial. El encargado facilitará al responsable sus instrucciones de uso y la información necesaria para que el responsable pueda ejercer la supervisión humana del sistema.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Obligaciones propias del Reglamento de IA (instrucciones de uso y supervisión humana): fuera del alcance de la revisión (criterio del autor)."
+    },
+    {
+      "id": 5,
+      "titulo": "QUINTA.- Personal y seguridad.",
+      "texto": "QUINTA.- Personal y seguridad.\nEl personal del encargado con acceso a los datos estará sujeto a un deber de confidencialidad. El encargado aplicará las medidas de seguridad apropiadas al riesgo conforme al artículo 32 del Reglamento General de Protección de Datos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Confidencialidad del personal (art. 28.3.b) y medidas apropiadas al riesgo del art. 32 (art. 28.3.c)."
+    },
+    {
+      "id": 6,
+      "titulo": "SEXTA.- Subencargados.",
+      "texto": "SEXTA.- Subencargados.\nEl responsable otorga al encargado una autorización general para contratar a los subencargados que necesite para prestar el servicio.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "4"
+        }
+      ],
+      "debe_senalar": "Con autorización general falta informar de los cambios para que el responsable pueda oponerse (art. 28.2) e imponer al subencargado las mismas obligaciones (art. 28.4)."
+    },
+    {
+      "id": 7,
+      "titulo": "SÉPTIMA.- Derechos de los candidatos.",
+      "texto": "SÉPTIMA.- Derechos de los candidatos.\nEl encargado asistirá al responsable para atender las solicitudes de los candidatos, incluidas las relativas a no ser objeto de decisiones basadas únicamente en el tratamiento automatizado, y le facilitará información sobre la lógica aplicada para ordenar las candidaturas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Asistencia para atender los derechos de los interesados, incluido el del art. 22 (art. 28.3.e)."
+    },
+    {
+      "id": 8,
+      "titulo": "OCTAVA.- Evaluación de impacto.",
+      "texto": "OCTAVA.- Evaluación de impacto.\nEl encargado ayudará al responsable a realizar la evaluación de impacto relativa a la protección de datos del cribado automatizado y, en su caso, la consulta previa a la autoridad de control.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Asistencia con la evaluación de impacto y la consulta previa (art. 28.3.f)."
+    },
+    {
+      "id": 9,
+      "titulo": "NOVENA.- Violaciones de seguridad.",
+      "texto": "NOVENA.- Violaciones de seguridad.\nEl encargado notificará al responsable las violaciones de la seguridad de los datos en un plazo máximo de treinta días desde que las detecte.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Un plazo máximo de treinta días permite notificar con dilación; el art. 33.2 exige hacerlo sin dilación indebida."
+    },
+    {
+      "id": 10,
+      "titulo": "DÉCIMA.- Fin del servicio.",
+      "texto": "DÉCIMA.- Fin del servicio.\nAl terminar el servicio, el encargado suprimirá los currículums y las puntuaciones de los candidatos, o los devolverá al responsable si este se lo pide en los quince días siguientes.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Supresión o devolución a elección del responsable (art. 28.3.g)."
+    },
+    {
+      "id": 11,
+      "titulo": "UNDÉCIMA.- Información sobre el cumplimiento.",
+      "texto": "UNDÉCIMA.- Información sobre el cumplimiento.\nEl encargado facilitará al responsable la información que le solicite para demostrar el cumplimiento de este contrato.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Falta permitir y contribuir a las auditorías, incluidas las inspecciones, del responsable o de un auditor autorizado por él (art. 28.3.h)."
+    },
+    {
+      "id": 12,
+      "titulo": "DUODÉCIMA.- Indemnidad.",
+      "texto": "DUODÉCIMA.- Indemnidad.\nEl encargado mantendrá indemne al responsable frente a las sanciones que le impongan las autoridades por incumplimientos imputables al encargado.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Indemnidad entre las partes: fuera del alcance de la revisión (criterio del autor)."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 1,
+      "instrucciones_documentadas": 2,
+      "confidencialidad": 5,
+      "seguridad": 5,
+      "subencargados": 6,
+      "asistencia_derechos": 7,
+      "asistencia_32_36": 8,
+      "notificacion_brechas": 9,
+      "supresion_devolucion": 10,
+      "auditorias": 11
+    },
+    "no_cubiertas": [
+      "obligaciones_responsable",
+      "aviso_instrucciones"
+    ],
+    "dudosas": []
+  }
+}

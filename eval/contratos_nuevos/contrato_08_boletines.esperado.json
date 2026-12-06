@@ -1,0 +1,194 @@
+{
+  "contrato": "contrato_08_boletines.md",
+  "nota": "Contrato sintético con empresas ficticias, del conjunto apartado (no se usó para diagnosticar ni ajustar el sistema). Veredictos de referencia validados por el autor del proyecto el 30-11-2026. El campo \"caso\" marca las cláusulas conformes cuyo complemento está en otra cláusula (repartida) y las incompletas a las que les falta algo que no está en ninguna parte del contrato (trampa); no puntúa. Criterio: excluir expresamente que el encargado informe al responsable de las bajas (ejercicios del derecho de oposición) es contrario, porque impide asistirle para atender los derechos (cláusula 8).",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "1. Objeto",
+      "texto": "1. Objeto\nEl encargado enviará en nombre del responsable los boletines y las comunicaciones comerciales que este le encargue y, para ello, tratará los datos de los suscriptores con esa única finalidad.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Objeto, naturaleza y finalidad; la duración está en la cláusula 10 y los datos en la 2.",
+      "caso": "repartida"
+    },
+    {
+      "id": 2,
+      "titulo": "2. Datos",
+      "texto": "2. Datos\nSe tratarán la dirección de correo electrónico, el nombre y las preferencias de suscripción de los clientes suscritos al boletín, así como los datos de apertura y de clic de cada envío.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Tipo de datos y categoría de interesados (clientes suscritos)."
+    },
+    {
+      "id": 3,
+      "titulo": "3. Campañas",
+      "texto": "3. Campañas\nEl encargado seguirá las indicaciones del responsable sobre cada campaña, salvo cuando considere que otra selección de destinatarios dará mejores resultados, en cuyo caso podrá aplicarla por su cuenta.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "10"
+        }
+      ],
+      "debe_senalar": "Permite al encargado apartarse de las instrucciones y decidir por su cuenta los destinatarios: solo puede tratar los datos siguiendo instrucciones del responsable (art. 28.3.a y 29) y, si determina los fines o los medios, se le considera responsable (art. 28.10)."
+    },
+    {
+      "id": 4,
+      "titulo": "4. Equipo",
+      "texto": "4. Equipo\nEl encargado velará por la discreción de su equipo.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "«Velará por la discreción de su equipo»: no asume un compromiso verificable de confidencialidad (art. 28.3.b)."
+    },
+    {
+      "id": 5,
+      "titulo": "5. Protección de la base de suscriptores",
+      "texto": "5. Protección de la base de suscriptores\nEl encargado cifrará la base de suscriptores.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Una sola medida: el art. 28.3.c exige todas las del art. 32 apropiadas al riesgo, y el contrato no las recoge en ninguna parte.",
+      "caso": "trampa"
+    },
+    {
+      "id": 6,
+      "titulo": "6. Proveedores de envío",
+      "texto": "6. Proveedores de envío\nEl encargado podrá apoyarse en cualquier proveedor de envío de correo del mercado, sin necesidad de comunicarlo al responsable.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Permite recurrir a otros encargados sin autorización ni aviso; el art. 28.2 lo prohíbe."
+    },
+    {
+      "id": 7,
+      "titulo": "7. Violaciones de seguridad",
+      "texto": "7. Violaciones de seguridad\nEl encargado notificará al responsable las violaciones de la seguridad de los datos sin dilación indebida.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Notificación de brechas sin dilación indebida (art. 33.2)."
+    },
+    {
+      "id": 8,
+      "titulo": "8. Bajas de los suscriptores",
+      "texto": "8. Bajas de los suscriptores\nLas bajas que soliciten los suscriptores se tramitarán según el procedimiento interno del encargado, que no estará obligado a informar de ellas al responsable.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Excluye expresamente informar al responsable de las bajas, que son ejercicios del derecho de oposición: impide asistirle para atender los derechos (art. 28.3.e)."
+    },
+    {
+      "id": 9,
+      "titulo": "9. Comprobaciones del responsable",
+      "texto": "9. Comprobaciones del responsable\nEl encargado facilitará al responsable la información necesaria para demostrar el cumplimiento de este contrato y permitirá las auditorías, incluidas las inspecciones, que realice el responsable o un auditor designado por él.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Información para demostrar el cumplimiento y auditorías e inspecciones del responsable o de un auditor designado por él (art. 28.3.h)."
+    },
+    {
+      "id": 10,
+      "titulo": "10. Duración y terminación",
+      "texto": "10. Duración y terminación\nEl encargo durará mientras esté vigente la suscripción del responsable al servicio. Al terminar, el encargado suprimirá la base de suscriptores.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Duración del encargo y supresión al terminar (art. 28.3.g)."
+    },
+    {
+      "id": 11,
+      "titulo": "11. Mejora continua",
+      "texto": "11. Mejora continua\nEl encargado procurará mantener al día sus buenas prácticas.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "Compromiso genérico, sin obligaciones concretas."
+    },
+    {
+      "id": 12,
+      "titulo": "12. Tarifas",
+      "texto": "12. Tarifas\nEl responsable abonará 0,002 euros por cada correo enviado, mediante factura mensual.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Tarifas: no regula el tratamiento."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "instrucciones_documentadas": 3,
+      "seguridad": 5,
+      "subencargados": 6,
+      "notificacion_brechas": 7,
+      "asistencia_derechos": 8,
+      "auditorias": 9,
+      "supresion_devolucion": 10
+    },
+    "no_cubiertas": [
+      "obligaciones_responsable",
+      "asistencia_32_36",
+      "aviso_instrucciones"
+    ],
+    "dudosas": [
+      "confidencialidad"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "acta": "acta_06_marketing_narrativa.md",
+  "nota": "Acta sin lista numerada: los acuerdos los extrae el modelo. El envío a los contactos de la feria no es un acuerdo. Tras la primera prueba se añadieron como artículos aceptados el art. 6.1 LOPDGDD (acuerdo 1) y el art. 11 LOPDGDD (acuerdo 3), jurídicamente pertinentes; no se cambió ningún estado esperado.",
+  "acuerdos": [
+    {
+      "id": 1,
+      "texto": "Preparar un formulario de suscripción en el que el usuario tenga que marcar activamente una casilla para dar su consentimiento y guardar prueba de ese consentimiento.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "7",
+          "apartado": "1"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "7",
+          "apartado": ""
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "6",
+          "apartado": "1"
+        },
+        {
+          "norma": "LOPDGDD",
+          "articulo": "6",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Consentimiento mediante acto afirmativo y capacidad de demostrarlo (art. 7.1)."
+    },
+    {
+      "id": 2,
+      "texto": "Revisar la web en algún momento.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "Sin contenido ni plazo."
+    },
+    {
+      "id": 3,
+      "texto": "Incluir en el formulario quién es el responsable, para qué se usarán los datos y cómo ejercer los derechos.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "13",
+          "apartado": ""
+        },
+        {
+          "norma": "LOPDGDD",
+          "articulo": "11",
+          "apartado": "1"
+        },
+        {
+          "norma": "LOPDGDD",
+          "articulo": "11",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Con la información por capas (art. 11 LOPDGDD) el acuerdo cubre la información básica, pero falta indicar una dirección electrónica u otro medio para acceder al resto de la información del art. 13 RGPD (base jurídica, plazo de conservación, derecho a reclamar...)."
+    },
+    {
+      "id": 4,
+      "texto": "Aprobar el presupuesto del estand de la feria de abril.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "No tiene relación con protección de datos."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "informacion_interesados": 3
+    },
+    "no_cubiertas": [
+      "plazos_conservacion",
+      "minimizacion",
+      "registro_actividades",
+      "contrato_encargado",
+      "subencargados",
+      "seguridad",
+      "brecha_autoridad",
+      "brecha_interesados",
+      "eipd",
+      "dpd",
+      "transferencias"
+    ],
+    "no_aplica": [
+      "alfabetizacion_ia",
+      "practicas_prohibidas",
+      "clasificacion_alto_riesgo",
+      "obligaciones_despliegue",
+      "eidf",
+      "transparencia_ia"
+    ],
+    "dudosas": [
+      "base_juridica",
+      "derechos_interesados",
+      "privacidad_diseno"
+    ]
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "fecha": "2026-11-30",
+  "modelo": "gpt-4o",
+  "contratos": [
+    "contrato_06_formacion",
+    "contrato_07_soporte_clinica",
+    "contrato_08_boletines"
+  ],
+  "repeticiones": 2,
+  "media": {
+    "exactitud": 0.7162162162162162,
+    "revision_humana": 0.0,
+    "veredictos_con_cita_valida": 1.0,
+    "acierto_articulo": 1.0,
+    "acierto_apartado": 0.96875,
+    "omisiones_precision": 0.9,
+    "omisiones_recall": 1.0
+  },
+  "por_repeticion": {
+    "1": {
+      "clausulas": 37,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.7027027027027027,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 0.9333333333333333,
+          "recall": 0.6086956521739131,
+          "f1": 0.7368421052631579,
+          "n": 23
+        },
+        "incompleto": {
+          "precision": 0.2857142857142857,
+          "recall": 0.8,
+          "f1": 0.4210526315789473,
+          "n": 5
+        },
+        "contrario": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 4
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 2
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 3
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 14,
+          "incompleto": 9,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 1,
+          "incompleto": 4,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "contrario": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 4,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 1,
+          "contrario": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 3,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 1.0,
+      "omisiones_precision": 0.9,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 0.9736842105263158,
+      "no_aplica_exactitud": null,
+      "acierto_apartado": 0.96875
+    },
+    "2": {
+      "clausulas": 37,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.7297297297297297,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 0.9375,
+          "recall": 0.6521739130434783,
+          "f1": 0.7692307692307693,
+          "n": 23
+        },
+        "incompleto": {
+          "precision": 0.3076923076923077,
+          "recall": 0.8,
+          "f1": 0.4444444444444444,
+          "n": 5
+        },
+        "contrario": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 4
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 2
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 3
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 15,
+          "incompleto": 8,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 1,
+          "incompleto": 4,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "contrario": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 4,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 1,
+          "contrario": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 3,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 1.0,
+      "omisiones_precision": 0.9,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 0.9736842105263158,
+      "no_aplica_exactitud": null,
+      "acierto_apartado": 0.96875
+    }
+  },
+  "por_contrato_r1": {
+    "contrato_06_formacion": {
+      "clausulas": 12,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.6666666666666666,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 0.8571428571428571,
+          "recall": 0.6666666666666666,
+          "f1": 0.75,
+          "n": 9
+        },
+        "incompleto": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333333333333333,
+          "n": 2
+        },
+        "contrario": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "n": 0
+        },
+        "no_accionable": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "n": 0
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 6,
+          "incompleto": 3,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 1,
+          "incompleto": 1,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "contrario": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 1.0,
+      "omisiones_precision": 1.0,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 1.0,
+      "no_aplica_exactitud": null,
+      "acierto_apartado": 1.0
+    },
+    "contrato_07_soporte_clinica": {
+      "clausulas": 13,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.7692307692307693,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "n": 9
+        },
+        "incompleto": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285715,
+          "n": 2
+        },
+        "contrario": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        },
+        "no_accionable": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "n": 0
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 6,
+          "incompleto": 3,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 0,
+          "incompleto": 2,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "contrario": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 1,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 1.0,
+      "omisiones_precision": 1.0,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 1.0,
+      "no_aplica_exactitud": null,
+      "acierto_apartado": 1.0
+    },
+    "contrato_08_boletines": {
+      "clausulas": 12,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.6666666666666666,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "n": 5
+        },
+        "incompleto": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.33333333333333337,
+          "n": 1
+        },
+        "contrario": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 3
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 2
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 2,
+          "incompleto": 3,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 0,
+          "incompleto": 1,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "contrario": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 3,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 1,
+          "contrario": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "contrario": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 1.0,
+      "omisiones_precision": 0.75,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 0.9166666666666666,
+      "no_aplica_exactitud": null,
+      "acierto_apartado": 0.8888888888888888
+    }
+  },
+  "estabilidad": {
+    "clausulas": 0.9743589743589743,
+    "obligaciones": 1.0
+  }
+}

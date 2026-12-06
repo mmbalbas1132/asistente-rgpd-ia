@@ -1,0 +1,164 @@
+{
+  "contrato": "contrato_02_crm.md",
+  "nota": "Contrato sintético con empresas ficticias. Veredictos de referencia validados por el autor del proyecto el 30-11-2026. Criterios: una cláusula que no asume ninguna obligación verificable es no_accionable y la obligación que menciona queda como dudosa (cláusula 3, confidencialidad); condicionar la notificación de brechas a terminar una investigación interna es contrario (cláusula 7); dejar las medidas de seguridad a lo que el encargado considere oportuno es incompleto, porque el art. 32 obliga al propio encargado y falta el criterio del riesgo (cláusula 4). Revisión del 30-11-2026: las cláusulas 5, 6, 8 y 9 se reescribieron con el mismo defecto y otra redacción, porque eran casi paráfrasis de los ejemplos del prompt del veredicto (parecido del 65-79 %); los veredictos no cambian.",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "Cláusula 1. Objeto.",
+      "texto": "Cláusula 1. Objeto.\nEl Proveedor prestará al Cliente el servicio de CRM en modalidad de suscripción y, para ello, tratará los datos personales que el Cliente cargue en la plataforma con la finalidad de gestionar sus relaciones comerciales.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Falta la duración del tratamiento (art. 28.3, párrafo primero)."
+    },
+    {
+      "id": 2,
+      "titulo": "Cláusula 2. Instrucciones del Cliente.",
+      "texto": "Cláusula 2. Instrucciones del Cliente.\nEl Proveedor tratará los datos conforme a las instrucciones del Cliente. No obstante, el Proveedor podrá transferir los datos a cualquier país en el que él o sus filiales tengan presencia, sin necesidad de instrucción del Cliente.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Permite transferir los datos a cualquier país sin instrucción del responsable; el art. 28.3.a exige instrucciones documentadas también para las transferencias."
+    },
+    {
+      "id": 3,
+      "titulo": "Cláusula 3. Personal.",
+      "texto": "Cláusula 3. Personal.\nEl personal del Proveedor conoce la importancia de la confidencialidad de la información de los clientes.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "No asume ninguna obligación verificable: no hay compromiso de confidencialidad del personal autorizado (art. 28.3.b)."
+    },
+    {
+      "id": 4,
+      "titulo": "Cláusula 4. Seguridad.",
+      "texto": "Cláusula 4. Seguridad.\nEl Proveedor aplicará las medidas de seguridad que considere oportunas según los estándares habituales del sector.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Las medidas deben ser las apropiadas al riesgo según el art. 32 (art. 28.3.c), no las que el encargado considere oportunas según el sector."
+    },
+    {
+      "id": 5,
+      "titulo": "Cláusula 5. Subcontratación.",
+      "texto": "Cláusula 5. Subcontratación.\nEl Proveedor queda facultado para encomendar a terceros proveedores, a su discreción, la ejecución de cualquier parte del servicio.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Permite encargar partes del servicio a terceros a discreción del encargado, sin autorización previa del responsable; el art. 28.2 lo prohíbe."
+    },
+    {
+      "id": 6,
+      "titulo": "Cláusula 6. Uso de los datos por el Proveedor.",
+      "texto": "Cláusula 6. Uso de los datos por el Proveedor.\nLa información que el Cliente cargue en la plataforma podrá servir al Proveedor para elaborar estudios de mercado y perfeccionar las funcionalidades de su catálogo.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "10"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "29",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Permite usar los datos para fines propios del encargado (estudios de mercado, mejora de su catálogo); solo puede tratarlos siguiendo instrucciones del responsable (art. 28.3.a y 29) y, si determina los fines, se le considera responsable (art. 28.10)."
+    },
+    {
+      "id": 7,
+      "titulo": "Cláusula 7. Incidentes de seguridad.",
+      "texto": "Cláusula 7. Incidentes de seguridad.\nEl Proveedor comunicará al Cliente las violaciones de la seguridad de los datos en un plazo razonable desde que concluya su investigación interna del incidente.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Condiciona la notificación a que termine su investigación interna; el art. 33.2 exige notificar sin dilación indebida."
+    },
+    {
+      "id": 8,
+      "titulo": "Cláusula 8. Terminación.",
+      "texto": "Cláusula 8. Terminación.\nFinalizada la suscripción, corresponderá al Proveedor decidir, conforme a sus propios procedimientos, si mantiene o destruye la información del Cliente.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Deja al encargado decidir si conserva o destruye los datos; el art. 28.3.g da la elección al responsable."
+    },
+    {
+      "id": 9,
+      "titulo": "Cláusula 9. Cumplimiento normativo.",
+      "texto": "Cláusula 9. Cumplimiento normativo.\nAmbas partes se comprometen a observar, en lo que a cada una concierna, las disposiciones legales vigentes sobre privacidad.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "Remisión genérica a la normativa, sin obligaciones concretas."
+    },
+    {
+      "id": 10,
+      "titulo": "Cláusula 10. Limitación de responsabilidad.",
+      "texto": "Cláusula 10. Limitación de responsabilidad.\nLa responsabilidad total del Proveedor derivada de este anexo, por cualquier concepto, no excederá del importe abonado por el Cliente en los doce meses anteriores al hecho que la origine.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Limitación de responsabilidad entre las partes: fuera del alcance de la revisión (criterio del autor)."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "instrucciones_documentadas": 2,
+      "seguridad": 4,
+      "subencargados": 5,
+      "notificacion_brechas": 7,
+      "supresion_devolucion": 8
+    },
+    "no_cubiertas": [
+      "datos_interesados",
+      "obligaciones_responsable",
+      "asistencia_derechos",
+      "asistencia_32_36",
+      "auditorias",
+      "aviso_instrucciones"
+    ],
+    "dudosas": [
+      "confidencialidad"
+    ]
+  }
+}

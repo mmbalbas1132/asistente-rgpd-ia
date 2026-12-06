@@ -1,0 +1,114 @@
+{
+  "acta": "acta_03_brecha.md",
+  "nota": "Veredictos esperados redactados a partir del texto del corpus; revisables.",
+  "acuerdos": [
+    {
+      "id": 1,
+      "texto": "Notificar la brecha a la Agencia Española de Protección de Datos sin dilación indebida y, como máximo, en 72 horas desde que tuvimos constancia de ella, explicando los motivos si se supera ese plazo.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Recoge el destinatario, el plazo, el momento inicial y los motivos de la dilación."
+    },
+    {
+      "id": 2,
+      "texto": "Documentar la brecha en el registro interno con los hechos, sus efectos y las medidas correctivas adoptadas.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "5"
+        }
+      ],
+      "debe_senalar": "Es la documentación que exige el art. 33.5."
+    },
+    {
+      "id": 3,
+      "texto": "Avisar a quien haga falta.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "No identifica destinatarios ni plazo."
+    },
+    {
+      "id": 4,
+      "texto": "Comunicar la brecha a los clientes afectados.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "34",
+          "apartado": "1"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "34",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Solo es obligatoria si hay alto riesgo; debe hacerse sin dilación indebida, en lenguaje claro y con el contenido mínimo (art. 34.2); valorar las excepciones del 34.3."
+    },
+    {
+      "id": 5,
+      "texto": "Reforzar la seguridad.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "No concreta ninguna medida."
+    },
+    {
+      "id": 6,
+      "texto": "Cifrar los portátiles y las copias de seguridad que contengan datos personales.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "El cifrado es una medida prevista expresamente (art. 32.1.a)."
+    },
+    {
+      "id": 7,
+      "texto": "Renovar el contrato de limpieza de la oficina.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "No tiene relación con protección de datos."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "brecha_autoridad": 1,
+      "brecha_interesados": 4,
+      "seguridad": 6
+    },
+    "no_cubiertas": [
+      "base_juridica",
+      "informacion_interesados",
+      "derechos_interesados",
+      "plazos_conservacion",
+      "minimizacion",
+      "privacidad_diseno",
+      "registro_actividades",
+      "contrato_encargado",
+      "subencargados",
+      "eipd",
+      "dpd",
+      "transferencias"
+    ],
+    "no_aplica": [
+      "alfabetizacion_ia",
+      "practicas_prohibidas",
+      "clasificacion_alto_riesgo",
+      "obligaciones_despliegue",
+      "eidf",
+      "transparencia_ia"
+    ],
+    "dudosas": []
+  }
+}

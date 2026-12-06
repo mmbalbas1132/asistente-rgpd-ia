@@ -1,0 +1,614 @@
+{
+  "fecha": "2026-11-29",
+  "modelo": "gpt-4o",
+  "actas": [
+    "acta_01_proveedores",
+    "acta_02_rrhh_ia",
+    "acta_03_brecha",
+    "acta_04_dpo_eipd",
+    "acta_05_chatbot",
+    "acta_06_marketing_narrativa"
+  ],
+  "repeticiones": 2,
+  "media": {
+    "exactitud": 0.8055555555555556,
+    "revision_humana": 0.08333333333333333,
+    "veredictos_con_cita_valida": 1.0,
+    "acierto_articulo": 0.7291666666666667,
+    "omisiones_precision": 0.9705882352941176,
+    "omisiones_recall": 0.9565217391304348,
+    "no_aplica_exactitud": 1.0
+  },
+  "por_repeticion": {
+    "1": {
+      "acuerdos": 36,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 1,
+      "exactitud": 0.8333333333333334,
+      "revision_humana": 0.08333333333333333,
+      "por_estado": {
+        "conforme": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8181818181818182,
+          "n": 12
+        },
+        "incompleto": {
+          "precision": 0.8181818181818182,
+          "recall": 0.75,
+          "f1": 0.7826086956521738,
+          "n": 12
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 7
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 5
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 9,
+          "incompleto": 2,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 1,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 1,
+          "incompleto": 9,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 2,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 7,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 5,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 0.7083333333333334,
+      "omisiones_precision": 0.9705882352941176,
+      "omisiones_recall": 0.9565217391304348,
+      "obligaciones_exactitud": 0.9557522123893806,
+      "no_aplica_exactitud": 1.0
+    },
+    "2": {
+      "acuerdos": 36,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 1,
+      "exactitud": 0.7777777777777778,
+      "revision_humana": 0.08333333333333333,
+      "por_estado": {
+        "conforme": {
+          "precision": 0.8888888888888888,
+          "recall": 0.6666666666666666,
+          "f1": 0.761904761904762,
+          "n": 12
+        },
+        "incompleto": {
+          "precision": 0.6923076923076923,
+          "recall": 0.75,
+          "f1": 0.7199999999999999,
+          "n": 12
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923,
+          "n": 7
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 5
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 8,
+          "incompleto": 3,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 1,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 1,
+          "incompleto": 9,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 2,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 1,
+          "no_accionable": 6,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 5,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 0.75,
+      "omisiones_precision": 0.9705882352941176,
+      "omisiones_recall": 0.9565217391304348,
+      "obligaciones_exactitud": 0.9557522123893806,
+      "no_aplica_exactitud": 1.0
+    }
+  },
+  "por_acta_r1": {
+    "acta_01_proveedores": {
+      "acuerdos": 7,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 1.0,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        },
+        "incompleto": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 5
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        },
+        "fuera_de_alcance": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "n": 0
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 1,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 0,
+          "incompleto": 5,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 0.6666666666666666,
+      "omisiones_precision": 1.0,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 1.0,
+      "no_aplica_exactitud": 1.0
+    },
+    "acta_02_rrhh_ia": {
+      "acuerdos": 6,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.8333333333333334,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 2
+        },
+        "incompleto": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "n": 2
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 1,
+          "incompleto": 1,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 0,
+          "incompleto": 2,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 1.0,
+      "omisiones_precision": 0.875,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 0.8823529411764706,
+      "no_aplica_exactitud": null
+    },
+    "acta_03_brecha": {
+      "acuerdos": 7,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.8571428571428571,
+      "revision_humana": 0.14285714285714285,
+      "por_estado": {
+        "conforme": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 3
+        },
+        "incompleto": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 1
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 3,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 1,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 2,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 0.75,
+      "omisiones_precision": 1.0,
+      "omisiones_recall": 0.9166666666666666,
+      "obligaciones_exactitud": 0.9523809523809523,
+      "no_aplica_exactitud": 1.0
+    },
+    "acta_04_dpo_eipd": {
+      "acuerdos": 6,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.6666666666666666,
+      "revision_humana": 0.16666666666666666,
+      "por_estado": {
+        "conforme": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "n": 3
+        },
+        "incompleto": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "n": 1
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 1,
+          "incompleto": 1,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 1,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 0,
+          "incompleto": 1,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 0.5,
+      "omisiones_precision": 1.0,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 1.0,
+      "no_aplica_exactitud": 1.0
+    },
+    "acta_05_chatbot": {
+      "acuerdos": 6,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 0,
+      "exactitud": 0.8333333333333334,
+      "revision_humana": 0.16666666666666666,
+      "por_estado": {
+        "conforme": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2
+        },
+        "incompleto": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 2
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 2,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 0,
+          "incompleto": 1,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 1,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 0.5,
+      "omisiones_precision": 1.0,
+      "omisiones_recall": 0.8666666666666667,
+      "obligaciones_exactitud": 0.8888888888888888,
+      "no_aplica_exactitud": null
+    },
+    "acta_06_marketing_narrativa": {
+      "acuerdos": 4,
+      "no_extraidos": 0,
+      "extraidos_de_mas": 1,
+      "exactitud": 0.75,
+      "revision_humana": 0.0,
+      "por_estado": {
+        "conforme": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "n": 1
+        },
+        "incompleto": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 1
+        },
+        "no_accionable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        },
+        "fuera_de_alcance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 1
+        }
+      },
+      "matriz": {
+        "conforme": {
+          "conforme": 1,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "incompleto": {
+          "conforme": 1,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "no_accionable": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 1,
+          "fuera_de_alcance": 0,
+          "revision_humana": 0,
+          "no_extraido": 0
+        },
+        "fuera_de_alcance": {
+          "conforme": 0,
+          "incompleto": 0,
+          "no_accionable": 0,
+          "fuera_de_alcance": 1,
+          "revision_humana": 0,
+          "no_extraido": 0
+        }
+      },
+      "veredictos_con_cita_valida": 1.0,
+      "acierto_articulo": 1.0,
+      "omisiones_precision": 1.0,
+      "omisiones_recall": 1.0,
+      "obligaciones_exactitud": 1.0,
+      "no_aplica_exactitud": 1.0
+    }
+  },
+  "estabilidad": {
+    "acuerdos": 0.9484126984126984,
+    "obligaciones": 1.0
+  }
+}

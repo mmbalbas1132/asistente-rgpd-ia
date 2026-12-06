@@ -1,0 +1,212 @@
+{
+  "contrato": "contrato_04_call_center.md",
+  "nota": "Contrato sintético con empresas ficticias. Veredictos de referencia validados por el autor del proyecto el 30-11-2026. Criterios: instrucciones transmitidas verbalmente son incompleto, no contrario, porque la cláusula no excluye documentarlas (cláusula 3); en un contrato, una sola medida de seguridad es incompleto porque el art. 28.3.c exige todas las del art. 32, a diferencia de un acuerdo de acta (cláusula 5); la ayuda para valorar la comunicación de una brecha deja asistencia_32_36 como dudosa, porque la lista curada la ciñe a la seguridad, la EIPD y la consulta previa.",
+  "clausulas": [
+    {
+      "id": 1,
+      "titulo": "1. Objeto y duración",
+      "texto": "1. Objeto y duración\nEl encargado atenderá por teléfono a los clientes del responsable: recibirá sus llamadas, registrará los partes de siniestro y grabará las conversaciones, con la única finalidad de prestar el servicio de atención al cliente del responsable, durante los dos años de vigencia del contrato de servicios.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Objeto, naturaleza, finalidad y duración del tratamiento."
+    },
+    {
+      "id": 2,
+      "titulo": "2. Datos e interesados",
+      "texto": "2. Datos e interesados\nEl encargado tratará los datos de los clientes del responsable que sean necesarios para atenderlos.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Falta concretar el tipo de datos personales que se tratan (art. 28.3, párrafo primero)."
+    },
+    {
+      "id": 3,
+      "titulo": "3. Instrucciones",
+      "texto": "3. Instrucciones\nEl encargado seguirá las instrucciones que el supervisor del responsable le transmita verbalmente al inicio de cada turno.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Las instrucciones deben constar documentadas (art. 28.3.a); también para las transferencias."
+    },
+    {
+      "id": 4,
+      "titulo": "4. Confidencialidad",
+      "texto": "4. Confidencialidad\nCada agente firmará un compromiso de confidencialidad antes de acceder a los datos de los clientes.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Compromiso de confidencialidad del personal autorizado (art. 28.3.b)."
+    },
+    {
+      "id": 5,
+      "titulo": "5. Seguridad",
+      "texto": "5. Seguridad\nEl encargado cifrará las grabaciones de las llamadas.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "El art. 28.3.c exige todas las medidas del art. 32 apropiadas al riesgo, no solo cifrar las grabaciones."
+    },
+    {
+      "id": 6,
+      "titulo": "6. Subencargados (6.1)",
+      "texto": "6. Subencargados\n6.1 El responsable autoriza al encargado a contratar a Telefonía Ficticia en la Nube, S.L. para la centralita virtual y el almacenamiento de las grabaciones.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Autorización previa específica del subencargado (art. 28.2)."
+    },
+    {
+      "id": 7,
+      "titulo": "6. Subencargados (6.2)",
+      "texto": "6. Subencargados\n6.2 El encargado podrá sustituir a este subencargado por otro proveedor equivalente, y lo comunicará al responsable en el plazo de un mes desde la sustitución.",
+      "estado": "contrario",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Permite sustituir al subencargado y comunicarlo después; con autorización general el encargado debe informar antes de los cambios para que el responsable pueda oponerse (art. 28.2)."
+    },
+    {
+      "id": 8,
+      "titulo": "6. Subencargados (6.3)",
+      "texto": "6. Subencargados\n6.3 El encargado formalizará un contrato con el subencargado para la prestación del servicio y responderá ante el responsable de su cumplimiento.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "4"
+        }
+      ],
+      "debe_senalar": "Responde del subencargado, pero falta imponerle por contrato las mismas obligaciones de protección de datos (art. 28.4)."
+    },
+    {
+      "id": 9,
+      "titulo": "7. Derechos de los interesados",
+      "texto": "7. Derechos de los interesados\nSi un cliente ejerce sus derechos de protección de datos durante una llamada, el agente le indicará que debe dirigirse por escrito al responsable.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Remitir al cliente al responsable no es asistir al responsable para atender los derechos (art. 28.3.e): falta trasladarle la solicitud y ayudarle a responder."
+    },
+    {
+      "id": 10,
+      "titulo": "8. Violaciones de seguridad",
+      "texto": "8. Violaciones de seguridad\nEl encargado notificará al responsable las violaciones de la seguridad de los datos sin dilación indebida y le ayudará a valorar si debe comunicarlas a la autoridad de control y a los clientes afectados.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "2"
+        },
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Notificación sin dilación indebida (art. 33.2) y asistencia con la comunicación a la autoridad y a los afectados (art. 28.3.f)."
+    },
+    {
+      "id": 11,
+      "titulo": "9. Fin del servicio",
+      "texto": "9. Fin del servicio\nAl finalizar el servicio, el encargado devolverá al responsable las grabaciones y los demás datos o los entregará al nuevo proveedor que este designe, según le indique, y suprimirá las copias que conserve.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        },
+        {
+          "norma": "LOPDGDD",
+          "articulo": "33",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Devolución o entrega al nuevo proveedor a elección del responsable y supresión de las copias (art. 28.3.g; art. 33.3 LOPDGDD)."
+    },
+    {
+      "id": 12,
+      "titulo": "10. Niveles de servicio",
+      "texto": "10. Niveles de servicio\nSi el tiempo medio de espera de las llamadas supera los dos minutos en un mes, el encargado abonará una penalización del 5 % de la factura de ese mes.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "Penalización por niveles de servicio: fuera del alcance de la revisión (criterio del autor)."
+    },
+    {
+      "id": 13,
+      "titulo": "11. Buenas prácticas",
+      "texto": "11. Buenas prácticas\nEl encargado procurará aplicar las mejores prácticas del sector en materia de privacidad.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "«Procurará aplicar las mejores prácticas»: no asume ninguna obligación verificable."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "objeto_duracion": 1,
+      "datos_interesados": 2,
+      "instrucciones_documentadas": 3,
+      "confidencialidad": 4,
+      "seguridad": 5,
+      "subencargados": 6,
+      "asistencia_derechos": 9,
+      "notificacion_brechas": 10,
+      "supresion_devolucion": 11
+    },
+    "no_cubiertas": [
+      "obligaciones_responsable",
+      "auditorias",
+      "aviso_instrucciones"
+    ],
+    "dudosas": [
+      "asistencia_32_36"
+    ]
+  }
+}

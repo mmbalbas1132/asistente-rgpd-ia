@@ -1,0 +1,27 @@
+# Configuración de herramientas (el proyecto no se instala como paquete: se ejecuta desde la raíz).
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+extend-exclude = ["data", "eval/results"]
+
+[tool.ruff.lint]
+# E/W: estilo · F: errores (imports sin usar, nombres sin definir) · I: orden de imports
+# B: posibles fallos · UP: sintaxis moderna de Python · SIM: simplificaciones
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+ignore = [
+    "E731",   # lambdas asignadas: se usan a propósito en tests y en funciones pequeñas
+    "SIM905", # listas de palabras escritas como texto multilínea + split(): más legibles
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["asistente_rgpd_ia"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # Avisos de dependencias, no de nuestro código (Python 3.14 depreca asyncio.iscoroutinefunction).
+    "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning",
+    # El XHTML de EUR-Lex se lee con el parser HTML a propósito (ver asistente_rgpd_ia/parseo.py).
+    "ignore::bs4.XMLParsedAsHTMLWarning",
+]

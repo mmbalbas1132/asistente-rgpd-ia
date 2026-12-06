@@ -1,0 +1,126 @@
+{
+  "acta": "acta_01_proveedores.md",
+  "nota": "Veredictos de referencia redactados por el autor del proyecto; en la Fase 8 se completó la clasificación de las 21 obligaciones. Revisión del 29-11-2026: se acepta como artículo clave alternativo del acuerdo 4 el art. 41 LOPDGDD (cláusulas tipo del art. 46.2.c RGPD adoptadas por la AEPD).",
+  "acuerdos": [
+    {
+      "id": 1,
+      "texto": "Borrar automáticamente los datos viejos.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "5",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "'Viejos' no es un criterio: hay que definir y documentar plazos de conservación."
+    },
+    {
+      "id": 2,
+      "texto": "Elaborar una lista de subencargados.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "2"
+        }
+      ],
+      "debe_senalar": "Falta la autorización previa del responsable y avisar de los cambios."
+    },
+    {
+      "id": 3,
+      "texto": "Firmar acuerdos de tratamiento de datos con cada proveedor.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "28",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Solo aplica a los encargados del tratamiento; el contrato tiene un contenido mínimo."
+    },
+    {
+      "id": 4,
+      "texto": "Utilizar cláusulas aprobadas para la transferencia de datos fuera de la UE.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "46",
+          "apartado": "2"
+        },
+        {
+          "norma": "LOPDGDD",
+          "articulo": "41",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Comprobar antes si hay decisión de adecuación (art. 45); con cláusulas tipo falta la evaluación del país de destino."
+    },
+    {
+      "id": 5,
+      "texto": "Implementar cifrado de datos.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "32",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Medida prevista expresamente; relación con el art. 34.3.a."
+    },
+    {
+      "id": 6,
+      "texto": "Notificar las brechas de seguridad en un plazo no mayor a 72 horas.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RGPD",
+          "articulo": "33",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Notificar a la autoridad de control desde que se tiene conocimiento; falta lo relativo a afectados (34), encargado (33.2) y registro de brechas (33.5)."
+    },
+    {
+      "id": 7,
+      "texto": "Asegurarse de evitar errores en el proceso.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "No se puede ejecutar ni verificar."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "plazos_conservacion": 1,
+      "subencargados": 2,
+      "contrato_encargado": 3,
+      "transferencias": 4,
+      "seguridad": 5,
+      "brecha_autoridad": 6
+    },
+    "no_cubiertas": [
+      "registro_actividades",
+      "eipd",
+      "base_juridica",
+      "informacion_interesados",
+      "derechos_interesados",
+      "minimizacion",
+      "privacidad_diseno",
+      "brecha_interesados",
+      "dpd"
+    ],
+    "no_aplica": [
+      "alfabetizacion_ia",
+      "practicas_prohibidas",
+      "clasificacion_alto_riesgo",
+      "obligaciones_despliegue",
+      "eidf",
+      "transparencia_ia"
+    ],
+    "dudosas": []
+  }
+}

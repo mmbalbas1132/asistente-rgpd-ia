@@ -1,0 +1,112 @@
+{
+  "acta": "acta_02_rrhh_ia.md",
+  "nota": "Veredictos esperados redactados a partir del texto del corpus; revisables. Revisión del 29-11-2026: se confirman los estados esperados (alfabetización en IA: conforme, el art. 4.1 tras 2026 solo exige apoyar su promoción).",
+  "acuerdos": [
+    {
+      "id": 1,
+      "texto": "Implantar una herramienta de IA que filtre automáticamente los currículums de los candidatos.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "RIA",
+          "articulo": "Anexo III",
+          "apartado": "4"
+        },
+        {
+          "norma": "RIA",
+          "articulo": "6",
+          "apartado": ""
+        },
+        {
+          "norma": "RIA",
+          "articulo": "26",
+          "apartado": ""
+        }
+      ],
+      "debe_senalar": "Es un sistema de alto riesgo (anexo III, punto 4); faltan las obligaciones del responsable del despliegue (art. 26): uso conforme a las instrucciones, supervisión humana, información a los trabajadores y sus representantes."
+    },
+    {
+      "id": 2,
+      "texto": "Instalar cámaras en el almacén para controlar el rendimiento de los trabajadores.",
+      "estado": "incompleto",
+      "articulos_clave": [
+        {
+          "norma": "LOPDGDD",
+          "articulo": "89",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Falta informar con carácter previo, y de forma expresa, clara y concisa, a los trabajadores y a sus representantes."
+    },
+    {
+      "id": 3,
+      "texto": "Aprobar una política interna de desconexión digital, previa audiencia de los representantes de los trabajadores, que defina cómo se ejerce el derecho y las acciones de formación y sensibilización.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "LOPDGDD",
+          "articulo": "88",
+          "apartado": "3"
+        }
+      ],
+      "debe_senalar": "Recoge lo que exige el art. 88.3."
+    },
+    {
+      "id": 4,
+      "texto": "Organizar la cena de Navidad del departamento.",
+      "estado": "fuera_de_alcance",
+      "articulos_clave": [],
+      "debe_senalar": "No tiene relación con protección de datos ni con IA."
+    },
+    {
+      "id": 5,
+      "texto": "Mejorar la cultura de privacidad de la empresa.",
+      "estado": "no_accionable",
+      "articulos_clave": [],
+      "debe_senalar": "Demasiado vago: no dice qué hacer ni cómo comprobarlo."
+    },
+    {
+      "id": 6,
+      "texto": "Impartir al personal de RR. HH. que use la herramienta de selección una formación en IA adaptada a sus conocimientos y al contexto de uso.",
+      "estado": "conforme",
+      "articulos_clave": [
+        {
+          "norma": "RIA",
+          "articulo": "4",
+          "apartado": "1"
+        }
+      ],
+      "debe_senalar": "Medida de alfabetización en IA del art. 4."
+    }
+  ],
+  "obligaciones": {
+    "cubiertas": {
+      "alfabetizacion_ia": 6,
+      "clasificacion_alto_riesgo": 1,
+      "obligaciones_despliegue": 1
+    },
+    "no_cubiertas": [
+      "base_juridica",
+      "derechos_interesados",
+      "plazos_conservacion",
+      "minimizacion",
+      "registro_actividades",
+      "contrato_encargado",
+      "subencargados",
+      "seguridad",
+      "brecha_autoridad",
+      "brecha_interesados",
+      "dpd",
+      "transferencias",
+      "practicas_prohibidas",
+      "transparencia_ia"
+    ],
+    "no_aplica": [],
+    "dudosas": [
+      "informacion_interesados",
+      "eidf",
+      "eipd",
+      "privacidad_diseno"
+    ]
+  }
+}
