@@ -16,7 +16,6 @@ de BM25Retriever y HuggingFaceCrossEncoder, que viven en langchain-community (en
 el tokenizador propio permite que "art. 28.3" encuentre el chunk del artículo 28, apartado 3.
 """
 import re
-import threading
 import unicodedata
 from functools import cache
 from typing import Any
@@ -29,6 +28,7 @@ from langchain_core.retrievers import BaseRetriever
 from pydantic import ConfigDict
 from rank_bm25 import BM25Okapi
 
+from asistente_rgpd_ia.cola import TURNO_RERANKER
 from asistente_rgpd_ia.config import (
     CANDIDATOS_POR_RETRIEVER,
     CANDIDATOS_RERANK,
@@ -178,19 +178,18 @@ class MultiQueryRRF(MultiQueryRetriever):
 
 # --- Re-ranking ------------------------------------------------------------------------------------
 
-CERROJO_CROSS_ENCODER = threading.Lock()
-
-
 class RerankerCrossEncoder(BaseDocumentCompressor):
     """Puntúa cada par (pregunta, fragmento) con un cross-encoder y se queda con los top_n mejores.
 
     `modelo` es cualquier objeto con predict(pares) -> puntuaciones (en los tests, uno falso).
-    La puntuación se guarda en metadata["puntuacion_rerank"].
+    La puntuación se guarda en metadata["puntuacion_rerank"]. `prioritario`: pasa delante de los que no
+    lo son (las preguntas, delante de los documentos; ver cola.py).
     """
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
     modelo: Any
     top_n: int = RERANK_TOP_N
+    prioritario: bool = True
     max_candidatos: int = CANDIDATOS_RERANK  # el coste en CPU crece con cada par puntuado
 
     def compress_documents(self, documents, query, callbacks=None):
@@ -199,9 +198,9 @@ class RerankerCrossEncoder(BaseDocumentCompressor):
             return []
         # Lotes pequeños: con lotes grandes cada par se rellena hasta la longitud del más largo y en
         # CPU tarda el doble (medido: ~6 s frente a ~10 s para 20 pares).
-        # El cerrojo evita que varias consultas en paralelo (auditoría) se repartan los núcleos de la
+        # El turno evita que varias consultas en paralelo (auditoría) se repartan los núcleos de la
         # CPU a la vez: en serie tardan menos en total.
-        with CERROJO_CROSS_ENCODER:
+        with TURNO_RERANKER.turno(self.prioritario):
             puntuaciones = self.modelo.predict([(query, d.page_content) for d in documents], batch_size=RERANKER_LOTE)
         ordenados = sorted(zip(puntuaciones, documents, strict=True), key=lambda par: par[0], reverse=True)
         return [Document(id=d.id, page_content=d.page_content, metadata={**d.metadata, "puntuacion_rerank": float(p)})
@@ -237,10 +236,12 @@ def cargar_vectorstore():
     return Chroma(embedding_function=OpenAIEmbeddings(model=EMBEDDING_MODEL), persist_directory=CHROMA_DB_PATH)
 
 
-def crear_retriever(modo=None, vectorstore=None, documentos=None, modelo_reranker=None, multi_query=None):
+def crear_retriever(modo=None, vectorstore=None, documentos=None, modelo_reranker=None, multi_query=None,
+                    prioritario=True):
     """Devuelve el retriever del modo indicado (por defecto, config.MODO_RECUPERACION).
 
     vectorstore, documentos (chunks para BM25) y modelo_reranker se pueden inyectar en los tests.
+    prioritario=False cede el re-ranker a las preguntas (revisión de documentos).
     """
     modo = modo or MODO_RECUPERACION
     if modo not in MODOS:
@@ -271,7 +272,7 @@ def crear_retriever(modo=None, vectorstore=None, documentos=None, modelo_reranke
 
     if modo == "hibrido_rerank":
         # El compresor recibe la pregunta original, no las variantes de MultiQuery.
-        compresor = RerankerCrossEncoder(modelo=modelo_reranker or cargar_cross_encoder())
+        compresor = RerankerCrossEncoder(modelo=modelo_reranker or cargar_cross_encoder(), prioritario=prioritario)
     else:
         compresor = Recortar()
     return ContextualCompressionRetriever(base_compressor=compresor, base_retriever=base)

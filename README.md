@@ -25,7 +25,7 @@ texto literal de la norma **comprobado en código**, y si no hay respaldo, no ha
   las cláusulas correctas.
 - **Actas y contratos se pueden subir en PDF** (con texto seleccionable): los 17 documentos de evaluación
   impresos a PDF se dividen en los mismos acuerdos y cláusulas que su Markdown.
-- 250 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
+- 258 tests sin llamadas a APIs (93 % de cobertura), lint con ruff e integración continua.
 
 ## Capturas
 
@@ -548,7 +548,7 @@ python scripts/descargar_corpus.py   # vuelve a descargar el corpus (después, r
 ## Calidad
 
 ```bash
-pytest                                        # 250 tests, sin llamadas a APIs ni al modelo de re-ranking
+pytest                                        # 258 tests, sin llamadas a APIs ni al modelo de re-ranking
 pytest --cov=asistente_rgpd_ia --cov=app      # 93 % de cobertura
 ruff check .
 ```
@@ -572,6 +572,7 @@ asistente-rgpd-ia/
 │   ├── parseo.py                  # Parseo del HTML de EUR-Lex y del XML del BOE
 │   ├── ingest.py                  # Chunking por artículo y apartado, chunks.jsonl e indexación
 │   ├── retrieval.py               # BM25 + vectorial (RRF), MultiQuery y re-ranking con cross-encoder
+│   ├── cola.py                    # Turnos entre usuarios: re-ranker y revisión de documentos
 │   ├── chain.py                   # Cadena RAG: recuperación única, salida estructurada y validación
 │   ├── schemas.py                 # Modelos Pydantic y resultados validados
 │   ├── citations.py               # Validación de citas literales y abstención (reglas 1 y 2)
@@ -599,7 +600,7 @@ asistente-rgpd-ia/
 │   ├── run_auditoria.py           # Evaluación de la auditoría (--perfil, --sufijo)
 │   └── results/                   # Resúmenes versionados (resumen*.md / .json)
 ├── scripts/descargar_corpus.py    # Descarga del corpus (API Cellar y BOE)
-├── tests/                         # 250 tests
+├── tests/                         # 258 tests
 ├── docs/                          # Guía de arranque (ARRANQUE.md) y capturas
 ├── pyproject.toml                 # Configuración de ruff y pytest
 └── .github/workflows/ci.yml       # Lint + tests
@@ -626,6 +627,10 @@ asistente-rgpd-ia/
   ejemplo, usar casillas premarcadas para el consentimiento): `incompleto` supone ir en la dirección
   correcta. El estado `contrario` existe solo en la revisión de contratos, a propósito, para que las
   métricas de las actas sigan siendo comparables.
+- **Varios usuarios a la vez:** el re-ranker ocupa toda la CPU y atiende las peticiones de una en una. Las
+  preguntas pasan delante de los documentos: con 4 CPU, una pregunta hecha durante la auditoría de un acta
+  de 7 acuerdos tarda 24 s (antes, 114 s); con 2 CPU, 32 s (antes, 123 s). Es una medición por
+  configuración. Solo se revisa un documento a la vez: los demás esperan con un aviso.
 - **Documentos subidos:** la interfaz y la línea de comandos leen texto, Markdown y PDF con texto
   seleccionable; no leen DOCX ni PDF escaneados (no hay OCR: lo avisan y no revisan nada). La
   recomposición de párrafos se ha probado con maquetaciones sencillas: dos columnas, tablas o números de

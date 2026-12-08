@@ -25,6 +25,7 @@ from asistente_rgpd_ia.audit.perfiles import PERFIL_ACTA, PERFIL_CONTRATO
 from asistente_rgpd_ia.audit.report import ETIQUETA_ESTADO, FORMAS, contar, filas_obligaciones, rotulo_punto
 from asistente_rgpd_ia.chain import crear_cadena
 from asistente_rgpd_ia.citations import referencia
+from asistente_rgpd_ia.cola import turno_documento
 from asistente_rgpd_ia.config import (
     ENABLE_WEB_FALLBACK,
     GENERATION_MODEL,
@@ -158,6 +159,15 @@ def cargar_acta_ejemplo():
 @st.cache_resource(show_spinner=False)
 def obtener_grafo_contrato():
     return crear_grafo(perfil=PERFIL_CONTRATO)
+
+
+def revisar_por_turno(texto, obtener):
+    """Revisa un documento cuando le toca (uno a la vez entre todos los usuarios), con aviso si espera."""
+    aviso = st.empty()
+    with turno_documento(lambda: aviso.info("Hay otro documento en revisión. El tuyo empezará en cuanto termine; "
+                                            "no cierres esta página.", icon="⏳")):
+        aviso.empty()
+        return auditar(texto, obtener())
 
 
 def cargar_contrato_ejemplo():
@@ -351,7 +361,7 @@ with tab_auditoria:
         with st.spinner("Auditando: extracción de acuerdos, revisión de cada uno y comprobación de la lista "
                         "curada (puede tardar un minuto)..."):
             try:
-                resultado = auditar(acta, obtener_grafo())
+                resultado = revisar_por_turno(acta, obtener_grafo)
                 st.session_state.auditoria = {"informe": resultado["informe"], "md": resultado["informe_md"]}
             except Exception as e:  # se muestra el error sin romper la app
                 st.session_state.auditoria = {"error": f"Error al auditar el acta: {e}"}
@@ -381,7 +391,7 @@ with tab_contratos:
         with st.spinner("Revisando: división en cláusulas, revisión de cada una y comprobación del contenido "
                         "obligatorio (puede tardar un par de minutos)..."):
             try:
-                resultado = auditar(contrato, obtener_grafo_contrato())
+                resultado = revisar_por_turno(contrato, obtener_grafo_contrato)
                 st.session_state.revision_contrato = {"informe": resultado["informe"], "md": resultado["informe_md"]}
             except Exception as e:  # se muestra el error sin romper la app
                 st.session_state.revision_contrato = {"error": f"Error al revisar el contrato: {e}"}

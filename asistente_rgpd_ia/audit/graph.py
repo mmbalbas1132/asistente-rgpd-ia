@@ -196,7 +196,7 @@ def crear_grafo(retriever=None, extractor=None, revisor=None, comprobador=None, 
     if retriever is None:
         from asistente_rgpd_ia.retrieval import crear_retriever
 
-        retriever = crear_retriever()
+        retriever = crear_retriever(prioritario=False)  # las preguntas pasan delante (cola.py)
     revisar = (PromptTemplate.from_template(perfil.plantilla_veredicto)
                | (revisor or _llm(GENERATION_MODEL, perfil.esquema_veredicto)))
     comprobar = (PromptTemplate.from_template(perfil.plantilla_checklist)

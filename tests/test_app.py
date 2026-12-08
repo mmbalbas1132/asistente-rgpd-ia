@@ -150,3 +150,26 @@ def test_respaldo_web_aparte_y_solo_si_se_activa(app, monkeypatch):
     # Las URLs web nunca aparecen entre las citas verificadas.
     citas = [m.value for m in app.markdown if "Citas verificadas" in m.value or m.value.startswith("- [art.")]
     assert all("eli/dir/2022/2555" not in c for c in citas)
+
+
+def test_auditoria_espera_si_hay_otro_documento_en_revision(app_auditoria, monkeypatch):
+    from contextlib import contextmanager
+
+    import asistente_rgpd_ia.cola
+
+    avisos = []
+
+    @contextmanager
+    def turno_ocupado(al_esperar):
+        al_esperar()
+        avisos.append(True)
+        yield
+
+    monkeypatch.setattr(asistente_rgpd_ia.cola, "turno_documento", turno_ocupado)
+    at = app_auditoria
+    next(b for b in at.button if "acta de ejemplo" in b.label).click().run()
+    next(b for b in at.button if "Auditar" in b.label).click().run()
+    assert not at.exception
+    assert avisos == [True]
+    assert not any("otro documento en revisión" in i.value for i in at.info)  # el aviso se quita al empezar
+    assert at.metric
